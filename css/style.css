@@ -35,13 +35,21 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 body.is-lightbox-open,
 body.is-reel-feed-open,
 body.is-menu-open,
-body.is-scroll-locked { overflow: hidden; }
+body.is-scroll-locked,
+html.is-scroll-locked { overflow: hidden; overscroll-behavior: none; }
 body.is-scroll-locked {
   left: 0;
   position: fixed;
   right: 0;
+  touch-action: none;
   width: 100%;
 }
+.lightbox,
+.photo-stage { overscroll-behavior: none; }
+.lightbox__panel,
+.photo-stage__sheet,
+.reel-feed__panel,
+.mobile-menu { touch-action: pan-y; }
 img,
 video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }

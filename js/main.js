@@ -322,13 +322,20 @@ document.addEventListener('DOMContentLoaded', () => {
     lockedScrollY = window.scrollY || window.pageYOffset;
     document.body.style.top = `-${lockedScrollY}px`;
     document.body.classList.add('is-scroll-locked');
+    document.documentElement.classList.add('is-scroll-locked');
   };
   const unlockScroll = () => {
     if (scrollLocks === 0 || --scrollLocks > 0) return;
     document.body.classList.remove('is-scroll-locked');
+    document.documentElement.classList.remove('is-scroll-locked');
     document.body.style.top = '';
     window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
   };
+  document.addEventListener('touchmove', (event) => {
+    if (!document.body.classList.contains('is-scroll-locked')) return;
+    if (event.target.closest('.photo-stage__sheet.is-open, .lightbox__panel, .lightbox__stills, .reel-feed__panel, .mobile-menu, .select__list')) return;
+    event.preventDefault();
+  }, { passive: false });
 
   const revealElements = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -1083,14 +1090,24 @@ document.addEventListener('DOMContentLoaded', () => {
       showStage(stageIndex + (event.deltaY > 0 ? 1 : -1), event.deltaY > 0 ? 1 : -1);
     }, { passive: false });
     let stageTouch = null;
-    stage.addEventListener('touchstart', (event) => { stageTouch = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }, { passive: true });
+    stage.addEventListener('touchstart', (event) => {
+      if (event.target.closest('.photo-stage__sheet')) { stageTouch = null; return; }
+      stageTouch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+    stage.addEventListener('touchmove', (event) => {
+      if (!stageTouch || event.target.closest('.photo-stage__sheet')) return;
+      event.preventDefault();
+    }, { passive: false });
     stage.addEventListener('touchend', (event) => {
       if (!stageTouch) return;
       const dx = event.changedTouches[0].clientX - stageTouch.x;
       const dy = event.changedTouches[0].clientY - stageTouch.y;
       stageTouch = null;
-      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-      showStage(stageIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      if (absX < 48 && absY < 48) return;
+      if (absY >= absX) showStage(stageIndex + (dy > 0 ? 1 : -1), dy > 0 ? 1 : -1);
+      else showStage(stageIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
     document.addEventListener('keydown', (event) => {
       if (!lightbox.classList.contains('is-open')) return;
@@ -1268,7 +1285,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         projectGrid?.classList.toggle('is-filtered', selectedFilter !== 'all');
-        if (projectGrid) projectGrid.dataset.filter = selectedFilter;
         if (projectGrid) projectGrid.dataset.filter = selectedFilter;
         window.clearTimeout(filterTimer);
         projectCards.forEach((card) => card.classList.add('is-filtering'));

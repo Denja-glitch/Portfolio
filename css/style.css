@@ -891,6 +891,7 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-work__media::before,
   .home-work__media::after { display: none; }
   .home-work__meta { opacity: 1; pointer-events: auto; }
+  .home-works__dial { display: none; }
   .home-work__meta { display: block; }
   .home-work__meta span { display: block; margin-top: .25rem; }
   .arbeiten-intro { padding-bottom: clamp(2.75rem, 8vw, 4rem); padding-top: clamp(3.5rem, 12vw, 5.25rem); }
@@ -1080,6 +1081,79 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-work.is-active .home-work__meta {
     opacity: 1;
     pointer-events: auto;
+  }
+  .home-works__dial {
+    align-items: center;
+    color: rgba(243, 241, 236, .55);
+    display: grid;
+    font-size: .58rem;
+    gap: 1rem;
+    grid-template-columns: minmax(7rem, 1fr) minmax(12rem, 22rem) minmax(4rem, 1fr);
+    letter-spacing: .14em;
+    margin-top: 1.6rem;
+    padding-inline: var(--page-pad);
+    text-transform: uppercase;
+  }
+  .home-works__dial-name {
+    color: rgba(243, 241, 236, .78);
+    justify-self: start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .home-works__dial-count { justify-self: end; text-align: right; }
+  .home-works__dial-viewport {
+    height: 1.6rem;
+    justify-self: center;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+  .home-works__dial-marker {
+    background: #f3f1ec;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    height: .55rem;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -58%);
+    width: .7rem;
+    z-index: 2;
+  }
+  .home-works__dial-strip {
+    align-items: center;
+    display: flex;
+    gap: 0;
+    height: 100%;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    transform: translateX(0);
+    will-change: transform;
+  }
+  .home-works__dial-tick {
+    align-items: center;
+    color: rgba(243, 241, 236, .42);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    width: 2.4rem;
+  }
+  .home-works__dial-tick.is-num { color: rgba(243, 241, 236, .72); }
+  .home-works__dial-tick.is-dot::before {
+    background: rgba(243, 241, 236, .35);
+    border-radius: 50%;
+    content: '';
+    height: 2px;
+    width: 2px;
+  }
+  .home-works__dial-tick.is-active {
+    color: transparent;
   }
 }
 

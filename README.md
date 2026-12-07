@@ -29,7 +29,7 @@ Dieses Portfolio zeigt ausgewählte Arbeiten aus **Film** und **Fotografie**. Di
 ### 2026-12-07 (aktuell)
 - Startseite (Hero): nur noch „**Visual Storytelling.**“ unten rechts.
 - Statement beim Scrollen: „**Momente die bleiben.**“ (englischer Slogan entfernt).
-- Ausgewählte Arbeiten: Fokus-Karussell (Mitte aktiv, Nachbarn abgedunkelt, Viewfinder-Ecken, Drag + Snap; Titel unter dem aktiven Bild).
+- Ausgewählte Arbeiten: Fokus-Karussell (Mitte aktiv, Nachbarn abgedunkelt, Viewfinder-Ecken, Drag + Snap) plus Blenden-Skala.
 
 > Hinweis Screenshots: Die bereits vorhandenen Screenshots in `docs/screenshots/` decken Layout/Features ab, aber nach Text-Änderungen im Hero ist es sinnvoll, mindestens `01-startseite-hero.png` neu aufzunehmen.
 

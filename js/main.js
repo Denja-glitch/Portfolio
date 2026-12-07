@@ -1465,36 +1465,107 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', queueScrollEffects, { passive: true });
   window.addEventListener('resize', queueScrollEffects);
   updateScrollEffects();
-  // Startseite: Fokus-Karussell für ausgewählte Arbeiten (Mitte aktiv, Drag + Snap)
+  // Startseite: Fokus-Karussell für ausgewählte Arbeiten (Mitte aktiv, Drag + Snap + Blenden-Skala)
   const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
   if (worksGrid) {
+    const dialStrip = document.querySelector('[data-works-dial]');
+    const dialName = document.querySelector('[data-works-name]');
+    const dialCount = document.querySelector('[data-works-count]');
     const getWorkCards = () => [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
     let workCards = getWorkCards();
     let activeWork = null;
+    let activeIndex = 0;
     let focusFrame = 0;
+    let dialStep = 48;
+    let dialBuiltFor = 0;
 
-    const setActiveWork = (card) => {
-      if (!card || card === activeWork) return;
-      activeWork = card;
-      workCards.forEach((item) => item.classList.toggle('is-active', item === card));
+    const buildDial = () => {
+      if (!dialStrip) return;
+      workCards = getWorkCards();
+      if (!workCards.length || dialBuiltFor === workCards.length) return;
+      dialBuiltFor = workCards.length;
+      dialStrip.innerHTML = '';
+      const pad = 4;
+      for (let i = -pad; i < workCards.length + pad; i += 1) {
+        if (i > -pad) {
+          const dot = document.createElement('span');
+          dot.className = 'home-works__dial-tick is-dot';
+          dialStrip.append(dot);
+        }
+        const tick = document.createElement('span');
+        tick.className = 'home-works__dial-tick';
+        if (i >= 0 && i < workCards.length) {
+          tick.classList.add('is-num');
+          tick.dataset.index = String(i);
+          tick.textContent = String(i + 1);
+        } else {
+          tick.classList.add('is-pad');
+          tick.textContent = '·';
+        }
+        dialStrip.append(tick);
+      }
+      const nums = [...dialStrip.querySelectorAll('.home-works__dial-tick.is-num')];
+      if (nums.length >= 2) dialStep = nums[1].offsetLeft - nums[0].offsetLeft;
+      else dialStep = nums[0]?.offsetWidth || 48;
     };
 
-    const updateActiveWork = () => {
+    const setActiveWork = (card, index = 0) => {
+      if (!card) return;
+      const changed = card !== activeWork;
+      activeWork = card;
+      activeIndex = index;
+      if (changed) workCards.forEach((item) => item.classList.toggle('is-active', item === card));
+      if (dialName) dialName.textContent = card.querySelector('h3')?.textContent.trim() || '';
+      if (dialCount) {
+        const total = String(workCards.length).padStart(2, '0');
+        const current = String(index + 1).padStart(2, '0');
+        dialCount.textContent = `${current} / ${total}`;
+      }
+      if (dialStrip) {
+        dialStrip.querySelectorAll('.home-works__dial-tick.is-num').forEach((tick) => {
+          tick.classList.toggle('is-active', Number(tick.dataset.index) === index);
+        });
+      }
+    };
+
+    const getFocusState = () => {
       workCards = getWorkCards();
-      if (!workCards.length) return;
+      if (!workCards.length) return null;
       const gridRect = worksGrid.getBoundingClientRect();
       const centerX = gridRect.left + gridRect.width / 2;
       let best = workCards[0];
-      let bestDist = Infinity;
-      workCards.forEach((card) => {
+      let bestIndex = 0;
+      let bestSigned = Infinity;
+      workCards.forEach((card, index) => {
         const rect = card.getBoundingClientRect();
-        const dist = Math.abs(rect.left + rect.width / 2 - centerX);
-        if (dist < bestDist) {
-          bestDist = dist;
+        const signed = (rect.left + rect.width / 2) - centerX;
+        if (Math.abs(signed) < Math.abs(bestSigned)) {
+          bestSigned = signed;
           best = card;
+          bestIndex = index;
         }
       });
-      setActiveWork(best);
+      const gap = Number.parseFloat(getComputedStyle(worksGrid).gap) || 0;
+      const step = (workCards[bestIndex]?.offsetWidth || 1) + gap;
+      const fractional = bestIndex + (bestSigned / step);
+      return { best, bestIndex, fractional, signed: bestSigned };
+    };
+
+    const updateDialPosition = (fractional) => {
+      if (!dialStrip) return;
+      const firstNum = dialStrip.querySelector('.home-works__dial-tick.is-num');
+      if (!firstNum) return;
+      const tickCenter = firstNum.offsetLeft + (firstNum.offsetWidth / 2);
+      const offset = tickCenter + (fractional * dialStep);
+      dialStrip.style.transform = `translateX(${-offset}px)`;
+    };
+
+    const updateActiveWork = () => {
+      buildDial();
+      const state = getFocusState();
+      if (!state) return;
+      setActiveWork(state.best, state.bestIndex);
+      updateDialPosition(state.fractional);
     };
 
     const queueFocusUpdate = () => {
@@ -1506,29 +1577,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const snapToNearest = () => {
-      workCards = getWorkCards();
-      if (!workCards.length || window.innerWidth <= 700) return;
-      const gridRect = worksGrid.getBoundingClientRect();
-      const centerX = gridRect.left + gridRect.width / 2;
-      let best = workCards[0];
-      let bestDist = Infinity;
-      workCards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const dist = Math.abs(rect.left + rect.width / 2 - centerX);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = card;
-        }
-      });
-      setActiveWork(best);
-      const rect = best.getBoundingClientRect();
-      const delta = (rect.left + rect.width / 2) - centerX;
-      if (Math.abs(delta) < 1) return;
-      worksGrid.scrollBy({ left: delta, behavior: 'smooth' });
+      const state = getFocusState();
+      if (!state || window.innerWidth <= 700) return;
+      setActiveWork(state.best, state.bestIndex);
+      if (Math.abs(state.signed) < 1) {
+        updateDialPosition(state.bestIndex);
+        return;
+      }
+      worksGrid.scrollBy({ left: state.signed, behavior: 'smooth' });
     };
 
     worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });
-    window.addEventListener('resize', queueFocusUpdate);
+    window.addEventListener('resize', () => {
+      dialBuiltFor = 0;
+      queueFocusUpdate();
+    });
     updateActiveWork();
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {

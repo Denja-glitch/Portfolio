@@ -1465,72 +1465,148 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', queueScrollEffects, { passive: true });
   window.addEventListener('resize', queueScrollEffects);
   updateScrollEffects();
-  // Startseite: Vorschauen steigen nacheinander von unten ein (Bildfläche öffnet sich von unten, Bild zoomt ein), danach bleibt die Reihe seitlich durchscrollbar
-  const worksGrid = document.querySelector('.home-works__grid');
-  if (worksGrid && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {
-    const workCards = [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
-    workCards.forEach((card) => { card.style.opacity = '0'; });
-    const playWorksIntro = () => {
-      const ease = 'cubic-bezier(.16, 1, .3, 1)';
-      workCards.forEach((card, i) => {
-        card.classList.add('is-visible');
-        const delay = i * 150;
-        const media = card.querySelector('.home-work__media');
-        const image = media?.querySelector('img');
-        const meta = card.querySelector('.home-work__meta');
-        const runs = [
-          card.animate([{ transform: 'translateY(9rem)' }, { transform: 'none' }], { delay, duration: 1600, easing: ease, fill: 'both' }),
-          media?.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0)' }], { delay, duration: 1500, easing: ease, fill: 'both' }),
-          image?.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { delay, duration: 1900, easing: ease, fill: 'both' }),
-          meta?.animate([{ opacity: 0 }, { opacity: 1 }], { delay: delay + 800, duration: 800, easing: 'ease-out', fill: 'both' })
-        ].filter(Boolean);
-        card.style.opacity = '';
-        Promise.all(runs.map((run) => run.finished)).then(() => {
-          runs.forEach((run) => run.cancel());
-          if (media) {
-            media.style.clipPath = '';
-            media.style.webkitClipPath = '';
-          }
-          if (image) image.style.transform = '';
-        }).catch(() => {});
+  // Startseite: Fokus-Karussell für ausgewählte Arbeiten (Mitte aktiv, Drag + Snap)
+  const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
+  const worksActiveLabel = document.querySelector('[data-works-active]');
+  if (worksGrid) {
+    const getWorkCards = () => [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
+    let workCards = getWorkCards();
+    let activeWork = null;
+    let focusFrame = 0;
+
+    const setActiveWork = (card) => {
+      if (!card || card === activeWork) {
+        if (card && worksActiveLabel) worksActiveLabel.textContent = card.querySelector('h3')?.textContent.trim() || '';
+        return;
+      }
+      activeWork = card;
+      workCards.forEach((item) => item.classList.toggle('is-active', item === card));
+      if (worksActiveLabel) worksActiveLabel.textContent = card.querySelector('h3')?.textContent.trim() || '';
+    };
+
+    const updateActiveWork = () => {
+      workCards = getWorkCards();
+      if (!workCards.length) return;
+      const gridRect = worksGrid.getBoundingClientRect();
+      const centerX = gridRect.left + gridRect.width / 2;
+      let best = workCards[0];
+      let bestDist = Infinity;
+      workCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const dist = Math.abs(rect.left + rect.width / 2 - centerX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = card;
+        }
+      });
+      setActiveWork(best);
+    };
+
+    const queueFocusUpdate = () => {
+      if (focusFrame) return;
+      focusFrame = window.requestAnimationFrame(() => {
+        focusFrame = 0;
+        updateActiveWork();
       });
     };
-    const worksObserver = new IntersectionObserver((entries, observer) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      playWorksIntro();
-    }, { threshold: 0.3 });
-    worksObserver.observe(worksGrid);
-  }
-  // Desktop: Galerie per Maus ziehen (Karussell ohne sichtbare Scrollleiste)
-  if (worksGrid && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let startX = 0;
-    let startScroll = 0;
-    let dragged = false;
-    let pressed = false;
-    worksGrid.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || window.innerWidth <= 700) return;
-      pressed = true;
-      dragged = false;
-      startX = event.clientX;
-      startScroll = worksGrid.scrollLeft;
-    });
-    window.addEventListener('pointermove', (event) => {
-      if (!pressed) return;
-      const delta = event.clientX - startX;
-      if (!dragged && Math.abs(delta) > 6) {
-        dragged = true;
-        worksGrid.classList.add('is-dragging');
-      }
-      if (dragged) worksGrid.scrollLeft = startScroll - delta;
-    });
-    window.addEventListener('pointerup', () => {
-      pressed = false;
-      worksGrid.classList.remove('is-dragging');
-    });
-    worksGrid.addEventListener('click', (event) => {
-      if (dragged) { event.preventDefault(); dragged = false; }
-    }, true);
-    worksGrid.addEventListener('dragstart', (event) => event.preventDefault());
+
+    const snapToNearest = () => {
+      workCards = getWorkCards();
+      if (!workCards.length || window.innerWidth <= 700) return;
+      const gridRect = worksGrid.getBoundingClientRect();
+      const centerX = gridRect.left + gridRect.width / 2;
+      let best = workCards[0];
+      let bestDist = Infinity;
+      workCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const dist = Math.abs(rect.left + rect.width / 2 - centerX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = card;
+        }
+      });
+      setActiveWork(best);
+      const rect = best.getBoundingClientRect();
+      const delta = (rect.left + rect.width / 2) - centerX;
+      if (Math.abs(delta) < 1) return;
+      worksGrid.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+
+    worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });
+    window.addEventListener('resize', queueFocusUpdate);
+    updateActiveWork();
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {
+      workCards.forEach((card) => { card.style.opacity = '0'; });
+      const playWorksIntro = () => {
+        const ease = 'cubic-bezier(.16, 1, .3, 1)';
+        workCards.forEach((card, i) => {
+          card.classList.add('is-visible');
+          const delay = i * 150;
+          const media = card.querySelector('.home-work__media');
+          const image = media?.querySelector('img');
+          const meta = card.querySelector('.home-work__meta');
+          const runs = [
+            card.animate([{ transform: 'translateY(9rem)' }, { transform: 'none' }], { delay, duration: 1600, easing: ease, fill: 'both' }),
+            media?.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0)' }], { delay, duration: 1500, easing: ease, fill: 'both' }),
+            image?.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { delay, duration: 1900, easing: ease, fill: 'both' }),
+            meta?.animate([{ opacity: 0 }, { opacity: 1 }], { delay: delay + 800, duration: 800, easing: 'ease-out', fill: 'both' })
+          ].filter(Boolean);
+          card.style.opacity = '';
+          Promise.all(runs.map((run) => run.finished)).then(() => {
+            runs.forEach((run) => run.cancel());
+            if (media) {
+              media.style.clipPath = '';
+              media.style.webkitClipPath = '';
+            }
+            if (image) image.style.transform = '';
+            if (i === 0) updateActiveWork();
+          }).catch(() => {});
+        });
+      };
+      const worksObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        playWorksIntro();
+      }, { threshold: 0.3 });
+      worksObserver.observe(worksGrid);
+    }
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let startX = 0;
+      let startScroll = 0;
+      let dragged = false;
+      let pressed = false;
+      worksGrid.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || window.innerWidth <= 700) return;
+        pressed = true;
+        dragged = false;
+        startX = event.clientX;
+        startScroll = worksGrid.scrollLeft;
+      });
+      window.addEventListener('pointermove', (event) => {
+        if (!pressed) return;
+        const delta = event.clientX - startX;
+        if (!dragged && Math.abs(delta) > 6) {
+          dragged = true;
+          worksGrid.classList.add('is-dragging');
+        }
+        if (dragged) {
+          worksGrid.scrollLeft = startScroll - delta;
+          queueFocusUpdate();
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!pressed) return;
+        pressed = false;
+        worksGrid.classList.remove('is-dragging');
+        if (dragged) snapToNearest();
+        else updateActiveWork();
+      });
+      worksGrid.addEventListener('click', (event) => {
+        if (dragged) { event.preventDefault(); dragged = false; }
+      }, true);
+      worksGrid.addEventListener('dragstart', (event) => event.preventDefault());
+    }
   }
 });

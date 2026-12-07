@@ -211,9 +211,9 @@ em { font-style: italic; }
 
 .home-works .section-heading { margin-bottom: clamp(2.75rem, 4.5vw, 4rem); }
 .home-works .section-heading .text-link { margin-top: 0; }
+.home-works__stage { position: relative; }
 .home-works__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.2vw, 2rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-work { color: inherit; display: block; }
-.home-work--mobile { display: none; }
 .home-work__media {
   aspect-ratio: 16 / 9;
   background: #d8d4cc;
@@ -231,6 +231,18 @@ em { font-style: italic; }
 .home-work__meta { align-items: end; display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; }
 .home-work__meta h3 { font-family: var(--display); font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; margin: 0; }
 .home-work__meta span { color: var(--muted); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
+.home-works__bar {
+  align-items: center;
+  color: var(--muted);
+  display: none;
+  font-size: .62rem;
+  gap: 1.5rem;
+  justify-content: space-between;
+  letter-spacing: .12em;
+  margin-top: 1.25rem;
+  text-transform: uppercase;
+}
+.home-works__hint { opacity: .72; }
 .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 2rem; }
 .section-heading h2 { font-family: var(--display); font-size: clamp(2.1rem, 4vw, 4rem); font-weight: 400; letter-spacing: -.08em; line-height: .95; margin: .7rem 0 0; }
 
@@ -886,9 +898,10 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-works .section-heading .text-link { margin-top: 1.5rem; }
   .home-works__grid { display: flex; gap: 1rem; margin: calc(var(--intro-room) * -1) calc(var(--page-pad) * -1); overflow-x: auto; padding: var(--intro-room) var(--page-pad) calc(var(--intro-room) + 1.5rem); scroll-padding-inline: var(--page-pad); scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .home-works__grid::-webkit-scrollbar { display: none; }
-  .home-work { flex: 0 0 72vw; scroll-snap-align: start; }
-  .home-work--mobile { display: block; }
+  .home-work { flex: 0 0 72vw; opacity: 1; filter: none; scroll-snap-align: start; transform: none; }
   .home-work__media { aspect-ratio: 4 / 5; max-height: 52svh; }
+  .home-work__media::after { display: none; }
+  .home-works__bar { display: none; }
   .home-work__meta { display: block; }
   .home-work__meta span { display: block; margin-top: .25rem; }
   .arbeiten-intro { padding-bottom: clamp(2.75rem, 8vw, 4rem); padding-top: clamp(3.5rem, 12vw, 5.25rem); }
@@ -1009,13 +1022,63 @@ a.page-footer__mark:hover span { color: inherit; }
 }
 
 @media (min-width: 701px) {
-  .home-works { --intro-room: clamp(4rem, 15svh, 8rem); --work-h: min(54svh, 30rem); }
-  .home-works__grid { align-items: start; cursor: grab; display: flex; gap: clamp(1.25rem, 2.2vw, 2rem); margin: calc(var(--intro-room) * -1) calc(var(--page-pad) * -1); overflow-x: auto; padding: var(--intro-room) var(--page-pad) calc(var(--intro-room) + 1.5rem); scroll-padding-inline: var(--page-pad); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .home-works { --intro-room: clamp(4rem, 15svh, 8rem); --work-h: min(52svh, 28rem); --work-w: calc(var(--work-h) * 1.7778); }
+  .home-works__stage { margin-inline: calc(var(--page-pad) * -1); }
+  .home-works__grid {
+    align-items: center;
+    cursor: grab;
+    display: flex;
+    gap: clamp(1.4rem, 2.4vw, 2.4rem);
+    margin-block: calc(var(--intro-room) * -1);
+    overflow-x: auto;
+    padding-block: var(--intro-room);
+    padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
+    scroll-padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
   .home-works__grid::-webkit-scrollbar { display: none; }
   .home-works__grid.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-  .home-work { --ratio: 1.7778; flex: 0 0 auto; scroll-snap-align: start; width: calc(var(--work-h) * var(--ratio)); }
+  .home-work {
+    --ratio: 1.7778;
+    flex: 0 0 auto;
+    opacity: .42;
+    filter: brightness(.58) saturate(.9);
+    scroll-snap-align: center;
+    transition: opacity .55s var(--ease), filter .55s var(--ease), transform .55s var(--ease);
+    width: calc(var(--work-h) * var(--ratio));
+    will-change: opacity, filter, transform;
+  }
   .home-work:nth-child(2) { --ratio: .8; }
+  .home-work.is-active {
+    filter: none;
+    opacity: 1;
+    transform: scale(1.04);
+    z-index: 3;
+  }
   .home-work__media { aspect-ratio: auto; height: var(--work-h); }
+  .home-work__media::after {
+    background:
+      linear-gradient(#f3f1ec, #f3f1ec) left top / 1.15rem 1.5px no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) left top / 1.5px 1.15rem no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) right top / 1.15rem 1.5px no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) right top / 1.5px 1.15rem no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) left bottom / 1.15rem 1.5px no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) left bottom / 1.5px 1.15rem no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) right bottom / 1.15rem 1.5px no-repeat,
+      linear-gradient(#f3f1ec, #f3f1ec) right bottom / 1.5px 1.15rem no-repeat;
+    content: '';
+    inset: .7rem;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity .45s var(--ease);
+    z-index: 4;
+  }
+  .home-work.is-active .home-work__media::after { opacity: .92; }
+  .home-work__meta { opacity: .35; transition: opacity .45s var(--ease); }
+  .home-work.is-active .home-work__meta { opacity: 1; }
+  .home-works__bar { display: flex; padding-inline: var(--page-pad); }
 }
 
 /* 2 · Cursor und magnetische Elemente */
@@ -1404,28 +1467,12 @@ html::-webkit-scrollbar { display: none; }
   width: auto;
 }
 
-/* Desktop: Ausgewählte Arbeiten – aktives Projekt kommt beim Hovern leicht nach vorne (nicht mobil) */
+/* Desktop: Fokus-Karussell – beim Ziehen keine Transition-Störung */
 @media (min-width: 701px) and (hover: hover) and (pointer: fine) {
   .home-works__grid { overflow-y: visible; }
-  .home-work {
-    position: relative;
-    transition: transform .55s var(--ease);
-    will-change: transform;
-    z-index: 1;
-  }
-  .home-work:hover {
-    transform: scale(1.06);
-    z-index: 4;
-  }
-  .home-works__grid.is-dragging .home-work {
-    transition: none;
-  }
-  .home-works__grid.is-dragging .home-work:hover {
-    transform: none;
-    z-index: 1;
-  }
+  .home-works__grid.is-dragging .home-work { transition: none; }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
-  .home-work { transition: none !important; }
-  .home-work:hover { transform: none !important; }
+  .home-work { filter: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .home-work__media::after { display: none; }
 }

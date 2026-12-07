@@ -27,7 +27,8 @@ Dieses Portfolio zeigt ausgewählte Arbeiten aus **Film** und **Fotografie**. Di
 - Eishockey-Hover: Start ab **Sekunde 6** (statt komischer Zuschnitt).
 
 ### 2026-12-07 (aktuell)
-- Startseite (Hero): „**Visual Storytelling**“ wieder eingebaut und das Statement auf **Deutsch ergänzt** („Let’s make things move…“).
+- Startseite (Hero): nur noch „**Visual Storytelling.**“ unten rechts.
+- Statement beim Scrollen: „**Momente die bleiben.**“ (englischer Slogan entfernt).
 
 > Hinweis Screenshots: Die bereits vorhandenen Screenshots in `docs/screenshots/` decken Layout/Features ab, aber nach Text-Änderungen im Hero ist es sinnvoll, mindestens `01-startseite-hero.png` neu aufzunehmen.
 

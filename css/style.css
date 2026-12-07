@@ -592,7 +592,7 @@ a.page-footer__mark:hover span { color: inherit; }
   z-index: 2;
 }
 .arbeiten-page .nav-link { color: rgba(17, 17, 15, .58); }
-.arbeiten-page .nav-link.is-active,
+.arbeiten-page .nav-link.is-active { color: var(--ink); }
 .arbeiten-intro { padding-bottom: clamp(3.5rem, 6.5vw, 5.5rem); padding-top: clamp(4.75rem, 8.5vw, 7.5rem); }
 .arbeiten-intro__copy { color: var(--muted); line-height: 1.65; margin: 2.4rem 0 0 auto; max-width: 22rem; }
 .page-title { font-family: var(--display); font-size: clamp(2.8rem, 7vw, 7.4rem); font-weight: 400; letter-spacing: -.09em; line-height: .87; margin: 4rem 0 0; }
@@ -604,19 +604,25 @@ a.page-footer__mark:hover span { color: inherit; }
 .filter-button:hover::after,
 .filter-button.is-active::after { transform: scaleX(1); }
 .projects { padding-bottom: clamp(6rem, 10vw, 9.5rem); }
-.project-grid { align-items: start; display: grid; gap: clamp(3.5rem, 6vw, 5.5rem) clamp(1.75rem, 3.4vw, 3rem); grid-template-columns: repeat(12, 1fr); }
+.project-grid {
+  align-items: start;
+  display: grid;
+  gap: clamp(3.5rem, 6vw, 5.5rem) clamp(1.75rem, 3.4vw, 3rem);
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(12, 1fr);
+}
 .project-card { grid-column: span 6; margin-top: 0; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .project-card.is-filtering { opacity: 0; transform: translateY(1rem); }
 .project-card.is-hidden { display: none; }
 .project-card__media { aspect-ratio: 16 / 9; background: #d8d4cc; display: block; overflow: hidden; position: relative; }
 .project-card__media video { height: 100%; inset: 0; object-fit: cover; opacity: 0; position: absolute; transition: opacity .55s var(--ease); width: 100%; }
 .project-card__media video[src*="berlin-preview"] { transform: scale(1.12); }
-.project-grid.is-filtered .project-card[data-category~="photography"] { grid-column: span 4; }
-.project-grid.is-filtered .project-card[data-category~="photography"] .project-card__media { aspect-ratio: 4 / 5; }
-.project-grid.is-filtered .project-card--landscape[data-category~="photography"] { grid-column: span 6; }
-.project-grid.is-filtered .project-card--landscape[data-category~="photography"] .project-card__media { aspect-ratio: 3 / 2; }
-.project-grid.is-filtered .project-card[data-category~="reels"] { grid-column: span 4; }
-.project-grid.is-filtered .project-card[data-category~="reels"] .project-card__media { aspect-ratio: 9 / 16; }
+.project-card[data-category~="photography"] { grid-column: span 4; }
+.project-card[data-category~="photography"] .project-card__media { aspect-ratio: 4 / 5; }
+.project-card--landscape[data-category~="photography"] { grid-column: span 6; }
+.project-card--landscape[data-category~="photography"] .project-card__media { aspect-ratio: 3 / 2; }
+.project-card[data-category~="reels"] { grid-column: span 4; }
+.project-card[data-category~="reels"] .project-card__media { aspect-ratio: 9 / 16; }
 .split-title > span,
 .split-title > em { display: block; }
 .project-card__media img { height: 100%; object-fit: cover; position: relative; transition: transform 1.35s var(--ease), filter 1.35s var(--ease), opacity .45s var(--ease); width: 100%; z-index: 1; }
@@ -793,8 +799,9 @@ a.page-footer__mark:hover span { color: inherit; }
 .project-card.reveal:not(.is-visible) .project-card__media img { transform: scale(1.08); }
 @media (max-width: 960px) {
   .project-grid { gap: clamp(3.25rem, 6vw, 4.5rem) clamp(1.25rem, 2.5vw, 2rem); }
-  .project-grid.is-filtered .project-card[data-category~="photography"],
-  .project-grid.is-filtered .project-card[data-category~="reels"] { grid-column: span 5; }
+  .project-card[data-category~="photography"],
+  .project-card[data-category~="reels"] { grid-column: span 5; }
+  .project-card--landscape[data-category~="photography"] { grid-column: span 6; }
   .hero__content { max-width: min(40rem, calc(100% - 2rem)); }}
 
 @media (max-width: 700px) {
@@ -890,9 +897,9 @@ a.page-footer__mark:hover span { color: inherit; }
   .filter-button { flex: 0 0 auto; white-space: nowrap; }
   .project-grid { gap: 3.25rem 1.15rem; }
   .project-card { grid-column: span 12; }
-  .project-grid.is-filtered .project-card[data-category~="photography"],
-  .project-grid.is-filtered .project-card[data-category~="reels"] { grid-column: span 6; }
-  .project-grid.is-filtered .project-card--landscape[data-category~="photography"] { grid-column: span 12; }
+  .project-card[data-category~="photography"],
+  .project-card[data-category~="reels"] { grid-column: span 6; }
+  .project-card--landscape[data-category~="photography"] { grid-column: span 12; }
   .project-card__meta { display: block; }
   .project-card__meta span { display: block; margin-top: .25rem; }
   .reel-feed { align-items: stretch; padding: .55rem; }

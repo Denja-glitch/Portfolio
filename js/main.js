@@ -1469,7 +1469,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
   if (worksGrid) {
     const dialStrip = document.querySelector('[data-works-dial]');
-    const dialName = document.querySelector('[data-works-name]');
     const dialCount = document.querySelector('[data-works-count]');
     const getWorkCards = () => [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
     let workCards = getWorkCards();
@@ -1515,7 +1514,6 @@ document.addEventListener('DOMContentLoaded', () => {
       activeWork = card;
       activeIndex = index;
       if (changed) workCards.forEach((item) => item.classList.toggle('is-active', item === card));
-      if (dialName) dialName.textContent = card.querySelector('h3')?.textContent.trim() || '';
       if (dialCount) {
         const total = String(workCards.length).padStart(2, '0');
         const current = String(index + 1).padStart(2, '0');

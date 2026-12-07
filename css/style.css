@@ -889,8 +889,9 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-works__grid::-webkit-scrollbar { display: none; }
   .home-work { flex: 0 0 72vw; scroll-snap-align: start; transform: none; width: 72vw; }
   .home-work__media { aspect-ratio: 4 / 5; max-height: 52svh; }
+  .home-works__viewport { height: auto; margin: 0; }
   .home-work__media::before { display: none; }
-  .home-work__meta { opacity: 1; pointer-events: auto; }
+  .home-work__meta { display: block; opacity: 1; pointer-events: auto; }
   .home-works__focus,
   .home-works__dial { display: none; }
   .home-work__meta { display: block; }
@@ -1013,11 +1014,16 @@ a.page-footer__mark:hover span { color: inherit; }
 }
 
 @media (min-width: 701px) {
-  .home-works { --intro-room: clamp(4rem, 15svh, 8rem); --work-h: min(44svh, 24rem); --work-w: min(58vw, calc(var(--work-h) * 1.7778)); }
+  .home-works { --intro-room: clamp(3rem, 10svh, 5rem); --work-h: min(44svh, 24rem); --work-w: min(58vw, calc(var(--work-h) * 1.7778)); }
   .home-works__stage { margin-inline: calc(var(--page-pad) * -1); position: relative; }
+  .home-works__viewport {
+    height: var(--work-h);
+    margin-block: var(--intro-room);
+    position: relative;
+  }
   .home-works__focus {
     display: block;
-    height: var(--work-h);
+    height: 100%;
     left: 50%;
     pointer-events: none;
     position: absolute;
@@ -1062,13 +1068,12 @@ a.page-footer__mark:hover span { color: inherit; }
     width: 3px;
   }
   .home-works__grid {
-    align-items: start;
+    align-items: center;
     cursor: grab;
     display: flex;
     gap: clamp(1.6rem, 2.8vw, 2.8rem);
-    margin-block: calc(var(--intro-room) * -1);
+    height: 100%;
     overflow-x: auto;
-    padding-block: var(--intro-room);
     padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
     scroll-padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
     scroll-snap-type: x mandatory;
@@ -1080,15 +1085,10 @@ a.page-footer__mark:hover span { color: inherit; }
     --ratio: 1.7778;
     flex: 0 0 auto;
     scroll-snap-align: center;
-    transition: transform .55s var(--ease);
-    width: min(58vw, calc(var(--work-h) * var(--ratio)));
-    will-change: transform;
+    width: var(--work-w);
   }
-  .home-work:nth-child(2) { --ratio: .8; }
-  .home-work.is-active {
-    transform: scale(1.03);
-    z-index: 3;
-  }
+  .home-work:nth-child(2) { --ratio: .8; width: min(42vw, calc(var(--work-h) * var(--ratio))); }
+  .home-work.is-active { z-index: 3; }
   .home-work__media { aspect-ratio: auto; height: var(--work-h); }
   .home-work__media::before {
     background: rgba(0, 0, 0, .62);
@@ -1101,43 +1101,31 @@ a.page-footer__mark:hover span { color: inherit; }
     z-index: 2;
   }
   .home-work.is-active .home-work__media::before { opacity: 0; }
-  .home-work__meta {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .45s var(--ease);
-  }
-  .home-work.is-active .home-work__meta {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .home-work__meta { display: none; }
   .home-works__dial {
     align-items: center;
     color: rgba(243, 241, 236, .55);
     display: grid;
     font-size: .58rem;
-    gap: 1rem;
-    grid-template-columns: minmax(7rem, 1fr) minmax(12rem, 22rem) minmax(4rem, 1fr);
+    grid-template-columns: 1fr auto 1fr;
     letter-spacing: .14em;
-    margin-top: 1.6rem;
+    margin-top: .35rem;
     padding-inline: var(--page-pad);
+    position: relative;
     text-transform: uppercase;
   }
-  .home-works__dial-name {
-    color: rgba(243, 241, 236, .78);
-    justify-self: start;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .home-works__dial-count { justify-self: end; text-align: right; }
   .home-works__dial-viewport {
+    grid-column: 2;
     height: 1.6rem;
     justify-self: center;
     mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
     overflow: hidden;
     position: relative;
-    width: 100%;
+    width: min(22rem, 56vw);
+  }
+  .home-works__dial-count {
+    grid-column: 3;
+    justify-self: end;
   }
   .home-works__dial-marker {
     background: #f3f1ec;
@@ -1590,8 +1578,7 @@ html::-webkit-scrollbar { display: none; }
   .home-works__grid.is-dragging .home-work { transition: none; }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
-  .home-work { transform: none !important; transition: none !important; }
+  .home-work { transition: none !important; }
   .home-work__media::before { opacity: .45; }
   .home-work.is-active .home-work__media::before { opacity: 0; }
-  .home-work__media::after { display: none; }
 }

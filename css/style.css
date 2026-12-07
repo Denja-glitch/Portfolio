@@ -155,9 +155,22 @@ em { font-style: italic; }
 .about__portrait img { height: 100%; object-fit: cover; object-position: 52% 28%; width: 100%; }
 .about .text-link { margin-top: 1.15rem; }
 /* 3 · Startseite: Intro-Statement & Ausgewählte Arbeiten */
-.home-intro { align-items: center; background: var(--ink); color: var(--paper); display: flex; justify-content: center; min-height: 100vh; min-height: 100svh; }
+.home-intro { align-items: center; background: var(--ink); color: var(--paper); display: flex; justify-content: center; min-height: 100vh; min-height: 100svh; text-align: center; }
 .home-intro .statement__title { color: var(--paper); }
-.statement__title { font-family: var(--display); font-size: clamp(2.6rem, 6.4vw, 6.2rem); font-weight: 400; letter-spacing: -.09em; line-height: .9; margin: 0; text-align: center; }
+.statement__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: -.09em;
+  line-height: .92;
+  margin: 0;
+  text-align: center;
+}
+.statement__title > span,
+.statement__title > em { display: block; text-align: center; }
 .statement__title em { color: inherit; font-style: italic; }
 .text-link { border-bottom: 1px solid var(--ink); display: inline-block; font-size: .7rem; margin-top: 1rem; padding-bottom: .5rem; text-transform: uppercase; }
 

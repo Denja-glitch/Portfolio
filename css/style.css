@@ -231,18 +231,6 @@ em { font-style: italic; }
 .home-work__meta { align-items: end; display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; }
 .home-work__meta h3 { font-family: var(--display); font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; margin: 0; }
 .home-work__meta span { color: var(--muted); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
-.home-works__bar {
-  align-items: center;
-  color: var(--muted);
-  display: none;
-  font-size: .62rem;
-  gap: 1.5rem;
-  justify-content: space-between;
-  letter-spacing: .12em;
-  margin-top: 1.25rem;
-  text-transform: uppercase;
-}
-.home-works__hint { opacity: .72; }
 .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 2rem; }
 .section-heading h2 { font-family: var(--display); font-size: clamp(2.1rem, 4vw, 4rem); font-weight: 400; letter-spacing: -.08em; line-height: .95; margin: .7rem 0 0; }
 
@@ -898,10 +886,11 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-works .section-heading .text-link { margin-top: 1.5rem; }
   .home-works__grid { display: flex; gap: 1rem; margin: calc(var(--intro-room) * -1) calc(var(--page-pad) * -1); overflow-x: auto; padding: var(--intro-room) var(--page-pad) calc(var(--intro-room) + 1.5rem); scroll-padding-inline: var(--page-pad); scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .home-works__grid::-webkit-scrollbar { display: none; }
-  .home-work { flex: 0 0 72vw; opacity: 1; filter: none; scroll-snap-align: start; transform: none; }
+  .home-work { flex: 0 0 72vw; scroll-snap-align: start; transform: none; width: 72vw; }
   .home-work__media { aspect-ratio: 4 / 5; max-height: 52svh; }
+  .home-work__media::before,
   .home-work__media::after { display: none; }
-  .home-works__bar { display: none; }
+  .home-work__meta { opacity: 1; pointer-events: auto; }
   .home-work__meta { display: block; }
   .home-work__meta span { display: block; margin-top: .25rem; }
   .arbeiten-intro { padding-bottom: clamp(2.75rem, 8vw, 4rem); padding-top: clamp(3.5rem, 12vw, 5.25rem); }
@@ -1022,13 +1011,13 @@ a.page-footer__mark:hover span { color: inherit; }
 }
 
 @media (min-width: 701px) {
-  .home-works { --intro-room: clamp(4rem, 15svh, 8rem); --work-h: min(52svh, 28rem); --work-w: calc(var(--work-h) * 1.7778); }
+  .home-works { --intro-room: clamp(4rem, 15svh, 8rem); --work-h: min(44svh, 24rem); --work-w: min(58vw, calc(var(--work-h) * 1.7778)); }
   .home-works__stage { margin-inline: calc(var(--page-pad) * -1); }
   .home-works__grid {
-    align-items: center;
+    align-items: start;
     cursor: grab;
     display: flex;
-    gap: clamp(1.4rem, 2.4vw, 2.4rem);
+    gap: clamp(1.6rem, 2.8vw, 2.8rem);
     margin-block: calc(var(--intro-room) * -1);
     overflow-x: auto;
     padding-block: var(--intro-room);
@@ -1042,21 +1031,28 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-work {
     --ratio: 1.7778;
     flex: 0 0 auto;
-    opacity: .42;
-    filter: brightness(.58) saturate(.9);
     scroll-snap-align: center;
-    transition: opacity .55s var(--ease), filter .55s var(--ease), transform .55s var(--ease);
-    width: calc(var(--work-h) * var(--ratio));
-    will-change: opacity, filter, transform;
+    transition: transform .55s var(--ease);
+    width: min(58vw, calc(var(--work-h) * var(--ratio)));
+    will-change: transform;
   }
   .home-work:nth-child(2) { --ratio: .8; }
   .home-work.is-active {
-    filter: none;
-    opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.03);
     z-index: 3;
   }
   .home-work__media { aspect-ratio: auto; height: var(--work-h); }
+  .home-work__media::before {
+    background: rgba(0, 0, 0, .62);
+    content: '';
+    inset: 0;
+    opacity: 1;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity .55s var(--ease);
+    z-index: 2;
+  }
+  .home-work.is-active .home-work__media::before { opacity: 0; }
   .home-work__media::after {
     background:
       linear-gradient(#f3f1ec, #f3f1ec) left top / 1.15rem 1.5px no-repeat,
@@ -1076,9 +1072,15 @@ a.page-footer__mark:hover span { color: inherit; }
     z-index: 4;
   }
   .home-work.is-active .home-work__media::after { opacity: .92; }
-  .home-work__meta { opacity: .35; transition: opacity .45s var(--ease); }
-  .home-work.is-active .home-work__meta { opacity: 1; }
-  .home-works__bar { display: flex; padding-inline: var(--page-pad); }
+  .home-work__meta {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s var(--ease);
+  }
+  .home-work.is-active .home-work__meta {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 /* 2 · Cursor und magnetische Elemente */
@@ -1429,13 +1431,26 @@ html::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .page-footer { --footer-p: 1; } }
 .page-footer--rise { display: flex; flex-direction: column; justify-content: space-between; margin-top: 0; min-height: 100svh; }
 
-/* Mit Maus: Titel erscheint nur beim Hovern (am Cursor), darunter steht nur die Kategorie. Touch-Geräte zeigen den Titel weiter. */
-/* Desktop mit Maus: Titel nur am Cursor; mobil immer unter der Vorschau */
+/* Arbeiten-Seite: Titel nur am Cursor; Home-Karussell zeigt Titel unter dem aktiven Bild */
 @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
-  .home-work__meta h3,
   .project-card__meta h3 { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
-  .home-work__meta,
   .project-card__meta { justify-content: flex-end; text-align: right; }
+  .home-work__meta {
+    justify-content: space-between;
+    text-align: left;
+  }
+  .home-work__meta h3 {
+    clip-path: none;
+    color: #f3f1ec;
+    font-size: .78rem;
+    height: auto;
+    letter-spacing: .08em;
+    overflow: visible;
+    position: static;
+    text-transform: uppercase;
+    white-space: normal;
+    width: auto;
+  }
 }
 @media (max-width: 700px) {
   .home-work__meta h3,
@@ -1473,6 +1488,8 @@ html::-webkit-scrollbar { display: none; }
   .home-works__grid.is-dragging .home-work { transition: none; }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
-  .home-work { filter: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .home-work { transform: none !important; transition: none !important; }
+  .home-work__media::before { opacity: .45; }
+  .home-work.is-active .home-work__media::before { opacity: 0; }
   .home-work__media::after { display: none; }
 }

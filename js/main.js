@@ -1467,7 +1467,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateScrollEffects();
   // Startseite: Fokus-Karussell für ausgewählte Arbeiten (Mitte aktiv, Drag + Snap)
   const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
-  const worksActiveLabel = document.querySelector('[data-works-active]');
   if (worksGrid) {
     const getWorkCards = () => [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
     let workCards = getWorkCards();
@@ -1475,13 +1474,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let focusFrame = 0;
 
     const setActiveWork = (card) => {
-      if (!card || card === activeWork) {
-        if (card && worksActiveLabel) worksActiveLabel.textContent = card.querySelector('h3')?.textContent.trim() || '';
-        return;
-      }
+      if (!card || card === activeWork) return;
       activeWork = card;
       workCards.forEach((item) => item.classList.toggle('is-active', item === card));
-      if (worksActiveLabel) worksActiveLabel.textContent = card.querySelector('h3')?.textContent.trim() || '';
     };
 
     const updateActiveWork = () => {

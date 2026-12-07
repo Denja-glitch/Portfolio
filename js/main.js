@@ -1,7 +1,270 @@
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Zeilenmaske: Display-Schrift steigt aus dem Schnitt, Buchstaben im Fliesstext färben sich ein.
+  const I18N = {
+    de: {
+      'meta.home.title': 'Denja Amstutz – Multimediaproducer | Film & Fotografie',
+      'meta.home.desc': 'Denja Amstutz ist Multimediaproducer. Portfolio mit Film, Fotografie und visuellem Erzählen.',
+      'meta.works.title': 'Arbeiten - Denja Amstutz',
+      'meta.works.desc': 'Ausgewählte Arbeiten aus den Bereichen Dokumentarfilm, Events, Drohne, Reels und Produktfotografie.',
+      'meta.about.title': 'Über mich - Denja Amstutz',
+      'meta.about.desc': 'Über Denja Amstutz: Fotografie, Social-Media-Content und filmisches Storytelling.',
+      'meta.contact.title': 'Kontakt - Denja Amstutz',
+      'meta.contact.desc': 'Kontakt zu Denja Amstutz für Multimedia Production, Film und Fotografie.',
+      'meta.privacy.title': 'Datenschutzerklärung - Denja Amstutz',
+      'meta.imprint.title': 'Impressum – Denja Amstutz',
+      'meta.404.title': 'Seite nicht gefunden - Denja Amstutz',
+      'nav.home': 'Startseite',
+      'nav.works': 'Arbeiten',
+      'nav.about': 'Über mich',
+      'nav.contact': 'Kontakt',
+      'nav.menu': 'Menü',
+      'nav.main': 'Hauptnavigation',
+      'nav.mobile': 'Mobile Navigation',
+      'nav.quick': 'Schnellnavigation',
+      'nav.footer': 'Footer-Navigation',
+      'nav.legal': 'Rechtliches',
+      'footer.nav': 'Navigation',
+      'footer.contact': 'Kontakt',
+      'footer.legal': 'Rechtliches',
+      'footer.privacy': 'Datenschutz',
+      'footer.imprint': 'Impressum',
+      'footer.email': 'E-Mail',
+      'footer.top': 'Nach oben',
+      'home.intro': 'Momente die bleiben.',
+      'home.worksLabel': 'Multimediaproducer · Film & Fotografie',
+      'home.worksTitle': 'Ausgewählte Arbeiten.',
+      'home.allWorks': 'Alle Arbeiten',
+      'works.label': 'Ausgewählte Arbeiten / 2024—26',
+      'works.title.a': 'Eine Sammlung',
+      'works.title.b': 'visueller Momente.',
+      'works.copy': 'Eine Auswahl an Arbeiten aus den Bereichen Fotografie und Film, bei denen Licht, Handwerk und Storytelling im Zentrum stehen.',
+      'works.filter': 'Projekte filtern',
+      'works.all': 'Alle',
+      'works.film': 'Film',
+      'works.photo': 'Fotografie',
+      'works.social': 'Social Media',
+      'works.projects': 'Projekte',
+      'works.openFilm': 'Film ansehen',
+      'works.openGallery': 'Galerie öffnen',
+      'works.openFeed': 'Feed ansehen',
+      'works.closeGallery': 'Galerie schliessen',
+      'works.closeStage': 'Bildansicht schliessen',
+      'works.closeFeed': 'Feed schliessen',
+      'works.prev': 'Zurück',
+      'works.next': 'Weiter',
+      'works.info': 'Info',
+      'type.film': 'Film',
+      'type.photo': 'Fotografie',
+      'type.event': 'Event-Recap',
+      'type.docPortrait': 'Dokumentarisches Portrait',
+      'type.campaign': 'Kampagne',
+      'type.portrait': 'Portraitfotografie',
+      'type.report': 'Bericht',
+      'type.eventPhoto': 'Eventfotografie',
+      'type.doc': 'Dokumentarfilm',
+      'type.reels': 'Reels',
+      'contact.create.a': 'Gemeinsam',
+      'contact.create.b': 'kreieren.',
+      'contact.topic': 'Worum geht es?',
+      'contact.choose': 'Bitte wählen',
+      'contact.other': 'Etwas anderes',
+      'contact.message': 'Nachricht',
+      'contact.send': 'Senden',
+      'contact.sending': 'Wird gesendet …',
+      'contact.sent': 'Danke dir! Ich melde mich bald bei dir.',
+      'contact.fail': 'Das hat leider nicht geklappt. Schreib mir direkt an <a href="mailto:hello@denjaamstutz.ch">hello@denjaamstutz.ch</a>.',
+      'contact.subject': 'Neue Anfrage über das Portfolio',
+      'thanks.eyebrow': 'Nachricht gesendet',
+      'thanks.close': 'Schliessen',
+      'thanks.text': 'Schön, dass du dich meldest. Ich lese deine Nachricht in Ruhe und antworte dir persönlich, meistens innerhalb von zwei Tagen.',
+      'thanks.title': 'Danke dir.',
+      'thanks.titleNamed': 'Danke dir, {name}.',
+      'about.im': 'Ich bin',
+      'about.label': 'Über mich',
+      'error.title.a': 'Seite nicht',
+      'error.title.b': 'gefunden.',
+      'error.game': 'Kleines Spiel',
+      'legal.label': 'Rechtliches',
+      'privacy.asOf': 'Stand: 7. November 2026'
+    },
+    en: {
+      'meta.home.title': 'Denja Amstutz – Multimedia Producer | Film & Photography',
+      'meta.home.desc': 'Denja Amstutz is a multimedia producer. Portfolio with film, photography and visual storytelling.',
+      'meta.works.title': 'Work - Denja Amstutz',
+      'meta.works.desc': 'Selected work across documentary film, events, drone, reels and product photography.',
+      'meta.about.title': 'About me - Denja Amstutz',
+      'meta.about.desc': 'About Denja Amstutz: photography, social media content and cinematic storytelling.',
+      'meta.contact.title': 'Contact - Denja Amstutz',
+      'meta.contact.desc': 'Get in touch with Denja Amstutz for multimedia production, film and photography.',
+      'meta.privacy.title': 'Privacy Policy - Denja Amstutz',
+      'meta.imprint.title': 'Imprint – Denja Amstutz',
+      'meta.404.title': 'Page not found - Denja Amstutz',
+      'nav.home': 'Home',
+      'nav.works': 'Work',
+      'nav.about': 'About',
+      'nav.contact': 'Contact',
+      'nav.menu': 'Menu',
+      'nav.main': 'Main navigation',
+      'nav.mobile': 'Mobile navigation',
+      'nav.quick': 'Quick navigation',
+      'nav.footer': 'Footer navigation',
+      'nav.legal': 'Legal',
+      'footer.nav': 'Navigation',
+      'footer.contact': 'Contact',
+      'footer.legal': 'Legal',
+      'footer.privacy': 'Privacy',
+      'footer.imprint': 'Imprint',
+      'footer.email': 'Email',
+      'footer.top': 'Back to top',
+      'home.intro': 'Moments that stay.',
+      'home.worksLabel': 'Multimedia producer · Film & Photography',
+      'home.worksTitle': 'Selected work.',
+      'home.allWorks': 'All work',
+      'works.label': 'Selected work / 2024—26',
+      'works.title.a': 'A collection of',
+      'works.title.b': 'visual moments.',
+      'works.copy': 'A selection of photography and film work centred on light, craft and storytelling.',
+      'works.filter': 'Filter projects',
+      'works.all': 'All',
+      'works.film': 'Film',
+      'works.photo': 'Photography',
+      'works.social': 'Social Media',
+      'works.projects': 'Projects',
+      'works.openFilm': 'Watch film',
+      'works.openGallery': 'Open gallery',
+      'works.openFeed': 'View feed',
+      'works.closeGallery': 'Close gallery',
+      'works.closeStage': 'Close image view',
+      'works.closeFeed': 'Close feed',
+      'works.prev': 'Back',
+      'works.next': 'Next',
+      'works.info': 'Info',
+      'type.film': 'Film',
+      'type.photo': 'Photography',
+      'type.event': 'Event recap',
+      'type.docPortrait': 'Documentary portrait',
+      'type.campaign': 'Campaign',
+      'type.portrait': 'Portrait photography',
+      'type.report': 'Report',
+      'type.eventPhoto': 'Event photography',
+      'type.doc': 'Documentary',
+      'type.reels': 'Reels',
+      'contact.create.a': 'Create',
+      'contact.create.b': 'together.',
+      'contact.topic': 'What’s this about?',
+      'contact.choose': 'Please choose',
+      'contact.other': 'Something else',
+      'contact.message': 'Message',
+      'contact.send': 'Send',
+      'contact.sending': 'Sending …',
+      'contact.sent': 'Thank you! I’ll get back to you soon.',
+      'contact.fail': 'That didn’t work. Write me directly at <a href="mailto:hello@denjaamstutz.ch">hello@denjaamstutz.ch</a>.',
+      'contact.subject': 'New enquiry via the portfolio',
+      'thanks.eyebrow': 'Message sent',
+      'thanks.close': 'Close',
+      'thanks.text': 'Thanks for reaching out. I’ll read your message carefully and reply personally, usually within two days.',
+      'thanks.title': 'Thank you.',
+      'thanks.titleNamed': 'Thank you, {name}.',
+      'about.im': "I'm",
+      'about.label': 'About me',
+      'error.title.a': 'Page not',
+      'error.title.b': 'found.',
+      'error.game': 'Little game',
+      'legal.label': 'Legal',
+      'privacy.asOf': 'Updated: 7 November 2026'
+    }
+  };
+
+  const t = (key, lang = document.documentElement.lang || 'de') => {
+    const pack = I18N[lang] || I18N.de;
+    return pack[key] ?? I18N.de[key] ?? key;
+  };
+
+  const setSiteLang = (lang) => {
+    const next = lang === 'en' ? 'en' : 'de';
+    document.documentElement.lang = next;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (!key) return;
+      const value = t(key, next);
+      const rise = el.querySelector(':scope > .line-mask > .line-rise, :scope > .line-rise');
+      const arrow = el.querySelector(':scope > .icon-arrow');
+      const count = el.matches('.filter-button') ? el.querySelector(':scope > span:not(.icon-arrow)') : null;
+      if (rise) {
+        rise.textContent = value;
+      } else if (el.classList.contains('ink-letters')) {
+        const readable = el.querySelector('.sr-only');
+        if (readable) readable.textContent = value;
+        const live = el.querySelector('[aria-hidden="true"]');
+        if (live) live.textContent = value;
+        else el.textContent = value;
+      } else if (arrow) {
+        el.replaceChildren(document.createTextNode(`${value} `), arrow);
+      } else if (count) {
+        el.replaceChildren(document.createTextNode(`${value} `), count);
+      } else if (el.hasAttribute('data-i18n-html')) {
+        el.innerHTML = value;
+      } else {
+        el.textContent = value;
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+      el.getAttribute('data-i18n-attr').split(',').forEach((pair) => {
+        const [attr, key] = pair.trim().split(':');
+        if (attr && key) el.setAttribute(attr, t(key, next));
+      });
+    });
+
+    document.querySelectorAll('[data-de][data-en], [data-de]').forEach((el) => {
+      if (!el.hasAttribute('data-en') && !el.hasAttribute('data-de')) return;
+      const value = el.getAttribute(`data-${next}`) || el.getAttribute('data-de');
+      if (value == null) return;
+      if (el.tagName === 'IMG') el.alt = value;
+      else if (el.hasAttribute('data-i18n-html') || /<\/?[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
+      else el.textContent = value;
+    });
+
+    document.querySelectorAll('[data-lang-copy]').forEach((el) => {
+      el.hidden = el.getAttribute('data-lang-copy') !== next;
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      const on = btn.getAttribute('data-set-lang') === next;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    const page = document.body.dataset.page || '';
+    const titleKey = page ? `meta.${page}.title` : '';
+    if (titleKey && I18N.de[titleKey]) document.title = t(titleKey, next);
+    const desc = document.querySelector('meta[name="description"]');
+    const descKey = page ? `meta.${page}.desc` : '';
+    if (desc && descKey && I18N.de[descKey]) desc.setAttribute('content', t(descKey, next));
+
+    document.querySelectorAll('.float-nav__home').forEach((el) => { el.setAttribute('aria-label', t('nav.home', next)); });
+    document.querySelectorAll('.float-nav a:not(.float-nav__home)').forEach((el) => {
+      const href = el.getAttribute('href') || '';
+      if (href.includes('arbeiten')) el.textContent = t('nav.works', next);
+      else if (href.includes('ueber-mich')) el.textContent = t('nav.about', next);
+      else if (href.includes('kontakt')) el.textContent = t('nav.contact', next);
+    });
+    const floatNav = document.querySelector('.float-nav');
+    if (floatNav) floatNav.setAttribute('aria-label', t('nav.quick', next));
+
+    try { localStorage.setItem('site-lang', next); } catch (e) { /* ignore */ }
+    document.dispatchEvent(new CustomEvent('site:lang', { detail: { lang: next } }));
+  };
+
+  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => setSiteLang(btn.getAttribute('data-set-lang')));
+  });
+
+  let savedLang = 'de';
+  try { savedLang = localStorage.getItem('site-lang') || sessionStorage.getItem('about-lang') || 'de'; } catch (e) { savedLang = 'de'; }
+  if (savedLang === 'en') setSiteLang('en');
+
   document.querySelectorAll('.split-title > span, .split-title > em, .section-heading h2').forEach((line) => {
     if (line.querySelector('.line-rise')) return;
     const rise = document.createElement('span');
@@ -50,7 +313,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Seite hinter Overlays festsetzen (Menü, Lightbox, Reel-Feed), auch auf dem Handy.
   let scrollLocks = 0;
   let lockedScrollY = 0;
   const lockScroll = () => {
@@ -66,7 +328,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
   };
 
-  // Animiert Elemente erst dann, wenn sie in den sichtbaren Bereich kommen.
   const revealElements = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -109,7 +370,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Eigenes Dropdown (ersetzt die native Auswahlliste, behält das <select> für das Formular)
   document.querySelectorAll('select[data-custom-select]').forEach((select) => {
     const wrap = document.createElement('div');
     wrap.className = 'select';
@@ -165,16 +425,22 @@ document.addEventListener('DOMContentLoaded', () => {
     wrap.append(button, list);
     select.after(wrap);
     sync();
+    document.addEventListener('site:lang', () => {
+      items.forEach((item, i) => {
+        const option = select.options[i];
+        if (option) item.textContent = option.textContent;
+      });
+      sync();
+    });
   });
 
-  // Desktop: Beim Scrollen verwandelt sich die Navigation in eine kleine, schwebende Lightbox
   const siteHeader = document.querySelector('.site-header');
   const desktopQuery = window.matchMedia('(min-width: 701px)');
   if (siteHeader && !document.body.matches('.about-page, .kontakt-page')) {
-    const links = siteHeader.querySelectorAll('.main-nav .nav-link, .header-contact');
+    const links = siteHeader.querySelectorAll('.main-nav .nav-link');
     const floatNav = document.createElement('nav');
     floatNav.className = 'float-nav';
-    floatNav.setAttribute('aria-label', 'Schnellnavigation');
+    floatNav.setAttribute('aria-label', t('nav.quick'));
     floatNav.setAttribute('aria-hidden', 'true');
     const home = siteHeader.querySelector('.wordmark');
     const items = [];
@@ -182,16 +448,16 @@ document.addEventListener('DOMContentLoaded', () => {
       items.push({
         href: home.getAttribute('href'),
         cls: 'float-nav__home',
-        label: 'Startseite',
+        label: t('nav.home'),
         html: home.querySelector('.wordmark__logo')?.outerHTML || ''
       });
     }
     links.forEach((link) => {
-      const isContact = link.classList.contains('header-contact');
+      const key = link.getAttribute('data-i18n') || 'nav.works';
       items.push({
         href: link.getAttribute('href'),
-        text: isContact ? "Let's Talk" : link.textContent.trim(),
-        cls: isContact ? 'float-nav__cta' : '',
+        text: t(key),
+        cls: key === 'nav.contact' ? 'float-nav__cta' : '',
         active: link.classList.contains('is-active')
       });
     });
@@ -221,20 +487,20 @@ document.addEventListener('DOMContentLoaded', () => {
     updateFloatNav();
   }
 
-  // Unterschrift: wird entlang der Tinte geschrieben (Füllung breitet sich vom Anfang der Schrift aus)
   const signatureUrl = new URL('../assets/images/Unterschrift_Denja.svg', document.querySelector('script[src*="main.js"]')?.src || document.baseURI).href;
   let signaturePromise = null;
   const loadSignature = (width) => {
     signaturePromise = signaturePromise || fetch(signatureUrl)
       .then((response) => response.text())
       .then((text) => {
-        const svg = text
-          .replace(/\.cls-2\s*\{[^}]*\}/, '.cls-2 { fill: #000; stroke: none; }')
-          .replace(/\.st1\s*\{[^}]*\}/, '.st1 { fill: #000; stroke: none; }');
-        const viewBox = svg.match(/viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/);
+        const viewBox = text.match(/viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/);
         const ratio = viewBox ? Number(viewBox[2]) / Number(viewBox[1]) : 0.75;
         const height = Math.round(width * ratio);
-        const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+        const svg = text
+          .replace(/\.cls-2\s*\{[^}]*\}/, '.cls-2 { fill: #000; stroke: none; }')
+          .replace(/\.st1\s*\{[^}]*\}/, '.st1 { fill: #000; stroke: none; }')
+          .replace(/<svg\b/, `<svg width="${width}" height="${height}"`);
+        const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
         return new Promise((resolve, reject) => {
           const image = new Image();
           image.onload = () => {
@@ -278,7 +544,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 queue[tail++] = n;
               }
             }
-            // Getrennte Teile (z. B. der Punkt auf dem i) erscheinen am Schluss
             for (let i = 0; i < total; i += 1) if (dist[i] === -1 && cover[i] > 0) dist[i] = max + 12;
             resolve({ width, height, cover, dist, max: max + 12 });
           };
@@ -288,7 +553,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     return signaturePromise;
   };
-  // Danke-Popup: Unterschrift per SVG-Maske «nachschreiben»
   const thanksSignatureUrl = new URL('../assets/images/Unterschrift_Denja_Nachzeichnung.svg', document.querySelector('script[src*="main.js"]')?.src || document.baseURI).href;
   let thanksSignatureMarkup = null;
   const loadThanksSignature = () => {
@@ -303,9 +567,8 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/id="thanks-schreib-maske"/g, `id="${uid}"`)
       .replace(/url\(#thanks-schreib-maske\)/g, `url(#${uid})`);
     if (reduceMotion) host.querySelector('.thanks__script')?.classList.add('is-drawn');
-  }).catch(() => {});
+  });
 
-  // Über mich: „Ich bin“ + grüne Unterschrift (statisch; auf sichtbare Striche zugeschnitten, damit sie so hoch wie der Text wirkt)
   const aboutScript = document.querySelector('[data-about-script]');
   if (aboutScript) {
     const width = 720;
@@ -323,6 +586,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (x > maxX) maxX = x;
         if (y > maxY) maxY = y;
       }
+      if (maxX < minX || maxY < minY) {
+        minX = 0;
+        minY = 0;
+        maxX = data.width - 1;
+        maxY = data.height - 1;
+      }
       const pad = 6;
       minX = Math.max(0, minX - pad);
       minY = Math.max(0, minY - pad);
@@ -332,6 +601,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const cropH = Math.max(1, maxY - minY + 1);
       aboutScript.width = cropW;
       aboutScript.height = cropH;
+      aboutScript.style.height = '0.95em';
+      aboutScript.style.width = `${((cropW / cropH) * 0.95).toFixed(3)}em`;
       const ctx = aboutScript.getContext('2d');
       const image = ctx.createImageData(cropW, cropH);
       const [r, g, b] = [92, 118, 80];
@@ -350,7 +621,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch(() => {});
   }
 
-  // Danke-Popup nach dem Absenden
   const showThanks = (name) => {
     const first = (name || '').trim().split(/\s+/)[0];
     const overlay = document.createElement('div');
@@ -360,13 +630,15 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.setAttribute('aria-labelledby', 'thanks-title');
     overlay.innerHTML = '<div class="thanks__backdrop" data-thanks-close></div>'
       + '<div class="thanks__panel">'
-      + '<button class="thanks__close" type="button" data-thanks-close aria-label="Schliessen">&times;</button>'
-      + '<p class="thanks__eyebrow">Nachricht gesendet</p>'
+      + `<button class="thanks__close" type="button" data-thanks-close aria-label="${t('thanks.close')}">&times;</button>`
+      + `<p class="thanks__eyebrow">${t('thanks.eyebrow')}</p>`
       + '<h2 class="thanks__title" id="thanks-title"></h2>'
-      + '<p class="thanks__text">Schön, dass du dich meldest. Ich lese deine Nachricht in Ruhe und antworte dir persönlich, meistens innerhalb von zwei Tagen.</p>'
+      + `<p class="thanks__text">${t('thanks.text')}</p>`
       + '<div class="thanks__script-wrap" aria-hidden="true"></div>'
       + '</div>';
-    overlay.querySelector('#thanks-title').textContent = first ? `Danke dir, ${first}.` : 'Danke dir.';
+    overlay.querySelector('#thanks-title').textContent = first
+      ? t('thanks.titleNamed').replace('{name}', first)
+      : t('thanks.title');
     document.body.append(overlay);
     lockScroll();
     const close = () => {
@@ -377,24 +649,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const onKey = (event) => { if (event.key === 'Escape') close(); };
     overlay.querySelectorAll('[data-thanks-close]').forEach((el) => el.addEventListener('click', close));
     document.addEventListener('keydown', onKey);
-    mountThanksSignature(overlay.querySelector('.thanks__script-wrap'));
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    const openPanel = () => {
       overlay.classList.add('is-open');
-      overlay.querySelector('.thanks__close').focus({ preventScroll: true });
-    }));
+      overlay.querySelector('.thanks__close')?.focus({ preventScroll: true });
+    };
+    mountThanksSignature(overlay.querySelector('.thanks__script-wrap'))
+      .then(() => requestAnimationFrame(openPanel))
+      .catch(() => requestAnimationFrame(openPanel));
   };
 
-  // Kontaktformular: Anfrage über Formspree senden
   const form = document.querySelector('[data-contact-form]');
   if (form) {
     loadThanksSignature();
     const status = document.querySelector('[data-contact-status]');
     const submit = form.querySelector('[type="submit"]');
-    const fallback = 'Das hat leider nicht geklappt. Schreib mir direkt an <a href="mailto:hello@denjaamstutz.ch">hello@denjaamstutz.ch</a>.';
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       submit.disabled = true;
-      status.textContent = 'Wird gesendet …';
+      status.textContent = t('contact.sending');
       try {
         const response = await fetch(form.action, {
           method: 'POST',
@@ -405,17 +677,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const senderName = new FormData(form).get('name');
         form.reset();
         form.querySelectorAll('select[data-custom-select]').forEach((select) => select.dispatchEvent(new Event('change')));
-        status.textContent = 'Danke dir! Ich melde mich bald bei dir.';
+        status.textContent = t('contact.sent');
         showThanks(senderName);
       } catch (error) {
-        status.innerHTML = fallback;
+        status.innerHTML = t('contact.fail');
       } finally {
         submit.disabled = false;
       }
     });
   }
 
-  // Mobile Galerie: Richtung sperren – beim senkrechten Scrollen bleibt sie fix, seitliches Wischen bleibt möglich
   const lockGrid = document.querySelector('.home-works__grid');
   if (lockGrid) {
     let start = null;
@@ -452,7 +723,6 @@ document.addEventListener('DOMContentLoaded', () => {
     lockGrid.addEventListener('scroll', freeze, { passive: true });
   }
 
-  // Footer: Animation startet, sobald er wirklich sichtbar wird (aufgedeckt oder normal im Fluss)
   const footerAnim = document.querySelector('.page-footer--reveal, .page-footer--rise');
   if (footerAnim) {
     const hiddenBehind = footerAnim.classList.contains('page-footer--reveal');
@@ -595,7 +865,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return media;
     };
-
 
     // Fotoprojekte: Bilder schieben sich beim Scrollen von unten übereinander.
     const setStageInfo = (open) => {
@@ -1360,7 +1629,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Cursor: folgt der Maus und zeigt beim Hovern den Titel der Arbeit.
   if (canHoverPreview) {
     const cursor = document.createElement('div');
     cursor.className = 'cursor';
@@ -1424,9 +1692,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.addEventListener('mouseleave', () => { setTarget(null); cursor.classList.remove('is-visible'); document.documentElement.classList.remove('has-custom-cursor'); });
   }
 
-  // Magnetische Elemente: ziehen sich leicht zum Cursor.
   if (canHoverPreview && !reduceMotion) {
-    document.querySelectorAll('.header-contact, .filter-button, .page-footer__cta, .text-link').forEach((el) => {
+    document.querySelectorAll('.filter-button, .page-footer__cta, .text-link').forEach((el) => {
       el.classList.add('is-magnetic');
       el.addEventListener('mousemove', (event) => {
         const rect = el.getBoundingClientRect();
@@ -1442,7 +1709,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll-gekoppelt: Tiefe in den Fotos.
   const depthImages = [...document.querySelectorAll('.project-card__media img, .home-work__media img')];
 
   let scrollQueued = false;
@@ -1465,7 +1731,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', queueScrollEffects, { passive: true });
   window.addEventListener('resize', queueScrollEffects);
   updateScrollEffects();
-  // Startseite: Fokus-Karussell für ausgewählte Arbeiten (Mitte aktiv, Drag + Snap + Blenden-Skala)
   const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
   if (worksGrid) {
     const dialStrip = document.querySelector('[data-works-dial]');
@@ -1534,19 +1799,24 @@ document.addEventListener('DOMContentLoaded', () => {
       let best = workCards[0];
       let bestIndex = 0;
       let bestSigned = Infinity;
+      let bestFocus = 0;
       workCards.forEach((card, index) => {
         const rect = card.getBoundingClientRect();
         const signed = (rect.left + rect.width / 2) - centerX;
+        const range = Math.max(rect.width * 0.9, 1);
+        const focus = Math.max(0, Math.min(1, 1 - (Math.abs(signed) / range)));
+        card.style.setProperty('--focus', focus.toFixed(3));
         if (Math.abs(signed) < Math.abs(bestSigned)) {
           bestSigned = signed;
           best = card;
           bestIndex = index;
+          bestFocus = focus;
         }
       });
       const gap = Number.parseFloat(getComputedStyle(worksGrid).gap) || 0;
       const step = (workCards[bestIndex]?.offsetWidth || 1) + gap;
       const fractional = bestIndex + (bestSigned / step);
-      return { best, bestIndex, fractional, signed: bestSigned };
+      return { best, bestIndex, fractional, signed: bestSigned, bestFocus };
     };
 
     const updateDialPosition = (fractional) => {

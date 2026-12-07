@@ -3,19 +3,22 @@
 ```
 Portfolio/
 ├── index.html          Startseite
-├── 404.html            Fehlerseite (mit Moka-Kanne)
-├── vercel.json         Weiterleitungen alter Adressen (z. B. /contact.html)
-├── arbeiten/           Seite «Arbeiten» (Projektraster, Filter, Lightbox, Reel-Feed)
-├── ueber-mich/         Seite «Über mich»
-├── kontakt/            Kontaktseite mit Formular (Formspree) und Danke-Popup
+├── 404.html            Fehlerseite
+├── vercel.json         Redirects
+├── arbeiten/           Projektraster, Filter, Lightbox, Reel-Feed
+├── ueber-mich/         Über mich
+├── kontakt/            Formular (Formspree) + Danke-Popup
 ├── datenschutz/        Datenschutzerklärung
-├── css/                style.css, das gesamte Design
-├── js/                 main.js, alle Interaktionen (Navigation, Filter, Lightbox, Formular, Animationen)
+├── impressum/          Impressum
+├── css/style.css
+├── js/main.js
 ├── assets/
-│   ├── images/         Fotos als WebP, dazu Favicon und die zwei SVGs (Unterschrift, «Let's Talk»)
-│   └── videos/         Hero-Video und Hover-Video «Simons Kaffee»
-└── docs/screenshots/   Screenshots für die Dokumentation (nicht Teil der Website)
+│   ├── images/         WebP-Fotos, Favicon, Unterschrift-SVGs
+│   └── videos/         Hero- und Hover-Previews (lokal)
+└── docs/screenshots/   Dokumentation
 ```
 
-Jeder Seitenordner enthält nur eine `index.html`. So sind die Adressen sauber (`/kontakt/` statt `/kontakt.html`).
-Reels und Reel-Vorschaubilder liegen bei Cloudinary und sind in `js/main.js` eingetragen.
+Seiten liegen jeweils als `index.html` im Ordner (`/kontakt/`).
+
+**Lokal im Repo:** Fotos (`assets/images/`), Preview-/Hero-Videos (`assets/videos/`), Unterschriften-SVGs.
+**Extern:** Google Fonts, YouTube/Vimeo-Embeds in der Lightbox, Formspree fürs Kontaktformular, Cloudinary für den Reel-Feed.

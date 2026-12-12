@@ -1711,7 +1711,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (canHoverPreview && !reduceMotion) {
-    document.querySelectorAll('.filter-button, .page-footer__cta, .text-link').forEach((el) => {
+    document.querySelectorAll('.filter-button, .text-link').forEach((el) => {
       el.classList.add('is-magnetic');
       el.addEventListener('mousemove', (event) => {
         const rect = el.getBoundingClientRect();
@@ -1874,6 +1874,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });
+    worksGrid.addEventListener('wheel', (event) => {
+      if (window.innerWidth <= 700) return;
+      const dominantX = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      const delta = dominantX ? event.deltaX : event.deltaY;
+      if (!delta) return;
+      const maxScroll = worksGrid.scrollWidth - worksGrid.clientWidth;
+      if (maxScroll <= 0) return;
+      const next = Math.min(maxScroll, Math.max(0, worksGrid.scrollLeft + delta));
+      if (next === worksGrid.scrollLeft) return;
+      event.preventDefault();
+      worksGrid.scrollLeft = next;
+      queueFocusUpdate();
+    }, { passive: false });
     window.addEventListener('resize', () => {
       dialBuiltFor = 0;
       queueFocusUpdate();

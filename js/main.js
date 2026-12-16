@@ -500,72 +500,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateFloatNav();
   }
 
-  const signatureUrl = new URL('../assets/images/Unterschrift_Denja.svg', document.querySelector('script[src*="main.js"]')?.src || document.baseURI).href;
-  let signaturePromise = null;
-  const loadSignature = (width) => {
-    signaturePromise = signaturePromise || fetch(signatureUrl)
-      .then((response) => response.text())
-      .then((text) => {
-        const viewBox = text.match(/viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/);
-        const ratio = viewBox ? Number(viewBox[2]) / Number(viewBox[1]) : 0.75;
-        const height = Math.round(width * ratio);
-        const svg = text
-          .replace(/\.cls-2\s*\{[^}]*\}/, '.cls-2 { fill: #000; stroke: none; }')
-          .replace(/\.st1\s*\{[^}]*\}/, '.st1 { fill: #000; stroke: none; }')
-          .replace(/<svg\b/, `<svg width="${width}" height="${height}"`);
-        const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-        return new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => {
-            const buffer = document.createElement('canvas');
-            buffer.width = width;
-            buffer.height = height;
-            const ctx = buffer.getContext('2d', { willReadFrequently: true });
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(image, 0, 0, width, height);
-            URL.revokeObjectURL(url);
-            const pixels = ctx.getImageData(0, 0, width, height).data;
-            const total = width * height;
-            const cover = new Uint8Array(total);
-            let start = -1;
-            let startX = width;
-            for (let i = 0; i < total; i += 1) {
-              const value = 255 - pixels[i * 4];
-              cover[i] = value;
-              if (value > 140) {
-                const x = i % width;
-                if (x < startX) { startX = x; start = i; }
-              }
-            }
-            const dist = new Int32Array(total).fill(-1);
-            const queue = new Int32Array(total);
-            let head = 0;
-            let tail = 0;
-            let max = 0;
-            if (start >= 0) { dist[start] = 0; queue[tail++] = start; }
-            while (head < tail) {
-              const index = queue[head++];
-              const x = index % width;
-              const next = dist[index] + 1;
-              const around = [x > 0 ? index - 1 : -1, x < width - 1 ? index + 1 : -1, index - width, index + width];
-              for (let k = 0; k < 4; k += 1) {
-                const n = around[k];
-                if (n < 0 || n >= total || dist[n] !== -1 || cover[n] < 60) continue;
-                dist[n] = next;
-                if (next > max) max = next;
-                queue[tail++] = n;
-              }
-            }
-            for (let i = 0; i < total; i += 1) if (dist[i] === -1 && cover[i] > 0) dist[i] = max + 12;
-            resolve({ width, height, cover, dist, max: max + 12 });
-          };
-          image.onerror = reject;
-          image.src = url;
-        });
-      });
-    return signaturePromise;
-  };
   const thanksSignatureUrl = new URL('../assets/images/Unterschrift_Denja_Nachzeichnung.svg', document.querySelector('script[src*="main.js"]')?.src || document.baseURI).href;
   let thanksSignatureMarkup = null;
   const loadThanksSignature = () => {
@@ -581,58 +515,6 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/url\(#thanks-schreib-maske\)/g, `url(#${uid})`);
     if (reduceMotion) host.querySelector('.thanks__script')?.classList.add('is-drawn');
   });
-
-  const aboutScript = document.querySelector('[data-about-script]');
-  if (aboutScript) {
-    const width = 720;
-    loadSignature(width).then((data) => {
-      let minX = data.width;
-      let minY = data.height;
-      let maxX = 0;
-      let maxY = 0;
-      for (let i = 0; i < data.cover.length; i += 1) {
-        if (data.cover[i] < 40) continue;
-        const x = i % data.width;
-        const y = (i / data.width) | 0;
-        if (x < minX) minX = x;
-        if (y < minY) minY = y;
-        if (x > maxX) maxX = x;
-        if (y > maxY) maxY = y;
-      }
-      if (maxX < minX || maxY < minY) {
-        minX = 0;
-        minY = 0;
-        maxX = data.width - 1;
-        maxY = data.height - 1;
-      }
-      const pad = 6;
-      minX = Math.max(0, minX - pad);
-      minY = Math.max(0, minY - pad);
-      maxX = Math.min(data.width - 1, maxX + pad);
-      maxY = Math.min(data.height - 1, maxY + pad);
-      const cropW = Math.max(1, maxX - minX + 1);
-      const cropH = Math.max(1, maxY - minY + 1);
-      aboutScript.width = cropW;
-      aboutScript.height = cropH;
-      aboutScript.style.height = '0.95em';
-      aboutScript.style.width = `${((cropW / cropH) * 0.95).toFixed(3)}em`;
-      const ctx = aboutScript.getContext('2d');
-      const image = ctx.createImageData(cropW, cropH);
-      const [r, g, b] = [92, 118, 80];
-      const out = image.data;
-      for (let y = 0; y < cropH; y += 1) {
-        for (let x = 0; x < cropW; x += 1) {
-          const src = (minY + y) * data.width + (minX + x);
-          const k = (y * cropW + x) * 4;
-          out[k] = r;
-          out[k + 1] = g;
-          out[k + 2] = b;
-          out[k + 3] = data.cover[src];
-        }
-      }
-      ctx.putImageData(image, 0, 0);
-    }).catch(() => {});
-  }
 
   const showThanks = (name) => {
     const first = (name || '').trim().split(/\s+/)[0];
@@ -756,11 +638,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const updateFooterProgress = () => {
         footerTicking = false;
         const footerHeight = footerAnim.offsetHeight || 1;
-        // Aufgedeckter Footer: sichtbar ist, was unter der Unterkante des Inhalts liegt. Sonst: was im Fenster liegt.
         const top = hiddenBehind && pageMain ? Math.max(0, pageMain.getBoundingClientRect().bottom) : footerAnim.getBoundingClientRect().top;
         const visible = Math.min(footerHeight, Math.max(0, window.innerHeight - top));
         const ratio = visible / footerHeight;
-        // Farbwechsel schwarz -> hell läuft mit dem Scrollen (weich nachgezogen)
         footerTarget = Math.min(1, Math.max(0, (ratio - 0.6) / 0.4));
         if (!footerRaf) footerRaf = window.requestAnimationFrame(easeFooter);
         if (ratio > 0.3) footerAnim.classList.add('is-revealed');
@@ -879,7 +759,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return media;
     };
 
-    // Fotoprojekte: Bilder schieben sich beim Scrollen von unten übereinander.
     const setStageInfo = (open) => {
       stageSheet.classList.toggle('is-open', open);
       stageSheet.setAttribute('aria-hidden', String(!open));
@@ -1146,7 +1025,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       window.requestAnimationFrame(() => window.requestAnimationFrame(openHero));
       video?.play()?.catch(() => {});
-      // Hero-Loop: Clips wechseln sich ab (weiche Überblendung), danach beginnt es von vorn
       if (clips.length > 1) {
         let current = 0;
         clips.forEach((clip, index) => {
@@ -1704,7 +1582,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       updateTarget(event.clientX, event.clientY, event.target);
     }, { passive: true });
-    // Auch beim Scrollen prüfen, was unter dem Cursor liegt (sonst bleibt der Titel hängen)
     const recheckTarget = () => {
       if (!activeTarget) return;
       updateTarget(tx, ty, document.elementFromPoint(tx, ty));

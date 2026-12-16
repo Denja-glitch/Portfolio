@@ -29,7 +29,7 @@ Statt einer klassischen Bildergalerie entsteht eine **interaktive Storytelling-W
 **Methoden / Technologien**
 - Eigenes statisches Webprojekt (HTML / CSS / Vanilla JS)
 - Interaktion & Motion (Karussell, Hover-Previews, Signatur-Animation)
-- Externe Dienste nur dort, wo sinnvoll: Vercel, Formspree, Cloudinary, YouTube/Vimeo, Google Fonts
+- Externe Dienste nur dort, wo sinnvoll: Vercel, Formspree, Cloudinary, YouTube/Vimeo, Adobe Fonts, Google Fonts
 
 Bezug zu Interaktiven Medien: **Webprojekt** mit Fokus auf UX, Motion und medialer Präsentation (Film/Foto).
 
@@ -53,11 +53,12 @@ Umgesetzt als:
 | Arbeiten | Filter, unterschiedliche Formate, Lightbox, Foto-Stage, Reel-Feed |
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |
+| 404 | Eigene Fehlerseite mit kleinem Bialetti-Herd-Spiel (Herd an/aus, Dampf & Kaffee) |
 | Global | Mobile-Menü, Float-Nav (Desktop), Footer, Datenschutz, Impressum |
 
 ## 5. Technik
 - HTML / CSS / Vanilla JS (kein Build-Schritt nötig)
-- Google Fonts: DM Sans + Space Grotesk
+- Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (Google Fonts)
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
 - Lokale WebP-Bilder und komprimierte MP4-Previews
 
@@ -79,7 +80,7 @@ Portfolio/
 ├── ueber-mich/
 ├── kontakt/
 ├── impressum/ · datenschutz/
-├── 404.html · vercel.json
+├── 404.html · vercel.json     404 + Bialetti-Spiel
 ├── css/style.css
 ├── js/main.js
 ├── assets/images|videos
@@ -120,7 +121,7 @@ Coaching-Phase gemäss Semesterplan bis **04.12.2026**.
 ## 11. Ressourcen
 - MDN: `object-fit`, `clip-path`, `matchMedia`, Scroll Snap, View Transitions
 - FFmpeg (Preview-Videos)
-- Cloudinary, Formspree, Vercel, Google Fonts
+- Cloudinary, Formspree, Vercel, Adobe Fonts, Google Fonts
 - Semesterunterlagen IM5 HS26 (Ateliersemester Interaktive Medien)
 
 ## 12. Screenshots
@@ -144,6 +145,6 @@ Das Projekt verbindet gestalterischen Anspruch (Portfolio als Erlebnis) mit hand
 Impressum mit Name, E-Mail, Domain und Hosting – **ohne Privatadresse** (bewusst). Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
-**2026-12-16** Karussell-Pfeile, Snap/Mausrad, Berlin abgedämpft, Footer-Nav, Mobile-Hover-Cleanup, Impressum/Datenschutz, Screenshots, README gemäss IM5-Formalia.  
+**2026-12-16** Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
 **2026-12-07** DE/EN, Hero/Statement, Fokus-Karussell, Foto-Formate, Signatur.  
 **2026-11** Hover-Previews, Filter, Galerie/Footer.

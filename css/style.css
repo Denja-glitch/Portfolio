@@ -410,29 +410,6 @@ html:has(.contact-page) { background: #efece6; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.page-footer__cta {
-  align-items: center;
-  color: var(--white);
-  display: inline-flex;
-  font-family: var(--display);
-  font-size: 1rem;
-  justify-content: start;
-  letter-spacing: -.01em;
-  min-height: 1.6rem;
-  min-width: 7.5rem;
-  position: relative;
-  transition: color .3s var(--ease);
-}
-.page-footer__cta-label .icon-arrow {
-  display: inline-block;
-  font-size: .9rem;
-  margin-left: .2rem;
-  transition: transform .3s var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .page-footer__cta:hover { color: var(--accent); }
-  .page-footer__cta:hover .page-footer__cta-label .icon-arrow { transform: translate(3px, -3px); }
-}
 .page-footer__mark {
   color: var(--white);
   display: block;
@@ -873,7 +850,6 @@ a.page-footer__mark:hover span { color: inherit; }
     .page-footer__col--nav,
   .page-footer__col--legal { display: none; }
   .page-footer__ig { display: flex; }
-  .page-footer__cta { display: none; }
   .page-footer__mail { align-items: baseline; display: flex; }
   .page-footer__mail span { display: inline; }
   .page-footer__mark {
@@ -1047,7 +1023,6 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-works__grid.is-wheeling { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .home-work {
     --focus: 0;
-    --ratio: 1.7778;
     flex: 0 0 auto;
     scroll-snap-align: center;
     transform: scale(calc(0.84 + (var(--focus) * 0.16)));
@@ -1369,8 +1344,8 @@ html:has(.kontakt-page) { background: var(--ink); }
 }
 
 @media (pointer: coarse), (max-width: 700px) {
-  :is(.wordmark, .menu-toggle, .text-link, .filter-button, .lang-toggle button, .moka__btn, .page-footer__col a, .page-footer__cta, .page-footer__ig, .page-footer__mark, .contact-info a) { position: relative; }
-  :is(.wordmark, .menu-toggle, .text-link, .filter-button, .lang-toggle button, .moka__btn, .page-footer__col a, .page-footer__cta, .page-footer__ig, .page-footer__mark, .contact-info a)::before {
+  :is(.wordmark, .menu-toggle, .text-link, .filter-button, .lang-toggle button, .moka__btn, .page-footer__col a, .page-footer__ig, .page-footer__mark, .contact-info a) { position: relative; }
+  :is(.wordmark, .menu-toggle, .text-link, .filter-button, .lang-toggle button, .moka__btn, .page-footer__col a, .page-footer__ig, .page-footer__mark, .contact-info a)::before {
     content: '';
     height: max(100%, 44px);
     left: 50%;

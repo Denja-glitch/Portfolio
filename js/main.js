@@ -83,8 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'thanks.text': 'Schön, dass du dich meldest. Ich lese deine Nachricht in Ruhe und antworte dir persönlich, meistens innerhalb von zwei Tagen.',
       'thanks.title': 'Danke dir.',
       'thanks.titleNamed': 'Danke dir, {name}.',
-      'about.im': 'Ich bin',
-      'about.label': 'Über mich',
       'error.title.a': 'Seite nicht',
       'error.title.b': 'gefunden.',
       'error.game': 'Kleines Spiel',
@@ -172,8 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'thanks.text': 'Thanks for reaching out. I’ll read your message carefully and reply personally, usually within two days.',
       'thanks.title': 'Thank you.',
       'thanks.titleNamed': 'Thank you, {name}.',
-      'about.im': "I'm",
-      'about.label': 'About me',
       'error.title.a': 'Page not',
       'error.title.b': 'found.',
       'error.game': 'Little game',
@@ -209,8 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
         el.replaceChildren(document.createTextNode(`${value} `), arrow);
       } else if (count) {
         el.replaceChildren(document.createTextNode(`${value} `), count);
-      } else if (el.hasAttribute('data-i18n-html')) {
-        el.innerHTML = value;
       } else {
         el.textContent = value;
       }
@@ -228,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const value = el.getAttribute(`data-${next}`) || el.getAttribute('data-de');
       if (value == null) return;
       if (el.tagName === 'IMG') el.alt = value;
-      else if (el.hasAttribute('data-i18n-html') || /<\/?[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
+      else if (/<\/?[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
       else el.textContent = value;
     });
 
@@ -268,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   let savedLang = 'de';
-  try { savedLang = localStorage.getItem('site-lang') || sessionStorage.getItem('about-lang') || 'de'; } catch (e) { savedLang = 'de'; }
+  try { savedLang = localStorage.getItem('site-lang') || 'de'; } catch (e) { savedLang = 'de'; }
   if (savedLang === 'en') setSiteLang('en');
 
   document.querySelectorAll('.split-title > span, .split-title > em, .section-heading h2').forEach((line) => {
@@ -1166,8 +1160,6 @@ document.addEventListener('DOMContentLoaded', () => {
           filterButton.setAttribute('aria-pressed', isActive);
         });
 
-        projectGrid?.classList.toggle('is-filtered', selectedFilter !== 'all');
-        if (projectGrid) projectGrid.dataset.filter = selectedFilter;
         window.clearTimeout(filterTimer);
         projectCards.forEach((card) => card.classList.add('is-filtering'));
 
@@ -1715,7 +1707,6 @@ document.addEventListener('DOMContentLoaded', () => {
       let best = workCards[0];
       let bestIndex = 0;
       let bestSigned = Infinity;
-      let bestFocus = 0;
       workCards.forEach((card, index) => {
         const rect = card.getBoundingClientRect();
         const signed = (rect.left + rect.width / 2) - centerX;
@@ -1726,13 +1717,12 @@ document.addEventListener('DOMContentLoaded', () => {
           bestSigned = signed;
           best = card;
           bestIndex = index;
-          bestFocus = focus;
         }
       });
       const gap = Number.parseFloat(getComputedStyle(worksGrid).gap) || 0;
       const step = (workCards[bestIndex]?.offsetWidth || 1) + gap;
       const fractional = bestIndex + (bestSigned / step);
-      return { best, bestIndex, fractional, signed: bestSigned, bestFocus };
+      return { best, bestIndex, fractional, signed: bestSigned };
     };
 
     const updateDialPosition = (fractional) => {

@@ -103,12 +103,18 @@
             </a>
           </div>
         </div>
-        <div class="home-works__dial" aria-hidden="true">
-          <div class="home-works__dial-viewport">
+        <div class="home-works__dial">
+          <button class="home-works__dial-arrow is-prev" type="button" data-works-prev aria-label="Vorherige Arbeit" data-i18n-attr="aria-label:works.prevWork" disabled>
+            <span aria-hidden="true"></span>
+          </button>
+          <div class="home-works__dial-viewport" aria-hidden="true">
             <span class="home-works__dial-marker"></span>
             <div class="home-works__dial-strip" data-works-dial></div>
           </div>
-          <span class="home-works__dial-count" data-works-count></span>
+          <button class="home-works__dial-arrow is-next" type="button" data-works-next aria-label="Nächste Arbeit" data-i18n-attr="aria-label:works.nextWork">
+            <span aria-hidden="true"></span>
+          </button>
+          <span class="home-works__dial-count" data-works-count aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -121,11 +127,11 @@
           <p class="page-footer__label" data-i18n="footer.nav">Navigation</p>
           <a href="arbeiten/" data-i18n="nav.works">Arbeiten</a>
           <a href="ueber-mich/" data-i18n="nav.about">Über mich</a>
+          <a href="kontakt/" data-i18n="nav.contact">Kontakt</a>
     </nav>
         <div class="page-footer__col page-footer__col--contact">
           <p class="page-footer__label" data-i18n="footer.contact">Kontakt</p>
           <a class="page-footer__mail" href="mailto:hello@denjaamstutz.ch">hello@denjaamstutz.ch <span data-i18n="footer.email">E-Mail</span></a>
-          <a class="page-footer__cta" href="kontakt/"><span class="page-footer__cta-label" data-i18n="nav.contact">Kontakt <span class="icon-arrow" aria-hidden="true"></span></span></a>
           <a class="page-footer__ig" href="https://www.instagram.com/framesbydenja/" target="_blank" rel="noreferrer">Instagram</a>
         </div>
         <nav class="page-footer__col page-footer__col--legal" aria-label="Rechtliches" data-i18n-attr="aria-label:nav.legal">

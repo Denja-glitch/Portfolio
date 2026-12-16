@@ -54,6 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeFeed': 'Feed schliessen',
       'works.prev': 'Zurück',
       'works.next': 'Weiter',
+      'works.prevWork': 'Vorherige Arbeit',
+      'works.nextWork': 'Nächste Arbeit',
       'works.info': 'Info',
       'type.film': 'Film',
       'type.photo': 'Fotografie',
@@ -87,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'error.title.b': 'gefunden.',
       'error.game': 'Kleines Spiel',
       'legal.label': 'Rechtliches',
-      'privacy.asOf': 'Stand: 7. November 2026'
+      'privacy.asOf': 'Stand: 16. Dezember 2026'
     },
     en: {
       'meta.home.title': 'Denja Amstutz – Multimedia Producer | Film & Photography',
@@ -141,6 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeFeed': 'Close feed',
       'works.prev': 'Back',
       'works.next': 'Next',
+      'works.prevWork': 'Previous work',
+      'works.nextWork': 'Next work',
       'works.info': 'Info',
       'type.film': 'Film',
       'type.photo': 'Photography',
@@ -174,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'error.title.b': 'found.',
       'error.game': 'Little game',
       'legal.label': 'Legal',
-      'privacy.asOf': 'Updated: 7 November 2026'
+      'privacy.asOf': 'Updated: 16 December 2026'
     }
   };
 
@@ -1791,6 +1795,22 @@ document.addEventListener('DOMContentLoaded', () => {
       else dialStep = nums[0]?.offsetWidth || 48;
     };
 
+    const prevArrow = document.querySelector('[data-works-prev]');
+    const nextArrow = document.querySelector('[data-works-next]');
+    const updateArrowState = (index = activeIndex) => {
+      const total = workCards.length;
+      if (prevArrow) prevArrow.disabled = index <= 0;
+      if (nextArrow) nextArrow.disabled = index >= total - 1 || total <= 1;
+    };
+    const goToWork = (index) => {
+      workCards = getWorkCards();
+      const target = workCards[index];
+      if (!target || window.innerWidth <= 700) return;
+      centerCard(target, 'smooth');
+      setActiveWork(target, index);
+      updateDialPosition(index);
+    };
+
     const setActiveWork = (card, index = 0) => {
       if (!card) return;
       const changed = card !== activeWork;
@@ -1807,6 +1827,7 @@ document.addEventListener('DOMContentLoaded', () => {
           tick.classList.toggle('is-active', Number(tick.dataset.index) === index);
         });
       }
+      updateArrowState(index);
     };
 
     const getFocusState = () => {
@@ -1921,6 +1942,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveWork();
       }
     });
+    prevArrow?.addEventListener('click', () => goToWork(activeIndex - 1));
+    nextArrow?.addEventListener('click', () => goToWork(activeIndex + 1));
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {
       workCards.forEach((card) => { card.style.opacity = '0'; });

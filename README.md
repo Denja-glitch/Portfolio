@@ -17,11 +17,12 @@ Dieses Portfolio zeigt ausgewählte Arbeiten aus **Film** und **Fotografie**. Di
 
 ## Abgabe-Log (laufend ergänzt)
 ### 2026-12-16 (aktuell)
-- Home-Karussell: ruhigeres Scale/Snap, Mausrad scrollt horizontal, erstes Projekt zentriert.
+- Home-Karussell: ruhigeres Scale/Snap, Mausrad scrollt horizontal, erstes Projekt zentriert; Pfeile links/rechts der Blende.
 - Berlin-Vorschau: Standbild und Hover-Video farblich abgedämpft (weniger grell).
-- Footer «Kontakt»: Magnet-Hover entfernt (kein Springen mehr).
+- Footer: Contact-Pfeil entfernt, Kontakt in der Footer-Navigation; Magnet-Hover weg.
 - Custom-Cursor bleibt der weisse Kreis (mit Projekttitel auf Hover).
 - Mobile: Hover-Effekte nur Desktop; Menü/DE–EN zuverlässiger; Foto-Galerie `fixed`/sticky.
+- Impressum ohne Platzhalter (Verantwortlich, Hosting, Haftung, Urheberrecht); Datenschutz an `localStorage`-Sprache angepasst.
 - `.DS_Store` aus dem Repo entfernt und per `.gitignore` ausgeschlossen.
 
 ### 2026-12-07

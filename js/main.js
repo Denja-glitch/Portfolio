@@ -1862,15 +1862,33 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    let settleTimer = 0;
     const snapToNearest = () => {
       const state = getFocusState();
       if (!state || window.innerWidth <= 700) return;
       setActiveWork(state.best, state.bestIndex);
-      if (Math.abs(state.signed) < 1) {
+      if (Math.abs(state.signed) < 1.5) {
         updateDialPosition(state.bestIndex);
+        worksGrid.classList.remove('is-wheeling');
         return;
       }
       worksGrid.scrollBy({ left: state.signed, behavior: 'smooth' });
+      window.setTimeout(() => worksGrid.classList.remove('is-wheeling'), 320);
+    };
+    const queueSettleSnap = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        if (worksGrid.classList.contains('is-dragging')) return;
+        snapToNearest();
+      }, 120);
+    };
+    const centerCard = (card, behavior = 'auto') => {
+      if (!card) return;
+      const gridRect = worksGrid.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const delta = (cardRect.left + cardRect.width / 2) - (gridRect.left + gridRect.width / 2);
+      if (Math.abs(delta) < 1) return;
+      worksGrid.scrollBy({ left: delta, behavior });
     };
 
     worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });
@@ -1882,16 +1900,27 @@ document.addEventListener('DOMContentLoaded', () => {
       const maxScroll = worksGrid.scrollWidth - worksGrid.clientWidth;
       if (maxScroll <= 0) return;
       const next = Math.min(maxScroll, Math.max(0, worksGrid.scrollLeft + delta));
-      if (next === worksGrid.scrollLeft) return;
+      if (next === worksGrid.scrollLeft && !dominantX) return;
       event.preventDefault();
+      worksGrid.classList.add('is-wheeling');
       worksGrid.scrollLeft = next;
       queueFocusUpdate();
+      queueSettleSnap();
     }, { passive: false });
     window.addEventListener('resize', () => {
       dialBuiltFor = 0;
       queueFocusUpdate();
+      const state = getFocusState();
+      if (state?.best) centerCard(state.best, 'auto');
     });
     updateActiveWork();
+    requestAnimationFrame(() => {
+      const first = getWorkCards()[0];
+      if (first) {
+        centerCard(first, 'auto');
+        updateActiveWork();
+      }
+    });
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {
       workCards.forEach((card) => { card.style.opacity = '0'; });

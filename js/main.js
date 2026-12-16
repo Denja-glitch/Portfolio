@@ -1630,7 +1630,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const canHoverPreview = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const canHoverPreview = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)').matches;
   document.querySelectorAll('.home-work__media video, .project-card__media video').forEach((video) => {
     const media = video.closest('.home-work__media, .project-card__media');
     if (!media || reduceMotion || !canHoverPreview) return;
@@ -1670,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tickCursor = () => {
       cx += (tx - cx) * 0.25;
       cy += (ty - cy) * 0.25;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
       const settled = Math.abs(tx - cx) < 0.3 && Math.abs(ty - cy) < 0.3;
       cursorFrame = settled ? 0 : window.requestAnimationFrame(tickCursor);
     };

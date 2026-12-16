@@ -87,7 +87,9 @@ body.is-menu-open .site-header--overlay .wordmark { color: var(--ink); }
 .nav-link.is-active { color: var(--ink); }
 .site-header--overlay .nav-link.is-active { color: var(--white); }
 .text-link span { display: inline-block; transition: transform .3s var(--ease); }
-.text-link:hover span { transform: translate(3px, -3px); }
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover span { transform: translate(3px, -3px); }
+}
 .icon-arrow {
   --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 9.5L9.5 2.5M4.2 2.5H9.5V7.8' stroke='%23000' stroke-width='1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E");
   background: currentColor;
@@ -203,13 +205,14 @@ em { font-style: italic; }
   filter: brightness(.9) saturate(.78) contrast(.94);
 }
 .home-work__media img { height: 100%; object-fit: cover; position: relative; transition: filter 1.35s var(--ease), opacity .45s var(--ease), transform 1.35s var(--ease); width: 100%; z-index: 1; }
-.home-work:hover .home-work__media img { filter: brightness(.84) saturate(1.04); transform: scale(1.035); }
-.home-work:hover .home-work__media:has(video[src*="berlin-preview"]) img,
-.home-work:hover .home-work__media img[src*="Still_Berlin_Cover"] {
-  filter: brightness(.82) saturate(.74) contrast(.94);
-}
 @media (hover: hover) and (pointer: fine) {
-  .home-work:has(video):hover .home-work__media img { filter: none; opacity: 0; transform: none; }}
+  .home-work:hover .home-work__media img { filter: brightness(.84) saturate(1.04); transform: scale(1.035); }
+  .home-work:hover .home-work__media:has(video[src*="berlin-preview"]) img,
+  .home-work:hover .home-work__media img[src*="Still_Berlin_Cover"] {
+    filter: brightness(.82) saturate(.74) contrast(.94);
+  }
+  .home-work:has(video):hover .home-work__media img { filter: none; opacity: 0; transform: none; }
+}
 .home-work__meta { align-items: end; display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; }
 .home-work__meta h3 { font-family: var(--display); font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; margin: 0; }
 .home-work__meta span { color: var(--muted); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
@@ -248,7 +251,7 @@ body.is-menu-open .site-header {
   right: 0;
   top: 0;
   width: 100%;
-  z-index: 40;
+  z-index: 50;
 }
 .mobile-menu {
   background: var(--paper);
@@ -267,7 +270,7 @@ body.is-menu-open .site-header {
   pointer-events: none;
   position: fixed;
   transition: clip-path .85s var(--ease), opacity .35s ease;
-  z-index: 35;
+  z-index: 45;
 }
 .mobile-menu.is-open {
   clip-path: inset(0 0 0 0);
@@ -629,10 +632,6 @@ a.page-footer__mark:hover span { color: inherit; }
 .project-card__media img[src*="Still_Berlin_Cover"] {
   filter: brightness(.9) saturate(.78) contrast(.94);
 }
-.project-card__media:hover:has(video[src*="berlin-preview"]) img,
-.project-card__media:hover img[src*="Still_Berlin_Cover"] {
-  filter: brightness(.82) saturate(.74) contrast(.94);
-}
 .project-card[data-category~="photography"] { grid-column: span 4; }
 .project-card[data-category~="photography"] .project-card__media { aspect-ratio: 4 / 5; }
 .project-card--landscape[data-category~="photography"] { grid-column: span 6; }
@@ -646,14 +645,14 @@ a.page-footer__mark:hover span { color: inherit; }
 .project-card__overlay { align-items: end; background: rgba(0,0,0,.28); color: var(--white); display: flex; inset: 0; opacity: 0; padding: 1.25rem; position: absolute; transition: opacity .7s var(--ease); z-index: 2; }
 .project-card__overlay span { align-items: center; display: inline-flex; font-size: .7rem; text-transform: uppercase; transform: translateY(1rem); transition: transform .7s var(--ease); }
 .project-card__overlay .icon-arrow { color: var(--white); height: .7rem; width: .7rem; }
-.project-card__media:hover img { filter: brightness(.84) saturate(1.04); transform: scale(1.035); }
-.project-card__media:hover:has(video[src*="berlin-preview"]) img,
-.project-card__media:hover img[src*="Still_Berlin_Cover"] {
-  filter: brightness(.82) saturate(.74) contrast(.94);
-}
-.project-card__media:hover .project-card__overlay { opacity: 1; }
-.project-card__media:hover .project-card__overlay span { transform: translateY(0); }
 @media (hover: hover) and (pointer: fine) {
+  .project-card__media:hover img { filter: brightness(.84) saturate(1.04); transform: scale(1.035); }
+  .project-card__media:hover:has(video[src*="berlin-preview"]) img,
+  .project-card__media:hover img[src*="Still_Berlin_Cover"] {
+    filter: brightness(.82) saturate(.74) contrast(.94);
+  }
+  .project-card__media:hover .project-card__overlay { opacity: 1; }
+  .project-card__media:hover .project-card__overlay span { transform: translateY(0); }
   .project-card__media:has(video):hover img { filter: none; opacity: 0; transform: none; }
   .project-card__media:has(video):hover video { opacity: 1; }
   .project-card__media:has(video[src*="berlin-preview"]):hover video {
@@ -839,7 +838,7 @@ a.page-footer__mark:hover span { color: inherit; }
   }
   .wordmark { height: 1.75rem; position: relative; width: 1.7rem; z-index: 41; }
   .main-nav { display: none; }
-  .menu-toggle { align-items: center; display: inline-flex; position: relative; z-index: 41; }
+  .menu-toggle { align-items: center; display: inline-flex; position: relative; z-index: 51; }
   .site-header--overlay .menu-toggle { color: var(--white); }
   body.is-menu-open .site-header {
     background: var(--paper);
@@ -1167,11 +1166,53 @@ a.page-footer__mark:hover span { color: inherit; }
   }
 }
 
-/* 2 · Cursor und magnetische Elemente */
-.cursor { align-items: center; background: #fff; border-radius: 50%; color: #000; display: flex; font-size: .6rem; height: .9rem; justify-content: center; left: 0; letter-spacing: .12em; mix-blend-mode: difference; opacity: 0; pointer-events: none; position: fixed; text-transform: uppercase; top: 0; transform: translate3d(-100px, -100px, 0); transition: opacity .25s var(--ease), width .4s var(--ease), height .4s var(--ease); width: .9rem; z-index: 9999; }
-.cursor.is-active { background: transparent; color: #fff; font-family: var(--display); font-size: clamp(1.1rem, 1.7vw, 1.5rem); height: auto; letter-spacing: -.04em; mix-blend-mode: normal; text-shadow: 0 1px 14px rgba(0, 0, 0, .45); text-transform: none; white-space: nowrap; width: auto; }
+/* 2 · Cursor und magnetische Elemente — spitzes Dreieck, ohne Schwanz */
+.cursor {
+  --cursor-w: 1.05rem;
+  --cursor-h: 1.35rem;
+  background: #f3f1ec;
+  clip-path: polygon(0 0, 100% 72%, 0 100%);
+  color: #f3f1ec;
+  display: block;
+  filter: drop-shadow(0 0 0 #111) drop-shadow(1px 1px 0 rgba(0, 0, 0, .45));
+  height: var(--cursor-h);
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity .2s var(--ease);
+  width: var(--cursor-w);
+  z-index: 9999;
+}
+.cursor.is-active {
+  align-items: flex-start;
+  background: transparent;
+  clip-path: none;
+  color: #fff;
+  display: flex;
+  filter: none;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  gap: .55rem;
+  height: auto;
+  letter-spacing: -.04em;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .45);
+  white-space: nowrap;
+  width: auto;
+}
 .cursor span { display: block; opacity: 0; transform: scale(.6); transition: opacity .25s var(--ease), transform .4s var(--ease); }
-.cursor.is-active span { opacity: 1; transform: none; transition-delay: .08s; }
+.cursor.is-active span { opacity: 1; padding-top: .05rem; transform: none; transition-delay: .06s; }
+.cursor.is-active::before {
+  background: #f3f1ec;
+  clip-path: polygon(0 0, 100% 72%, 0 100%);
+  content: '';
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 0 #111) drop-shadow(1px 1px 0 rgba(0, 0, 0, .45));
+  height: var(--cursor-h);
+  width: var(--cursor-w);
+}
 html.has-custom-cursor,
 html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor .project-card__overlay { display: none; }
@@ -1286,8 +1327,15 @@ html.has-custom-cursor .project-card__overlay { display: none; }
 .photo-stage__nav button { background: none; border: 0; color: var(--ink); cursor: pointer; font: inherit; letter-spacing: inherit; padding: 0; text-transform: inherit; }
 .photo-stage__nav button:hover { opacity: .5; }
 @media (max-width: 700px) {
-  .photo-stage { bottom: .75rem; top: .75rem; width: calc(100% - 1.5rem); }
-  .lightbox.is-photography .lightbox__panel { height: calc(100dvh - 1.5rem); }
+  .photo-stage {
+    bottom: .5rem;
+    left: 50%;
+    position: fixed;
+    top: .5rem;
+    translate: -50% 0;
+    width: calc(100% - 1rem);
+  }
+  .lightbox.is-photography .lightbox__panel { display: none; }
   .photo-stage__slides { inset: 5rem 1rem 4.5rem; }
   .photo-stage__project { display: none; }
   .photo-stage__bar { justify-content: space-between; }

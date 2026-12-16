@@ -32,13 +32,13 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.email': 'E-Mail',
       'footer.top': 'Nach oben',
       'home.intro.a': 'Momente',
-      'home.intro.b': 'die bleiben.',
+      'home.intro.b': 'die mir geblieben sind',
       'home.worksLabel': 'Multimediaproducer · Film & Fotografie',
-      'home.worksTitle': 'Ausgewählte Arbeiten.',
+      'home.worksTitle': 'Ausgewählte Arbeiten',
       'home.allWorks': 'Alle Arbeiten',
       'works.label': 'Ausgewählte Arbeiten / 2024—26',
       'works.title.a': 'Eine Sammlung',
-      'works.title.b': 'visueller Momente.',
+      'works.title.b': 'visueller Momente',
       'works.copy': 'Eine Auswahl an Arbeiten aus den Bereichen Fotografie und Film, bei denen Licht, Handwerk und Storytelling im Zentrum stehen.',
       'works.filter': 'Projekte filtern',
       'works.all': 'Alle',
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'type.doc': 'Dokumentarfilm',
       'type.reels': 'Reels',
       'contact.create.a': 'Gemeinsam',
-      'contact.create.b': 'kreieren.',
+      'contact.create.b': 'kreieren',
       'contact.topic': 'Worum geht es?',
       'contact.choose': 'Bitte wählen',
       'contact.other': 'Etwas anderes',
@@ -81,10 +81,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'thanks.eyebrow': 'Nachricht gesendet',
       'thanks.close': 'Schliessen',
       'thanks.text': 'Schön, dass du dich meldest. Ich lese deine Nachricht in Ruhe und antworte dir persönlich, meistens innerhalb von zwei Tagen.',
-      'thanks.title': 'Danke dir.',
-      'thanks.titleNamed': 'Danke dir, {name}.',
+      'thanks.title': 'Danke dir',
+      'thanks.titleNamed': 'Danke dir, {name}',
       'error.title.a': 'Seite nicht',
-      'error.title.b': 'gefunden.',
+      'error.title.b': 'gefunden',
       'error.game': 'Kleines Spiel',
       'legal.label': 'Rechtliches',
       'privacy.asOf': 'Stand: 16. Dezember 2026'
@@ -119,13 +119,13 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.email': 'Email',
       'footer.top': 'Back to top',
       'home.intro.a': 'Moments',
-      'home.intro.b': 'that stay.',
+      'home.intro.b': 'that stayed with me',
       'home.worksLabel': 'Multimedia producer · Film & Photography',
-      'home.worksTitle': 'Selected work.',
+      'home.worksTitle': 'Selected work',
       'home.allWorks': 'All work',
       'works.label': 'Selected work / 2024—26',
       'works.title.a': 'A collection of',
-      'works.title.b': 'visual moments.',
+      'works.title.b': 'visual moments',
       'works.copy': 'A selection of photography and film work centred on light, craft and storytelling.',
       'works.filter': 'Filter projects',
       'works.all': 'All',
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'type.doc': 'Documentary',
       'type.reels': 'Reels',
       'contact.create.a': 'Create',
-      'contact.create.b': 'together.',
+      'contact.create.b': 'together',
       'contact.topic': 'What’s this about?',
       'contact.choose': 'Please choose',
       'contact.other': 'Something else',
@@ -168,10 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'thanks.eyebrow': 'Message sent',
       'thanks.close': 'Close',
       'thanks.text': 'Thanks for reaching out. I’ll read your message carefully and reply personally, usually within two days.',
-      'thanks.title': 'Thank you.',
-      'thanks.titleNamed': 'Thank you, {name}.',
+      'thanks.title': 'Thank you',
+      'thanks.titleNamed': 'Thank you, {name}',
       'error.title.a': 'Page not',
-      'error.title.b': 'found.',
+      'error.title.b': 'found',
       'error.game': 'Little game',
       'legal.label': 'Legal',
       'privacy.asOf': 'Updated: 16 December 2026'
@@ -181,6 +181,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const t = (key, lang = document.documentElement.lang || 'de') => {
     const pack = I18N[lang] || I18N.de;
     return pack[key] ?? I18N.de[key] ?? key;
+  };
+
+  const makeTextDot = () => {
+    const dot = document.createElement('span');
+    dot.className = 'text-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    return dot;
+  };
+  const withTextDot = (target, keepCount, write) => {
+    write();
+    for (let i = 0; i < keepCount; i += 1) target.appendChild(makeTextDot());
   };
 
   const setSiteLang = (lang) => {
@@ -193,8 +204,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const rise = el.querySelector(':scope > .line-mask > .line-rise, :scope > .line-rise');
       const arrow = el.querySelector(':scope > .icon-arrow');
       const count = el.matches('.filter-button') ? el.querySelector(':scope > span:not(.icon-arrow)') : null;
+      const keepDots = el.querySelectorAll('.text-dot').length;
       if (rise) {
-        rise.textContent = value;
+        withTextDot(rise, keepDots, () => { rise.textContent = value; });
       } else if (el.classList.contains('ink-letters')) {
         const readable = el.querySelector('.sr-only');
         if (readable) readable.textContent = value;
@@ -206,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (count) {
         el.replaceChildren(document.createTextNode(`${value} `), count);
       } else {
-        el.textContent = value;
+        withTextDot(el, keepDots, () => { el.textContent = value; });
       }
     });
 
@@ -223,7 +235,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (value == null) return;
       if (el.tagName === 'IMG') el.alt = value;
       else if (/<\/?[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
-      else el.textContent = value;
+      else {
+        const rise = el.querySelector(':scope > .line-mask > .line-rise, :scope > .line-rise');
+        const keepDots = el.querySelectorAll('.text-dot').length;
+        if (rise) withTextDot(rise, keepDots, () => { rise.textContent = value; });
+        else withTextDot(el, keepDots, () => { el.textContent = value; });
+      }
     });
 
     document.querySelectorAll('[data-lang-copy]').forEach((el) => {
@@ -525,9 +542,11 @@ document.addEventListener('DOMContentLoaded', () => {
       + `<p class="thanks__text">${t('thanks.text')}</p>`
       + '<div class="thanks__script-wrap" aria-hidden="true"></div>'
       + '</div>';
-    overlay.querySelector('#thanks-title').textContent = first
+    const thanksTitle = overlay.querySelector('#thanks-title');
+    thanksTitle.textContent = first
       ? t('thanks.titleNamed').replace('{name}', first)
       : t('thanks.title');
+    thanksTitle.insertAdjacentHTML('beforeend', '<span class="text-dot" aria-hidden="true"></span>');
     document.body.append(overlay);
     lockScroll();
     const close = () => {
@@ -1702,15 +1721,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const getFocusState = () => {
       workCards = getWorkCards();
       if (!workCards.length) return null;
-      const gridRect = worksGrid.getBoundingClientRect();
-      const centerX = gridRect.left + gridRect.width / 2;
+      const viewCenter = worksGrid.scrollLeft + worksGrid.clientWidth / 2;
       let best = workCards[0];
       let bestIndex = 0;
       let bestSigned = Infinity;
       workCards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        const signed = (rect.left + rect.width / 2) - centerX;
-        const range = Math.max(rect.width * 0.9, 1);
+        const signed = (card.offsetLeft + card.offsetWidth / 2) - viewCenter;
+        const range = Math.max(card.offsetWidth * 0.95, 1);
         const focus = Math.max(0, Math.min(1, 1 - (Math.abs(signed) / range)));
         card.style.setProperty('--focus', focus.toFixed(3));
         if (Math.abs(signed) < Math.abs(bestSigned)) {
@@ -1751,32 +1768,60 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let settleTimer = 0;
+    let settleRelease = 0;
+    let settleFinish = null;
+    const releaseRailMotion = () => {
+      window.clearTimeout(settleRelease);
+      if (settleFinish) {
+        worksGrid.removeEventListener('scrollend', settleFinish);
+        settleFinish = null;
+      }
+      worksGrid.classList.remove('is-wheeling', 'is-settling');
+      updateActiveWork();
+    };
+    const afterScrollSettles = (done) => {
+      if (settleFinish) worksGrid.removeEventListener('scrollend', settleFinish);
+      window.clearTimeout(settleRelease);
+      settleFinish = () => {
+        worksGrid.removeEventListener('scrollend', settleFinish);
+        settleFinish = null;
+        window.clearTimeout(settleRelease);
+        done();
+      };
+      worksGrid.addEventListener('scrollend', settleFinish, { once: true });
+      settleRelease = window.setTimeout(settleFinish, 420);
+    };
     const snapToNearest = () => {
       const state = getFocusState();
       if (!state || window.innerWidth <= 700) return;
       setActiveWork(state.best, state.bestIndex);
       if (Math.abs(state.signed) < 1.5) {
         updateDialPosition(state.bestIndex);
-        worksGrid.classList.remove('is-wheeling');
+        releaseRailMotion();
         return;
       }
-      worksGrid.scrollBy({ left: state.signed, behavior: 'smooth' });
-      window.setTimeout(() => worksGrid.classList.remove('is-wheeling'), 320);
+      worksGrid.classList.add('is-settling');
+      afterScrollSettles(releaseRailMotion);
+      worksGrid.scrollTo({ left: worksGrid.scrollLeft + state.signed, behavior: 'smooth' });
     };
     const queueSettleSnap = () => {
       window.clearTimeout(settleTimer);
       settleTimer = window.setTimeout(() => {
         if (worksGrid.classList.contains('is-dragging')) return;
         snapToNearest();
-      }, 120);
+      }, 90);
     };
     const centerCard = (card, behavior = 'auto') => {
       if (!card) return;
-      const gridRect = worksGrid.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-      const delta = (cardRect.left + cardRect.width / 2) - (gridRect.left + gridRect.width / 2);
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const viewCenter = worksGrid.scrollLeft + worksGrid.clientWidth / 2;
+      const delta = cardCenter - viewCenter;
       if (Math.abs(delta) < 1) return;
-      worksGrid.scrollBy({ left: delta, behavior });
+      if (behavior === 'smooth') {
+        worksGrid.classList.add('is-settling');
+        afterScrollSettles(releaseRailMotion);
+      }
+      worksGrid.scrollTo({ left: worksGrid.scrollLeft + delta, behavior });
     };
 
     worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });

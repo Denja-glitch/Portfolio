@@ -49,7 +49,7 @@ Umgesetzt als:
 ## 4. Features
 | Bereich | Funktion |
 | --- | --- |
-| Startseite | Hero-Loop, Statement, Fokus-Karussell (Viewfinder, Blende, Mausrad, Pfeile) |
+| Startseite | Hero-Loop, Statement, Fokus-Karussell (Mitte grösser, Seiten abgedunkelt, Mausrad, Pfeile) |
 | Arbeiten | Filter, unterschiedliche Formate, Lightbox, Foto-Stage, Reel-Feed |
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |

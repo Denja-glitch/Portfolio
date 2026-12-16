@@ -172,7 +172,6 @@ em { font-style: italic; }
 .home-works .section-heading { margin-bottom: clamp(2.75rem, 4.5vw, 4rem); }
 .home-works .section-heading .text-link { margin-top: 0; }
 .home-works__stage { position: relative; }
-.home-works__focus { display: none; }
 .home-works__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.2vw, 2rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-work { color: inherit; display: block; }
 .home-work__media {
@@ -422,9 +421,22 @@ html:has(.contact-page) { background: #efece6; }
   pointer-events: none;
 }
 a.page-footer__mark { pointer-events: auto; }
-.page-footer__mark span { color: var(--accent); }
+.text-dot,
+.page-footer__dot,
+.about__dot {
+  border-radius: 50%;
+  display: inline-block;
+  height: .18em;
+  margin-left: .04em;
+  vertical-align: baseline;
+  width: .18em;
+}
+.text-dot { background: currentColor; }
+.text-dot + .text-dot { margin-left: .02em; }
+.page-footer__dot,
+.about__dot { background: var(--accent); }
 a.page-footer__mark:hover { color: var(--accent); }
-a.page-footer__mark:hover span { color: inherit; }
+a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
 .page-footer__bottom {
   align-items: center;
   display: flex;
@@ -837,7 +849,6 @@ a.page-footer__mark:hover span { color: inherit; }
   .home-works__viewport { height: auto; margin: 0; }
   .home-work__media::before { display: none; }
   .home-work__meta { display: block; opacity: 1; pointer-events: auto; }
-  .home-works__focus,
   .home-works__dial { display: none; }
   .home-work__meta { display: block; }
   .home-work__meta span { display: block; margin-top: .25rem; }
@@ -958,52 +969,6 @@ a.page-footer__mark:hover span { color: inherit; }
     margin-block: var(--intro-room);
     position: relative;
   }
-  .home-works__focus {
-    display: block;
-    height: 100%;
-    left: 50%;
-    pointer-events: none;
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    width: var(--work-w);
-    z-index: 6;
-  }
-  .home-works__focus-frame {
-    background:
-      linear-gradient(#f3f1ec, #f3f1ec) left top / 1.35rem 2px no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) left top / 2px 1.35rem no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) right top / 1.35rem 2px no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) right top / 2px 1.35rem no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) left bottom / 1.35rem 2px no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) left bottom / 2px 1.35rem no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) right bottom / 1.35rem 2px no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) right bottom / 2px 1.35rem no-repeat;
-    inset: .65rem;
-    position: absolute;
-  }
-  .home-works__focus-point {
-    background:
-      linear-gradient(#f3f1ec, #f3f1ec) center / 100% 1.5px no-repeat,
-      linear-gradient(#f3f1ec, #f3f1ec) center / 1.5px 100% no-repeat;
-    border: 1.5px solid #f3f1ec;
-    height: .85rem;
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: .85rem;
-  }
-  .home-works__focus-point::before {
-    background: #f3f1ec;
-    content: '';
-    height: 3px;
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 3px;
-  }
   .home-works__grid {
     align-items: center;
     cursor: grab;
@@ -1014,26 +979,22 @@ a.page-footer__mark:hover span { color: inherit; }
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
-    scroll-padding-inline: max(var(--page-pad), calc(50% - (var(--work-w) / 2)));
-    scroll-snap-type: x mandatory;
+    scroll-behavior: auto;
     scrollbar-width: none;
   }
   .home-works__grid::-webkit-scrollbar { display: none; }
   .home-works__grid.is-dragging,
-  .home-works__grid.is-wheeling { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .home-works__grid.is-wheeling,
+  .home-works__grid.is-settling { cursor: grabbing; user-select: none; }
   .home-work {
     --focus: 0;
     flex: 0 0 auto;
-    scroll-snap-align: center;
-    transform: scale(calc(0.84 + (var(--focus) * 0.16)));
+    scale: calc(0.84 + (var(--focus) * 0.26));
     transform-origin: center center;
-    transition: transform .22s cubic-bezier(.22, 1, .36, 1);
     width: var(--work-w);
-    will-change: transform;
+    will-change: scale;
   }
   .home-work.is-active { z-index: 3; }
-  .home-works__grid.is-dragging .home-work,
-  .home-works__grid.is-wheeling .home-work { transition: none; }
   .home-work__media { aspect-ratio: auto; height: var(--work-h); }
   .home-work__media::before {
     background: rgba(0, 0, 0, .72);
@@ -1042,11 +1003,8 @@ a.page-footer__mark:hover span { color: inherit; }
     opacity: calc(0.78 * (1 - var(--focus)));
     pointer-events: none;
     position: absolute;
-    transition: opacity .22s cubic-bezier(.22, 1, .36, 1);
     z-index: 2;
   }
-  .home-works__grid.is-dragging .home-work__media::before,
-  .home-works__grid.is-wheeling .home-work__media::before { transition: none; }
   .home-work__meta { display: none; }
   .home-works__dial {
     align-items: center;
@@ -1143,8 +1101,8 @@ a.page-footer__mark:hover span { color: inherit; }
     background: rgba(243, 241, 236, .35);
     border-radius: 50%;
     content: '';
-    height: 2px;
-    width: 2px;
+    height: 3px;
+    width: 3px;
   }
   .home-works__dial-tick.is-active {
     color: transparent;
@@ -1535,17 +1493,6 @@ html::-webkit-scrollbar { display: none; }
 .cursor:not(.is-active) span { transition-duration: .08s; transition-delay: 0s; }
 
 .about__title { align-items: baseline; display: inline; }
-.about__dot {
-  background: var(--accent);
-  border-radius: 50%;
-  display: inline-block;
-  height: .22em;
-  margin-left: .06em;
-  position: relative;
-  top: -.06em;
-  vertical-align: baseline;
-  width: .22em;
-}
 .about__script {
   color: var(--accent);
   display: inline-block;
@@ -1559,12 +1506,8 @@ html::-webkit-scrollbar { display: none; }
   width: auto;
 }
 
-@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
-  .home-works__grid.is-dragging .home-work,
-  .home-works__grid.is-wheeling .home-work { transition: none; }
-}
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
-  .home-work { transition: none !important; }
+  .home-work { scale: 1; }
   .home-work__media::before { opacity: .45; }
   .home-work.is-active .home-work__media::before { opacity: 0; }
 }

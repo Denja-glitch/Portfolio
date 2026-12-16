@@ -1670,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tickCursor = () => {
       cx += (tx - cx) * 0.25;
       cy += (ty - cy) * 0.25;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
       const settled = Math.abs(tx - cx) < 0.3 && Math.abs(ty - cy) < 0.3;
       cursorFrame = settled ? 0 : window.requestAnimationFrame(tickCursor);
     };

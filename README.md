@@ -16,33 +16,40 @@ Dieses Portfolio zeigt ausgewählte Arbeiten aus **Film** und **Fotografie**. Di
 - Reels-Feed (Cloudinary) und Filter-Raster auf der „Arbeiten“-Seite
 
 ## Abgabe-Log (laufend ergänzt)
+### 2026-12-16 (aktuell)
+- Home-Karussell: ruhigeres Scale/Snap, Mausrad scrollt horizontal, erstes Projekt zentriert.
+- Berlin-Vorschau: Standbild und Hover-Video farblich abgedämpft (weniger grell).
+- Footer «Kontakt»: Magnet-Hover entfernt (kein Springen mehr).
+- Custom-Cursor bleibt der weisse Kreis (mit Projekttitel auf Hover).
+- Mobile: Hover-Effekte nur Desktop; Menü/DE–EN zuverlässiger; Foto-Galerie `fixed`/sticky.
+- `.DS_Store` aus dem Repo entfernt und per `.gitignore` ausgeschlossen.
+
 ### 2026-12-07
-- „Über mich“: Unterschrift-SVG wieder **gefüllt** dargestellt (statt Strich), damit „Denja.“ korrekt in Grün erscheint.
+- Startseite (Hero): nur noch „**Visual Storytelling.**“ unten rechts.
+- Statement: „**Momente die bleiben.**“ / EN „Moments that stay.“ (Umbruch + Kursiv).
+- Ausgewählte Arbeiten: Fokus-Karussell mit Scale-on-Approach, Viewfinder und Snap.
+- Siteweit DE/EN (Header-/Mobile-Umschalter, localStorage).
+- Arbeiten «Alle»: Foto-/Reel-Formate wie unter den Filtern (nicht mehr alles 16:9).
+- „Über mich“: Unterschrift-SVG wieder **gefüllt** und in Grün.
 
 ### 2026-11-17
 - Simon-Kaffee Hover-Vorschau: Desktop-Aufnahme als Vorschau eingebunden und komprimiert.
 - Arbeiten-Seite: Hover-Videos für mehrere Projekte ergänzt bzw. vereinheitlicht.
-- Raster unter „Alle“: gleiche Höhe/Abstände (ohne Versatz).
 - Berlin-Hover: Rand/Letterboxing durch stärkeres Cropping/Zoom korrigiert.
-- Eishockey-Hover: Start ab **Sekunde 6** (statt komischer Zuschnitt).
+- Eishockey-Hover: Start ab **Sekunde 6**.
 
-### 2026-12-07 (aktuell)
-- Startseite (Hero): nur noch „**Visual Storytelling.**“ unten rechts.
-- Statement beim Scrollen: „**Momente die bleiben.**“ / EN „Moments that stay.“
-- Ausgewählte Arbeiten: Fokus-Karussell mit Scale-on-Approach, zentriertem Viewfinder-Rahmen und Snap.
-- „Let's Talk“: keine Handschrift mehr, Hover wird grün.
-- Siteweit DE/EN (Header-/Mobile-Umschalter, localStorage).
-
-> Hinweis Screenshots: Die bereits vorhandenen Screenshots in `docs/screenshots/` decken Layout/Features ab, aber nach Text-Änderungen im Hero ist es sinnvoll, mindestens `01-startseite-hero.png` neu aufzunehmen.
+> Hinweis Screenshots: Die bereits vorhandenen Screenshots in `docs/screenshots/` decken Layout/Features ab; nach Hero-/Karussell-Änderungen ggf. `01-startseite-hero.png` und `02-…` neu aufnehmen.
 
 ## Learnings
 - CSS `object-fit: cover` + gezieltes Cropping/Zoom sind entscheidend, um Video-„Ränder“ (Letterboxing) zu vermeiden.
 - SVGs wirken je nach Export (Fill vs. Stroke) unterschiedlich in Canvas-Rasterisierung; daher sind SVG-Fill/Even-Odd-Regeln wichtig.
-- Interaktionen wie Hover-Previews sollten nur auf Geräten mit `matchMedia('(hover: hover) and (pointer: fine)')` laufen.
+- Interaktionen wie Hover-Previews und Custom-Cursor nur mit `matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)')` — sonst sticky Touch-Zustände auf dem Handy.
+- macOS-`.DS_Store` gehört nicht ins Repo; einmal getrackt, reicht `.gitignore` allein nicht — Dateien müssen aus dem Index entfernt werden.
 
 ## Schwierigkeiten
 - SVG-Signatur war zwischenzeitlich nur als Stroke exportiert und wurde dadurch im Canvas-Raster anders dargestellt.
 - Video-Hover-Vorschauen mussten zeitlich (z. B. Sekunde 6) und visuell (Cropping/Zoom) passend zugeschnitten werden.
+- Fokus-Karussell: Scale + Scroll-Snap + Mausrad können sich gegenseitig stören; Snap erst nach kurzem Settle.
 - Unterschiedliches Verhalten zwischen Desktop und Mobile (Hover nur Desktop).
 
 ## Ressourcen

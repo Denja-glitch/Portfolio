@@ -1166,53 +1166,11 @@ a.page-footer__mark:hover span { color: inherit; }
   }
 }
 
-/* 2 · Cursor und magnetische Elemente — spitzes Dreieck, ohne Schwanz */
-.cursor {
-  --cursor-w: 1.05rem;
-  --cursor-h: 1.35rem;
-  background: #f3f1ec;
-  clip-path: polygon(0 0, 100% 72%, 0 100%);
-  color: #f3f1ec;
-  display: block;
-  filter: drop-shadow(0 0 0 #111) drop-shadow(1px 1px 0 rgba(0, 0, 0, .45));
-  height: var(--cursor-h);
-  left: 0;
-  opacity: 0;
-  pointer-events: none;
-  position: fixed;
-  top: 0;
-  transform: translate3d(-100px, -100px, 0);
-  transition: opacity .2s var(--ease);
-  width: var(--cursor-w);
-  z-index: 9999;
-}
-.cursor.is-active {
-  align-items: flex-start;
-  background: transparent;
-  clip-path: none;
-  color: #fff;
-  display: flex;
-  filter: none;
-  font-family: var(--display);
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
-  gap: .55rem;
-  height: auto;
-  letter-spacing: -.04em;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, .45);
-  white-space: nowrap;
-  width: auto;
-}
+/* 2 · Cursor und magnetische Elemente */
+.cursor { align-items: center; background: #fff; border-radius: 50%; color: #000; display: flex; font-size: .6rem; height: .9rem; justify-content: center; left: 0; letter-spacing: .12em; mix-blend-mode: difference; opacity: 0; pointer-events: none; position: fixed; text-transform: uppercase; top: 0; transform: translate3d(-100px, -100px, 0); transition: opacity .25s var(--ease), width .4s var(--ease), height .4s var(--ease); width: .9rem; z-index: 9999; }
+.cursor.is-active { background: transparent; color: #fff; font-family: var(--display); font-size: clamp(1.1rem, 1.7vw, 1.5rem); height: auto; letter-spacing: -.04em; mix-blend-mode: normal; text-shadow: 0 1px 14px rgba(0, 0, 0, .45); text-transform: none; white-space: nowrap; width: auto; }
 .cursor span { display: block; opacity: 0; transform: scale(.6); transition: opacity .25s var(--ease), transform .4s var(--ease); }
-.cursor.is-active span { opacity: 1; padding-top: .05rem; transform: none; transition-delay: .06s; }
-.cursor.is-active::before {
-  background: #f3f1ec;
-  clip-path: polygon(0 0, 100% 72%, 0 100%);
-  content: '';
-  flex: 0 0 auto;
-  filter: drop-shadow(0 0 0 #111) drop-shadow(1px 1px 0 rgba(0, 0, 0, .45));
-  height: var(--cursor-h);
-  width: var(--cursor-w);
-}
+.cursor.is-active span { opacity: 1; transform: none; transition-delay: .08s; }
 html.has-custom-cursor,
 html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor .project-card__overlay { display: none; }

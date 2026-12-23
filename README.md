@@ -30,7 +30,7 @@ Statt einer klassischen Bildergalerie entsteht eine **interaktive Storytelling-W
 **Methoden / Technologien**
 - Eigenes statisches Webprojekt (HTML / CSS / Vanilla JS)
 - Interaktion & Motion (Karussell, Hover-Previews, Signatur-Animation)
-- Externe Dienste nur dort, wo sinnvoll: Vercel, Formspree, Cloudinary, YouTube/Vimeo, Adobe Fonts, Google Fonts
+- Externe Dienste nur dort, wo sinnvoll: Vercel, Formspree, Cloudinary, YouTube/Vimeo, Adobe Fonts
 
 Bezug zu Interaktiven Medien: **Webprojekt** mit Fokus auf UX, Motion und medialer Präsentation (Film/Foto).
 
@@ -59,7 +59,7 @@ Umgesetzt als:
 
 ## 5. Technik
 - HTML / CSS / Vanilla JS (kein Build-Schritt nötig)
-- Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (Google Fonts)
+- Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (lokal eingebunden, ursprünglich Google Fonts)
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
 - Lokale WebP-Bilder und komprimierte MP4-Previews
 
@@ -124,7 +124,7 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 ## 11. Ressourcen
 - MDN: `object-fit`, `clip-path`, `matchMedia`, Scroll Snap, View Transitions
 - FFmpeg (Preview-Videos)
-- Cloudinary, Formspree, Vercel, Adobe Fonts, Google Fonts
+- Cloudinary, Formspree, Vercel, Adobe Fonts, DM Sans (Google Fonts, selbst gehostet)
 - MDN: `scroll-snap-stop`, `scrollend`, CSS `scale`-Eigenschaft
 - Semesterunterlagen IM5 HS26 (Ateliersemester Interaktive Medien)
 

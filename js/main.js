@@ -1035,11 +1035,26 @@ document.addEventListener('DOMContentLoaded', () => {
       video?.play()?.catch(() => {});
       if (clips.length > 1) {
         let current = 0;
+        const loadRest = () => {
+          if (video.currentTime < 1.5) return;
+          video.removeEventListener('timeupdate', loadRest);
+          clips.slice(1).forEach((clip) => {
+            clip.preload = 'auto';
+            clip.load();
+          });
+        };
+        video.addEventListener('timeupdate', loadRest);
+
         clips.forEach((clip, index) => {
           clip.addEventListener('ended', () => {
             if (index !== current) return;
             const next = (current + 1) % clips.length;
             const nextClip = clips[next];
+            if (nextClip.readyState < 3) {
+              clip.currentTime = 0;
+              clip.play()?.catch(() => {});
+              return;
+            }
             nextClip.currentTime = 0;
             nextClip.play()?.catch(() => {});
             nextClip.classList.add('is-active');

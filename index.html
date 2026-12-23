@@ -13,12 +13,22 @@
   <title>Denja Amstutz – Multimediaproducer | Film &amp; Fotografie</title>
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/uep8qhd.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Denja Amstutz",
+    "jobTitle": "Multimediaproducer",
+    "url": "https://www.denjaamstutz.ch/",
+    "email": "mailto:hello@denjaamstutz.ch",
+    "image": "https://www.denjaamstutz.ch/assets/images/Still_Simons_Kaffee_Cover.webp",
+    "sameAs": ["https://www.instagram.com/framesbydenja/"]
+  }
+  </script>
 </head>
 <body class="home-page" id="top" data-page="home">
   <header class="site-header site-header--overlay">
@@ -61,7 +71,7 @@
         <video class="hero__video is-active" autoplay muted playsinline preload="auto" data-hero-clip>
           <source src="assets/videos/hero-2.mp4" type="video/mp4">
         </video>
-        <video class="hero__video" muted playsinline preload="auto" data-hero-clip aria-hidden="true">
+        <video class="hero__video" muted playsinline preload="none" data-hero-clip aria-hidden="true">
           <source src="assets/videos/hero-golf-loop.mp4" type="video/mp4">
         </video>
         <div class="hero__veil"></div>

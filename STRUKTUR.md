@@ -23,4 +23,4 @@ Portfolio/
 Seiten liegen jeweils als `index.html` im Ordner (`/kontakt/`).
 
 **Lokal im Repo:** Fotos (`assets/images/`), Preview-/Hero-Videos (`assets/videos/`), Unterschriften-SVGs.
-**Extern:** Google Fonts, YouTube/Vimeo-Embeds in der Lightbox, Formspree fürs Kontaktformular, Cloudinary für den Reel-Feed.
+**Extern:** Adobe Fonts, YouTube/Vimeo-Embeds in der Lightbox, Formspree fürs Kontaktformular, Cloudinary für den Reel-Feed.

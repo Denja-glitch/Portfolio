@@ -12,6 +12,7 @@ Erforderlich:
 - [x] Vollständiges, **offenes** GitHub-Repository (Code + Doku)
 - [x] Funktionsfähiges Projekt **online** (Vercel / denjaamstutz.ch)
 - [x] `README.md` mit Projektidee, Setup, Screenshots, Kurzbeschreibung, Learnings, Schwierigkeiten, Ressourcen
+- [x] Prozessdokumentation: [`docs/PROZESSDOKUMENTATION.md`](./docs/PROZESSDOKUMENTATION.md)
 - [x] Keine sensiblen Daten im Repo (kein `.env` / Secrets)
 
 ---
@@ -19,12 +20,12 @@ Erforderlich:
 ## 1. Projektidee / Fragestellung
 **Wie kann ein Multimediaproducer-Portfolio im Web so gestaltet werden, dass Film und Fotografie erlebbar werden – und Technik, Gestaltung und UX zusammenwirken?**
 
-Statt einer klassischen Bildergalerie entsteht eine **interaktive Storytelling-Website**: dunkler Hero mit Loop, Statement beim Scrollen, Fokus-Karussell für ausgewählte Arbeiten und eine gefilterte Projektübersicht mit Lightbox, Foto-Galerie und Reel-Feed. Markenzeichen sind die grüne Signatur («Denja.») und eine klare DE/EN-Zweisprachigkeit.
+Statt einer klassischen Bildergalerie entsteht eine **interaktive Storytelling-Website**: dunkler Hero mit Loop, Statement beim Scrollen, Fokus-Karussell für ausgewählte Arbeiten und eine gefilterte Projektübersicht mit Lightbox, Foto-Galerie und Reel-Feed. Markenzeichen sind die grüne Signatur («Denja.»), runde Satzpunkte in allen Titeln und eine klare DE/EN-Zweisprachigkeit.
 
 **Erwartete Ergebnisse**
 - Öffentlich erreichbares Portfolio unter eigener Domain
 - Stabile Kernfunktionen (Navigation, Filter, Galerien, Kontakt, i18n)
-- Dokumentierter Prozess (README, Screenshots, Struktur)
+- Dokumentierter Prozess (README, Prozessdokumentation, Screenshots, Struktur)
 
 **Methoden / Technologien**
 - Eigenes statisches Webprojekt (HTML / CSS / Vanilla JS)
@@ -49,12 +50,12 @@ Umgesetzt als:
 ## 4. Features
 | Bereich | Funktion |
 | --- | --- |
-| Startseite | Hero-Loop, Statement, Fokus-Karussell (Mitte grösser, Seiten abgedunkelt, Mausrad, Pfeile) |
-| Arbeiten | Filter, unterschiedliche Formate, Lightbox, Foto-Stage, Reel-Feed |
+| Startseite | Hero-Loop, Statement «Momente die mir geblieben sind…» als Übergang, Fokus-Karussell (Mitte grösser, Seiten abgedunkelt, natives Einrasten, Mausrad schrittweise, Ziehen, Pfeile, Nummern-Skala) |
+| Arbeiten | Filter, unterschiedliche Formate, Hover-Previews, Lightbox, Foto-Stage, Reel-Feed (9:16, viel Weissraum) |
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |
 | 404 | Eigene Fehlerseite mit kleinem Bialetti-Herd-Spiel (Herd an/aus, Dampf & Kaffee) |
-| Global | Mobile-Menü, Float-Nav (Desktop), Footer, Datenschutz, Impressum |
+| Global | DE/EN, Mobile-Menü, Float-Nav (Desktop), Custom-Cursor, runde Satzpunkte, Footer, Datenschutz, Impressum |
 
 ## 5. Technik
 - HTML / CSS / Vanilla JS (kein Build-Schritt nötig)
@@ -84,7 +85,9 @@ Portfolio/
 ├── css/style.css
 ├── js/main.js
 ├── assets/images|videos
-├── docs/screenshots/
+├── docs/
+│   ├── PROZESSDOKUMENTATION.md
+│   └── screenshots/
 ├── STRUKTUR.md
 └── README.md
 ```
@@ -107,14 +110,16 @@ Coaching-Phase gemäss Semesterplan bis **04.12.2026**.
 - Video-Previews brauchen `object-fit: cover` und bewusstes Cropping/Startzeit – sonst Letterboxing oder «falscher» erster Frame.
 - SVG-Fill vs. Stroke entscheidet, ob die Signatur im Canvas gefüllt oder nur als Strich wirkt.
 - Hover/Custom-Cursor nur mit `matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)')` – sonst Sticky-Hover auf Touch.
-- Fokus-Karussell: Scale + Snap + Wheel entkoppeln (Snap nach Settle).
+- Fokus-Karussell: Die Skalierung über die eigene CSS-Eigenschaft `scale` laufen lassen (nicht über `transform`, das die Einblend-Animation überschreibt) und direkt an die Scroll-Position koppeln. Das Einrasten macht der Browser per `scroll-snap`; JS-Einrasten zusätzlich führt zu Springen.
+- Mausrad und Trackpad: Pro Geste genau einen Schritt auslösen und das Nachschwingen abwarten, sonst überspringt man Arbeiten.
+- Eckige Satzpunkte einer Schrift lassen sich durch runde CSS-Punkte ersetzen; beim Sprachwechsel müssen sie erhalten bleiben.
 - i18n zentral + `localStorage` hält Sprache seitenübergreifend stabil.
 - `.DS_Store` muss aus dem Git-Index entfernt werden; `.gitignore` allein reicht nicht, wenn Dateien schon getrackt sind.
 
 ## 10. Schwierigkeiten
 - Signatur-SVG zeitweise nur Stroke → falsche Darstellung.
 - Hover-Videos (Zeit, Crop, Farbe – z. B. Berlin grell) nacharbeiten.
-- Karussell: Fokus-Skalierung vs. Snap/Wheel.
+- Karussell: Fokus-Skalierung vs. Snap/Wheel – mehrere Anläufe, bis Übergänge, Einrasten und Mausrad nicht mehr gegeneinander arbeiteten (Details in der Prozessdokumentation).
 - Mobile Galerie: Bounce / Scroll hinter der Stage.
 - Footer-CTA mit Pfeil wirkte in EN unruhig → Kontakt in die Navigation, Pfeil entfernt.
 
@@ -122,6 +127,7 @@ Coaching-Phase gemäss Semesterplan bis **04.12.2026**.
 - MDN: `object-fit`, `clip-path`, `matchMedia`, Scroll Snap, View Transitions
 - FFmpeg (Preview-Videos)
 - Cloudinary, Formspree, Vercel, Adobe Fonts, Google Fonts
+- MDN: `scroll-snap-stop`, `scrollend`, CSS `scale`-Eigenschaft
 - Semesterunterlagen IM5 HS26 (Ateliersemester Interaktive Medien)
 
 ## 12. Screenshots
@@ -139,12 +145,13 @@ Coaching-Phase gemäss Semesterplan bis **04.12.2026**.
 | `08-mobile-startseite.png` | Mobile |
 
 ## 13. Reflexion (kurz)
-Das Projekt verbindet gestalterischen Anspruch (Portfolio als Erlebnis) mit handfester Web-Technik. Die grösste Herausforderung war nicht «eine Seite bauen», sondern Interaktionen so zu bauen, dass Desktop-Motion und Mobile-Usability nicht gegeneinander arbeiten. Die Dokumentation (README, Screenshots, sauberes Repo) gehört bewusst zur Abgabe – nicht als Nachtrag.
+Das Projekt verbindet gestalterischen Anspruch (Portfolio als Erlebnis) mit handfester Web-Technik. Die grösste Herausforderung war nicht «eine Seite bauen», sondern Interaktionen so zu bauen, dass Desktop-Motion und Mobile-Usability nicht gegeneinander arbeiten. Die Dokumentation (README, Prozessdokumentation, Screenshots, sauberes Repo) gehört bewusst zur Abgabe – nicht als Nachtrag. Ausführlich: [`docs/PROZESSDOKUMENTATION.md`](./docs/PROZESSDOKUMENTATION.md).
 
 ## 14. Impressum / Datenschutz
 Impressum mit Name, E-Mail, Domain und Hosting – **ohne Privatadresse** (bewusst). Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
-**2026-12-16** Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
+**2026-12-23** Karussell mit nativem Einrasten und schrittweisem Mausrad, feinere Ellipse im Statement, runde Punkte in der Nummern-Skala, grösserer Reel-Feed mit mehr Weissraum, Gesamtcheck, Prozessdokumentation.  
+**2026-12-16** Runde Satzpunkte in allen Titeln, Statement «Momente die mir geblieben sind…», Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
 **2026-12-07** DE/EN, Hero/Statement, Fokus-Karussell, Foto-Formate, Signatur.  
 **2026-11** Hover-Previews, Filter, Galerie/Footer.

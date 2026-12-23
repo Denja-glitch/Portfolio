@@ -1,0 +1,140 @@
+# Prozessdokumentation – Portfolio Denja Amstutz
+
+**Modul:** Interaktive Medien 5 (Ateliersemester HS26) · Einzelarbeit  
+**Live:** https://denjaamstutz.ch · **Repo:** https://github.com/Denja-glitch/Portfolio  
+**Zeitraum:** 17.09.2026 – 23.12.2026 (nachvollziehbar über die Git-Historie)
+
+Diese Dokumentation zeichnet nach, wie das Portfolio entstanden ist: welche Entscheidungen ich getroffen habe, was ich wieder verworfen habe und warum. Die Kurzfassung (Idee, Setup, Features) steht im [`README.md`](../README.md).
+
+---
+
+## 1. Ausgangslage und Ziel
+
+Als Multimediaproducerin arbeite ich mit Film, Fotografie und Social-Media-Content. Ein klassisches Raster mit Thumbnails zeigt diese Arbeiten zwar, lässt sie aber nicht *wirken*. Die Leitfrage war deshalb:
+
+> Wie kann ein Portfolio im Web so gestaltet werden, dass Film und Fotografie erlebbar werden – und Technik, Gestaltung und UX zusammenwirken?
+
+Daraus habe ich drei Ziele abgeleitet:
+
+1. **Storytelling statt Galerie:** Die Startseite führt wie ein Film durch Hero, Statement und ausgewählte Arbeiten.
+2. **Jedes Format bekommt seine Bühne:** Filme in der Lightbox, Fotoserien in einer eigenen Foto-Stage, Reels in einem 9:16-Feed.
+3. **Volle Kontrolle über Motion:** Kein Framework, sondern HTML, CSS und Vanilla JS, damit jede Animation bewusst gesetzt ist.
+
+---
+
+## 2. Phasen
+
+### Phase 1 – Grobaufbau (17.–23.09.2026)
+- Erste Version mit allen Seiten: Startseite, Portfolio, Über mich, Kontakt, 404.
+- Viele kleine Iterationen an Abständen, Navigation, Footer und Mobile-Ansicht (über 40 Commits in einer Woche).
+- Inhalte eingepflegt: Stills, Projektbeschreibungen, Zitate.
+- Social-Media-Integration: eigener Reel-Feed für Embassy Kirchhofer Group (Videos über Cloudinary).
+- Handschrift als gestalterisches Element eingeführt.
+
+**Erkenntnis:** Der schnelle Aufbau war gut, um die Struktur zu prüfen. Er hat aber viel Code hinterlassen, der später wieder aufgeräumt werden musste.
+
+### Phase 2 – Überarbeitung und System (07.–10.11.2026)
+- Startseite, Über mich und Footer grundlegend überarbeitet.
+- Datenschutzerklärung, Favicon und YouTube im `nocookie`-Modus ergänzt.
+- Foto-Lightbox mit Animation, eigener Cursor, Kanzlei-Projekt.
+- Mobile: Burger-Menü, Scroll-Lock, Touch-Targets.
+- Kontaktformular über Formspree, Danke-Popup mit Unterschrift.
+- Reel-Feed in mehreren Runden: dunkel → hell und abgerundet → schmaler, eckig, 9:16, Text nur bei Hover.
+- Performance: Bilder als WebP, Aufräumen der Ordnerstruktur, `vercel.json`, `STRUKTUR.md`.
+- Startseite neu gedacht: dunkle Arbeiten-Sektion und erstes horizontales Karussell.
+
+### Phase 3 – Identität und Bewegung (16.–17.11.2026)
+- Hero-Loop (Golf-Aufnahme vorwärts/rückwärts), Yeli-Projekt.
+- Neues Logo und Handschrift in Header, Favicon und Hover.
+- Hover-Previews: Filmprojekte spielen beim Überfahren einen kurzen Ausschnitt.
+- Projekt-Deep-Links, damit Arbeiten direkt verlinkt werden können.
+
+### Phase 4 – Fokus-Karussell und Zweisprachigkeit (07.–12.12.2026)
+- Hero auf «Visual Storytelling» reduziert, Statement darunter.
+- **Fokus-Karussell** für ausgewählte Arbeiten (siehe Abschnitt 3).
+- DE/EN für alle Seiten, gespeichert in `localStorage`.
+- Mobile Galerie: Bounce gedämpft, vertikales Wischen für Folien.
+- Mausrad-Steuerung fürs Karussell.
+
+### Phase 5 – Abgabe-Feinschliff (16.–23.12.2026)
+- Typografie: Neue Haas Grotesk Display (Adobe Fonts) für Titel, DM Sans für Fliesstext, Laufweite neu abgestimmt.
+- Signatur auf «Über mich» als Inline-SVG, damit sie stabil erscheint.
+- Satzpunkte in grossen Titeln als runde Punkte statt eckiger Schriftpunkte.
+- Statement neu formuliert: «Momente die mir geblieben sind…» als Übergang zu den Arbeiten.
+- Karussell technisch neu aufgebaut, damit es nicht mehr springt.
+- Reel-Feed grösser mit mehr Weissraum, Videos in unveränderter Grösse.
+- Impressum, Footer-Navigation, ungenutzter Code und verwaiste Assets entfernt.
+- README, Screenshots und diese Prozessdokumentation.
+
+---
+
+## 3. Schlüsselentscheidungen und Iterationen
+
+### Fokus-Karussell auf der Startseite
+Das Karussell war das aufwändigste Element und hat sich am stärksten verändert:
+
+| Version | Idee | Warum verworfen / angepasst |
+| --- | --- | --- |
+| 1 | Horizontale Reihe mit Titeln unter dem Bild | Wirkte wie eine normale Galerie |
+| 2 | Kamera-Sucher (Viewfinder) mit Fokuspunkt und Blenden-Skala | Starke Idee, aber zu verspielt; lenkte von den Bildern ab |
+| 3 | Ohne Sucher: Mitte grösser, Seiten abgedunkelt | Gestalterisch richtig, technisch ruckelig |
+| 4 | Skalierung direkt an die Scroll-Position gekoppelt, natives Scroll-Snap, Mausrad springt eine Arbeit pro Geste | Finale Version |
+
+**Technisches Problem:** In Version 3 haben drei Mechanismen gegeneinander gearbeitet: CSS-Übergänge auf der Skalierung, das native Einrasten (Scroll-Snap) und ein eigenes JavaScript-Einrasten. Dazu hat die Einblend-Animation (`.reveal`) die `transform`-Eigenschaft überschrieben, sodass die Skalierung gar nicht griff.
+
+**Lösung:** Die Skalierung läuft über die eigene CSS-Eigenschaft `scale` (unabhängig von `transform`) und folgt ohne Verzögerung der Scroll-Position. Das Einrasten übernimmt der Browser (`scroll-snap-type: x mandatory`). Das Mausrad löst pro Geste genau einen Schritt aus, auch wenn das Trackpad noch nachschwingt. Am Ende der Reihe scrollt die Seite normal weiter.
+
+### Typografie
+- Getestet wurden mehrere Kombinationen in einer Vorschau-Seite; entschieden habe ich mich für ein Hybrid: **Neue Haas Grotesk Display** für Titel (zeitlos, edel) und **DM Sans** für Fliesstext (gut lesbar).
+- Die Laufweite war zuerst zu eng («klebt»), danach auf ca. `-0.02em` gelockert.
+- Die Satzpunkte der Neue Haas Grotesk sind eckig, das Logo und der Footer-Punkt aber rund. Deshalb ersetzen runde CSS-Punkte (`.text-dot`) die Schriftpunkte in allen Titeln, auch beim Sprachwechsel.
+
+### Signatur und Handschrift
+- Die Unterschrift war als SVG zeitweise nur als Kontur sichtbar (Stroke statt Fill) oder verschwand ganz (CSS-Maske, Canvas).
+- Endlösung: Inline-SVG mit `currentColor` auf «Über mich», Strich-Animation (`stroke-dasharray`) im Danke-Popup.
+
+### Reel-Feed
+- Erst dunkel, dann hell und abgerundet, dann schmal mit 9:16-Kacheln.
+- Zuletzt: Das Panel ist breiter, die Videos bleiben exakt gleich gross, der zusätzliche Raum wird zu Weissraum. So wirkt der Feed ruhiger und hochwertiger.
+
+### Hover-Previews
+- Videos brauchen `object-fit: cover`, einen bewusst gewählten Startzeitpunkt und teilweise eine Farbkorrektur (Berlin war zuerst zu grell, danach wieder lebendiger).
+- Hover-Effekte nur auf Geräten mit Maus (`matchMedia('(hover: hover) and (pointer: fine)')`), sonst bleiben sie auf Touch-Geräten «kleben».
+
+---
+
+## 4. Testen
+
+- **Browser:** Chrome und Safari (Desktop), Smartphone für Touch-Gesten.
+- **Viewports:** Mobile (< 700 px), Laptop, grosser Bildschirm.
+- **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe.
+- **Sprachwechsel:** Auf allen Seiten DE → EN → DE geprüft, inklusive der runden Satzpunkte.
+- **Technischer Check vor der Abgabe:** alle lokalen Links und Assets vorhanden, keine JavaScript-Fehler auf allen sieben Seiten, keine sensiblen Daten im Repository.
+
+---
+
+## 5. Schwierigkeiten
+
+| Problem | Lösung |
+| --- | --- |
+| Signatur nur als Kontur oder unsichtbar | Inline-SVG mit Fill |
+| Karussell springt | `scale` statt `transform`, natives Snap, Mausrad in Schritten |
+| Sticky-Hover auf Touch-Geräten | Hover nur bei `(hover: hover)` |
+| Mobile Galerie: Seite scrollt mit | Scroll-Lock und Richtungssperre |
+| Eckige Satzpunkte passen nicht zum runden Logo-Punkt | Runde CSS-Punkte, im Sprachwechsel erhalten |
+| `.DS_Store` im Repo | Aus dem Git-Index entfernt, `.gitignore` ergänzt |
+
+---
+
+## 6. Reflexion
+
+Die grösste Herausforderung war nicht, eine Seite zu bauen, sondern Bewegung so zu gestalten, dass sie sich selbstverständlich anfühlt. Fast jede Interaktion ist durch mehrere Versionen gegangen. Dabei habe ich gelernt, früh echte Geräte zu testen: Ein Karussell, das mit der Maus gut wirkt, kann mit einem Trackpad völlig anders reagieren.
+
+Bewusst verzichtet habe ich auf ein Framework. Das hat mehr Handarbeit bedeutet, aber ich verstehe jede Zeile und konnte Details wie die runden Satzpunkte oder das Mausrad-Verhalten genau so umsetzen, wie ich sie mir vorgestellt habe.
+
+Rückblickend würde ich früher aufräumen: Die schnelle erste Phase hat Code hinterlassen, der später Zeit gekostet hat. Und ich würde Entscheidungen wie den Kamera-Sucher schneller im Browser testen, statt sie lange auszubauen.
+
+## 7. Ausblick
+- Weitere Projekte und Reels laufend ergänzen.
+- Fallstudien zu einzelnen Projekten (Making-of, Setup, Ergebnis).
+- Videos noch stärker komprimieren bzw. adaptiv ausliefern.

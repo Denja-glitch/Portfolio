@@ -15,7 +15,9 @@ Portfolio/
 ├── assets/
 │   ├── images/         WebP-Fotos, Favicon, Unterschrift-SVGs
 │   └── videos/         Hero- und Hover-Previews (lokal)
-└── docs/screenshots/   Dokumentation
+└── docs/
+    ├── PROZESSDOKUMENTATION.md   Prozess, Entscheidungen, Reflexion
+    └── screenshots/              Doku-Screenshots
 ```
 
 Seiten liegen jeweils als `index.html` im Ordner (`/kontakt/`).

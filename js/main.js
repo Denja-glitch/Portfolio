@@ -183,15 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return pack[key] ?? I18N.de[key] ?? key;
   };
 
-  const makeTextDot = () => {
-    const dot = document.createElement('span');
-    dot.className = 'text-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    return dot;
-  };
-  const withTextDot = (target, keepCount, write) => {
+  const withTextDot = (target, dots, write) => {
+    const kept = [...dots].map((dot) => dot.cloneNode(false));
     write();
-    for (let i = 0; i < keepCount; i += 1) target.appendChild(makeTextDot());
+    target.append(...kept);
   };
 
   const setSiteLang = (lang) => {
@@ -204,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const rise = el.querySelector(':scope > .line-mask > .line-rise, :scope > .line-rise');
       const arrow = el.querySelector(':scope > .icon-arrow');
       const count = el.matches('.filter-button') ? el.querySelector(':scope > span:not(.icon-arrow)') : null;
-      const keepDots = el.querySelectorAll('.text-dot').length;
+      const keepDots = el.querySelectorAll('.text-dot');
       if (rise) {
         withTextDot(rise, keepDots, () => { rise.textContent = value; });
       } else if (el.classList.contains('ink-letters')) {
@@ -237,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (/<\/?[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
       else {
         const rise = el.querySelector(':scope > .line-mask > .line-rise, :scope > .line-rise');
-        const keepDots = el.querySelectorAll('.text-dot').length;
+        const keepDots = el.querySelectorAll('.text-dot');
         if (rise) withTextDot(rise, keepDots, () => { rise.textContent = value; });
         else withTextDot(el, keepDots, () => { el.textContent = value; });
       }
@@ -1674,7 +1669,6 @@ document.addEventListener('DOMContentLoaded', () => {
           tick.textContent = String(i + 1);
         } else {
           tick.classList.add('is-pad');
-          tick.textContent = '·';
         }
         dialStrip.append(tick);
       }
@@ -1690,13 +1684,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prevArrow) prevArrow.disabled = index <= 0;
       if (nextArrow) nextArrow.disabled = index >= total - 1 || total <= 1;
     };
+    let pendingIndex = null;
+    let pendingTimer = 0;
+    const stepWork = (direction) => goToWork((pendingIndex ?? activeIndex) + direction);
     const goToWork = (index) => {
       workCards = getWorkCards();
       const target = workCards[index];
       if (!target || window.innerWidth <= 700) return;
+      pendingIndex = index;
+      window.clearTimeout(pendingTimer);
+      pendingTimer = window.setTimeout(() => { pendingIndex = null; updateActiveWork(); }, 900);
       centerCard(target, 'smooth');
       setActiveWork(target, index);
-      updateDialPosition(index);
     };
 
     const setActiveWork = (card, index = 0) => {
@@ -1755,7 +1754,7 @@ document.addEventListener('DOMContentLoaded', () => {
       buildDial();
       const state = getFocusState();
       if (!state) return;
-      setActiveWork(state.best, state.bestIndex);
+      if (pendingIndex === null) setActiveWork(state.best, state.bestIndex);
       updateDialPosition(state.fractional);
     };
 
@@ -1767,78 +1766,43 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-    let settleTimer = 0;
-    let settleRelease = 0;
-    let settleFinish = null;
-    const releaseRailMotion = () => {
-      window.clearTimeout(settleRelease);
-      if (settleFinish) {
-        worksGrid.removeEventListener('scrollend', settleFinish);
-        settleFinish = null;
-      }
-      worksGrid.classList.remove('is-wheeling', 'is-settling');
-      updateActiveWork();
-    };
-    const afterScrollSettles = (done) => {
-      if (settleFinish) worksGrid.removeEventListener('scrollend', settleFinish);
-      window.clearTimeout(settleRelease);
-      settleFinish = () => {
-        worksGrid.removeEventListener('scrollend', settleFinish);
-        settleFinish = null;
-        window.clearTimeout(settleRelease);
-        done();
-      };
-      worksGrid.addEventListener('scrollend', settleFinish, { once: true });
-      settleRelease = window.setTimeout(settleFinish, 420);
+    const centerCard = (card, behavior = 'auto') => {
+      if (!card) return;
+      const left = card.offsetLeft + (card.offsetWidth / 2) - (worksGrid.clientWidth / 2);
+      if (Math.abs(left - worksGrid.scrollLeft) < 1) return;
+      worksGrid.scrollTo({ left, behavior });
     };
     const snapToNearest = () => {
       const state = getFocusState();
       if (!state || window.innerWidth <= 700) return;
-      setActiveWork(state.best, state.bestIndex);
-      if (Math.abs(state.signed) < 1.5) {
-        updateDialPosition(state.bestIndex);
-        releaseRailMotion();
-        return;
-      }
-      worksGrid.classList.add('is-settling');
-      afterScrollSettles(releaseRailMotion);
-      worksGrid.scrollTo({ left: worksGrid.scrollLeft + state.signed, behavior: 'smooth' });
-    };
-    const queueSettleSnap = () => {
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        if (worksGrid.classList.contains('is-dragging')) return;
-        snapToNearest();
-      }, 90);
-    };
-    const centerCard = (card, behavior = 'auto') => {
-      if (!card) return;
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const viewCenter = worksGrid.scrollLeft + worksGrid.clientWidth / 2;
-      const delta = cardCenter - viewCenter;
-      if (Math.abs(delta) < 1) return;
-      if (behavior === 'smooth') {
-        worksGrid.classList.add('is-settling');
-        afterScrollSettles(releaseRailMotion);
-      }
-      worksGrid.scrollTo({ left: worksGrid.scrollLeft + delta, behavior });
+      centerCard(state.best, 'smooth');
     };
 
     worksGrid.addEventListener('scroll', queueFocusUpdate, { passive: true });
+    worksGrid.addEventListener('scrollend', () => {
+      window.clearTimeout(pendingTimer);
+      pendingIndex = null;
+      updateActiveWork();
+    });
+
+    let wheelLocked = false;
+    let wheelQuiet = 0;
+    let wheelTravel = 0;
     worksGrid.addEventListener('wheel', (event) => {
       if (window.innerWidth <= 700) return;
-      const dominantX = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-      const delta = dominantX ? event.deltaX : event.deltaY;
-      if (!delta) return;
-      const maxScroll = worksGrid.scrollWidth - worksGrid.clientWidth;
-      if (maxScroll <= 0) return;
-      const next = Math.min(maxScroll, Math.max(0, worksGrid.scrollLeft + delta));
-      if (next === worksGrid.scrollLeft && !dominantX) return;
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const direction = Math.sign(event.deltaY);
+      const current = pendingIndex ?? activeIndex;
+      const atEdge = (direction < 0 && current <= 0) || (direction > 0 && current >= workCards.length - 1);
+      if (atEdge && !wheelLocked) return;
       event.preventDefault();
-      worksGrid.classList.add('is-wheeling');
-      worksGrid.scrollLeft = next;
-      queueFocusUpdate();
-      queueSettleSnap();
+      window.clearTimeout(wheelQuiet);
+      wheelQuiet = window.setTimeout(() => { wheelLocked = false; wheelTravel = 0; }, 180);
+      if (wheelLocked) return;
+      wheelTravel += event.deltaY;
+      if (Math.abs(wheelTravel) < 24) return;
+      wheelLocked = true;
+      stepWork(direction);
     }, { passive: false });
     window.addEventListener('resize', () => {
       dialBuiltFor = 0;
@@ -1854,8 +1818,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveWork();
       }
     });
-    prevArrow?.addEventListener('click', () => goToWork(activeIndex - 1));
-    nextArrow?.addEventListener('click', () => goToWork(activeIndex + 1));
+    prevArrow?.addEventListener('click', () => stepWork(-1));
+    nextArrow?.addEventListener('click', () => stepWork(1));
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && worksGrid.animate) {
       workCards.forEach((card) => { card.style.opacity = '0'; });
@@ -1920,9 +1884,20 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('pointerup', () => {
         if (!pressed) return;
         pressed = false;
-        worksGrid.classList.remove('is-dragging');
-        if (dragged) snapToNearest();
-        else updateActiveWork();
+        if (!dragged) {
+          worksGrid.classList.remove('is-dragging');
+          updateActiveWork();
+          return;
+        }
+        let released = false;
+        const release = () => {
+          if (released) return;
+          released = true;
+          worksGrid.classList.remove('is-dragging');
+        };
+        worksGrid.addEventListener('scrollend', release, { once: true });
+        window.setTimeout(release, 700);
+        snapToNearest();
       });
       worksGrid.addEventListener('click', (event) => {
         if (dragged) { event.preventDefault(); dragged = false; }

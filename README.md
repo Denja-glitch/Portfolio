@@ -96,13 +96,11 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 ## 8. Projektplan / Meilensteine (Kurz)
 | Phase | Inhalt |
 | --- | --- |
-| Kick-off / Proposal | Idee Portfolio-Storytelling, Stack festlegen |
+| Kick-off / Proposal | Idee Portfolio-Storytelling, Stack festlegen; Proposal via Moodle eingereicht (Kick-off 19.10.2026) |
 | Aufbau | Seitenstruktur, Designsystem, Inhalte |
 | Interaktion | Karussell, Lightbox, Filter, Hover-Previews, i18n |
 | Feinschliff | Mobile, Performance (WebP/MP4), Legal-Seiten |
 | Doku & Abgabe | README, Screenshots, public Repo, Live-Check |
-
-Coaching-Phase gemäss Semesterplan bis **04.12.2026**.
 
 ---
 

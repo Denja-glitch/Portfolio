@@ -1175,7 +1175,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const filterButtons = document.querySelectorAll('.filter-button');
   const projectCards = document.querySelectorAll('.project-card');
-  const projectGrid = document.querySelector('.project-grid');
   if (filterButtons.length && projectCards.length) {
     let filterTimer;
 

@@ -2,7 +2,8 @@
 
 **Modul:** Interaktive Medien 5 (Ateliersemester HS26) · Einzelarbeit  
 **Live:** https://denjaamstutz.ch · **Repo:** https://github.com/Denja-glitch/Portfolio  
-**Zeitraum:** 17.09.2026 – 23.12.2026 (nachvollziehbar über die Git-Historie)
+**Zeitraum:** 17.09.2026 – 24.12.2026 (nachvollziehbar über die Git-Historie)  
+**Stand:** Abgabeversion – die Seite wird danach laufend weiterentwickelt (siehe Abschnitt 8)
 
 Diese Dokumentation zeichnet nach, wie das Portfolio entstanden ist: welche Entscheidungen ich getroffen habe, was ich wieder verworfen habe und warum. Die Kurzfassung (Idee, Setup, Features) steht im [`README.md`](../README.md).
 
@@ -56,7 +57,7 @@ Daraus habe ich drei Ziele abgeleitet:
 - Mobile Galerie: Bounce gedämpft, vertikales Wischen für Folien.
 - Mausrad-Steuerung fürs Karussell.
 
-### Phase 5 – Abgabe-Feinschliff (16.–23.12.2026)
+### Phase 5 – Abgabe-Feinschliff (16.–24.12.2026)
 - Typografie: Neue Haas Grotesk Display (Adobe Fonts) für Titel, DM Sans für Fliesstext, Laufweite neu abgestimmt.
 - Signatur auf «Über mich» als Inline-SVG, damit sie stabil erscheint.
 - Satzpunkte in grossen Titeln als runde Punkte statt eckiger Schriftpunkte.
@@ -64,6 +65,10 @@ Daraus habe ich drei Ziele abgeleitet:
 - Karussell technisch neu aufgebaut, damit es nicht mehr springt.
 - Reel-Feed grösser mit mehr Weissraum, Videos in unveränderter Grösse.
 - Impressum, Footer-Navigation, ungenutzter Code und verwaiste Assets entfernt.
+- Technischer Check mit der Browser-Erweiterung «Site Spark»: Security-Header (CSP), Canonical-Links, Open Graph, Bildabmessungen, strukturierte Daten (JSON-LD).
+- Performance: Hero-Videos neu komprimiert (zusammen von 9.2 MB auf 4.3 MB), zweiter Hero-Clip lädt erst verzögert, DM Sans lokal statt über Google Fonts.
+- Kuratierung: Galerie von «Simons Kaffee Rösterei» auf sechs Stills reduziert, Doppelungen entfernt.
+- Code-Aufräumen: doppelte CSS-Regeln zusammengeführt, überschriebene Werte entfernt, ungenutzte Dateien gelöscht.
 - README, Screenshots und diese Prozessdokumentation.
 
 ---
@@ -97,6 +102,12 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 - Erst dunkel, dann hell und abgerundet, dann schmal mit 9:16-Kacheln.
 - Zuletzt: Das Panel ist breiter, die Videos bleiben exakt gleich gross, der zusätzliche Raum wird zu Weissraum. So wirkt der Feed ruhiger und hochwertiger.
 
+### Performance
+- Der Site-Spark-Check zeigte gute Ladezeiten (erster sichtbarer Inhalt nach rund 0.14 s), aber ein schweres Seitenpaket von 8.8 MB – fast ausschliesslich die beiden Hero-Videos in 1080p mit 7–9 Mbit/s.
+- Ich habe mehrere Bitraten im Standbild-Vergleich getestet: Bei 2 Mbit/s wurden die drehenden Kaffeebohnen blockig, bei 4 Mbit/s ist kein Unterschied zum Original sichtbar. Der ruhigere Golf-Clip funktioniert schon mit 3 Mbit/s.
+- Der zweite Clip lädt erst, wenn der erste läuft. Ist er beim Wechsel noch nicht bereit, wiederholt sich der erste Clip – ohne schwarzes Bild.
+- Bewusst stehen gelassen: Für ein Film-Portfolio bleibt ein Hero-Video grösser als 500 KB, und das Stylesheet von Adobe Fonts muss vor dem Rendern laden. Hier habe ich Bildqualität und ruhigen Seitenaufbau über den Punktwert gestellt.
+
 ### Hover-Previews
 - Videos brauchen `object-fit: cover`, einen bewusst gewählten Startzeitpunkt und teilweise eine Farbkorrektur (Berlin war zuerst zu grell, danach wieder lebendiger).
 - Hover-Effekte nur auf Geräten mit Maus (`matchMedia('(hover: hover) and (pointer: fine)')`), sonst bleiben sie auf Touch-Geräten «kleben».
@@ -110,6 +121,9 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 - **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe.
 - **Sprachwechsel:** Auf allen Seiten DE → EN → DE geprüft, inklusive der runden Satzpunkte.
 - **Technischer Check vor der Abgabe:** alle lokalen Links und Assets vorhanden, keine JavaScript-Fehler auf allen sieben Seiten, keine sensiblen Daten im Repository.
+- **Site Spark (Browser-Erweiterung):** SEO, HTML, Barrierefreiheit und Sicherheit je 100/100; Performance siehe Abschnitt 3.
+- **Sicherheitsrichtlinie (CSP):** live geprüft, dass YouTube, Vimeo, Cloudinary, Formspree und die Schriften trotz strenger Richtlinie laden.
+- **CSS-Aufräumen abgesichert:** Vor und nach dem Zusammenführen doppelter Regeln habe ich die berechneten Styles aller Elemente auf allen Seiten in drei Bildschirmbreiten verglichen, damit sich optisch nichts verändert.
 
 ---
 
@@ -123,6 +137,9 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 | Mobile Galerie: Seite scrollt mit | Scroll-Lock und Richtungssperre |
 | Eckige Satzpunkte passen nicht zum runden Logo-Punkt | Runde CSS-Punkte, im Sprachwechsel erhalten |
 | `.DS_Store` im Repo | Aus dem Git-Index entfernt, `.gitignore` ergänzt |
+| Seite zu schwer (8.8 MB) | Hero-Videos neu komprimiert, zweiter Clip verzögert, Schrift lokal |
+| Strenge CSP blockiert Inline-Skripte | Kein Inline-JavaScript, alles in `main.js` |
+| Viele späte CSS-Überschreibungen | Doppelte Regeln zusammengeführt, mit Style-Vergleich abgesichert |
 
 ---
 
@@ -137,4 +154,15 @@ Rückblickend würde ich früher aufräumen: Die schnelle erste Phase hat Code h
 ## 7. Ausblick
 - Weitere Projekte und Reels laufend ergänzen.
 - Fallstudien zu einzelnen Projekten (Making-of, Setup, Ergebnis).
-- Videos noch stärker komprimieren bzw. adaptiv ausliefern.
+- Videos adaptiv ausliefern (z. B. kleinere Version für Smartphones).
+
+## 8. Laufende Weiterentwicklung
+
+Ein Portfolio ist nie ganz fertig. Die hier dokumentierte Version ist der Stand zur Abgabe; die Seite wird danach laufend leicht angepasst. Gründe dafür sind zum Beispiel:
+
+- **Neue Arbeiten:** Neue Filme, Fotoserien oder Reels kommen dazu, ältere treten in den Hintergrund oder fallen weg.
+- **Veränderte Ansprüche:** Mit jedem Projekt entwickelt sich mein Blick weiter – was heute stimmig wirkt, passe ich vielleicht in einigen Monaten an (Bildauswahl, Texte, Gestaltung).
+- **Wünsche von Kundinnen und Kunden:** Rückmeldungen oder Freigaben können dazu führen, dass Projekte anders gezeigt, ergänzt oder entfernt werden.
+- **Technik:** Browser, Geräte und Dienste (z. B. Hosting, Schriften, Embeds) verändern sich; kleine technische Anpassungen gehören dazu.
+
+Alle Änderungen bleiben über die Git-Historie nachvollziehbar. Für die Bewertung massgebend ist der Stand zum Abgabetermin.

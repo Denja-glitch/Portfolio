@@ -61,7 +61,8 @@ Umgesetzt als:
 - HTML / CSS / Vanilla JS (kein Build-Schritt nötig)
 - Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (lokal eingebunden, ursprünglich Google Fonts)
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
-- Lokale WebP-Bilder und komprimierte MP4-Previews
+- Lokale WebP-Bilder und komprimierte MP4-Previews; Hero-Videos auf 3–4 Mbit/s komprimiert, zweiter Hero-Clip lädt verzögert
+- Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph, JSON-LD
 
 **Komplexität (Bewertungsraster, grob eingeordnet):** HTML/CSS + JS, API-Anbindung (Formspree / Cloudinary / Embeds), Motion & UX über Minimalumsetzung hinaus.
 
@@ -84,7 +85,7 @@ Portfolio/
 ├── 404.html · vercel.json     404 + Bialetti-Spiel
 ├── css/style.css
 ├── js/main.js
-├── assets/images|videos
+├── assets/images|videos|fonts
 ├── docs/
 │   ├── PROZESSDOKUMENTATION.md
 │   └── screenshots/
@@ -99,7 +100,7 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 | Kick-off / Proposal | Idee Portfolio-Storytelling, Stack festlegen; Proposal via Moodle eingereicht (Kick-off 19.10.2026) |
 | Aufbau | Seitenstruktur, Designsystem, Inhalte |
 | Interaktion | Karussell, Lightbox, Filter, Hover-Previews, i18n |
-| Feinschliff | Mobile, Performance (WebP/MP4), Legal-Seiten |
+| Feinschliff | Mobile, Performance (WebP/MP4, Video-Kompression, lokale Schrift), Legal-Seiten, Security-Header |
 | Doku & Abgabe | README, Screenshots, public Repo, Live-Check |
 
 ---
@@ -113,6 +114,9 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 - Eckige Satzpunkte einer Schrift lassen sich durch runde CSS-Punkte ersetzen; beim Sprachwechsel müssen sie erhalten bleiben.
 - i18n zentral + `localStorage` hält Sprache seitenübergreifend stabil.
 - `.DS_Store` muss aus dem Git-Index entfernt werden; `.gitignore` allein reicht nicht, wenn Dateien schon getrackt sind.
+- Performance hängt bei einem Film-Portfolio fast nur an den Videos: Bitrate gezielt im Standbild-Vergleich wählen, statt pauschal die Auflösung zu senken.
+- Eine strenge Content-Security-Policy verbietet Inline-JavaScript; deshalb liegt jede Logik in `main.js`.
+- Beim Aufräumen von CSS schützt ein Vorher-nachher-Vergleich der berechneten Styles davor, unbemerkt etwas zu verändern.
 
 ## 10. Schwierigkeiten
 - Signatur-SVG zeitweise nur Stroke → falsche Darstellung.
@@ -120,10 +124,12 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 - Karussell: Fokus-Skalierung vs. Snap/Wheel – mehrere Anläufe, bis Übergänge, Einrasten und Mausrad nicht mehr gegeneinander arbeiteten (Details in der Prozessdokumentation).
 - Mobile Galerie: Bounce / Scroll hinter der Stage.
 - Footer-CTA mit Pfeil wirkte in EN unruhig → Kontakt in die Navigation, Pfeil entfernt.
+- Seitengewicht 8.8 MB durch Hero-Videos → neu komprimiert und zweiten Clip verzögert geladen.
 
 ## 11. Ressourcen
 - MDN: `object-fit`, `clip-path`, `matchMedia`, Scroll Snap, View Transitions
-- FFmpeg (Preview-Videos)
+- FFmpeg (Preview-Videos), Apple AVFoundation (Hero-Video-Kompression)
+- Witzelfitz Site Spark (Browser-Erweiterung für Performance-, SEO- und Sicherheits-Check)
 - Cloudinary, Formspree, Vercel, Adobe Fonts, DM Sans (Google Fonts, selbst gehostet)
 - MDN: `scroll-snap-stop`, `scrollend`, CSS `scale`-Eigenschaft
 - Semesterunterlagen IM5 HS26 (Ateliersemester Interaktive Medien)
@@ -145,10 +151,14 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 ## 13. Reflexion (kurz)
 Das Projekt verbindet gestalterischen Anspruch (Portfolio als Erlebnis) mit handfester Web-Technik. Die grösste Herausforderung war nicht «eine Seite bauen», sondern Interaktionen so zu bauen, dass Desktop-Motion und Mobile-Usability nicht gegeneinander arbeiten. Die Dokumentation (README, Prozessdokumentation, Screenshots, sauberes Repo) gehört bewusst zur Abgabe – nicht als Nachtrag. Ausführlich: [`docs/PROZESSDOKUMENTATION.md`](./docs/PROZESSDOKUMENTATION.md).
 
+Die Abgabeversion ist ein Zwischenstand: Das Portfolio wird laufend leicht angepasst – durch neue Arbeiten, veränderte eigene Ansprüche oder Wünsche von Kundinnen und Kunden. Alle Änderungen sind über die Git-Historie nachvollziehbar.
+
 ## 14. Impressum / Datenschutz
 Impressum mit Name, E-Mail, Domain und Hosting – **ohne Privatadresse** (bewusst). Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
+**2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  
+**2026-12-23** Security-Header (CSP), Canonical, Open Graph, Bildabmessungen.  
 **2026-12-23** Karussell mit nativem Einrasten und schrittweisem Mausrad, feinere Ellipse im Statement, runde Punkte in der Nummern-Skala, grösserer Reel-Feed mit mehr Weissraum, Gesamtcheck, Prozessdokumentation.  
 **2026-12-16** Runde Satzpunkte in allen Titeln, Statement «Momente die mir geblieben sind…», Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
 **2026-12-07** DE/EN, Hero/Statement, Fokus-Karussell, Foto-Formate, Signatur.  

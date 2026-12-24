@@ -4,17 +4,6 @@
 **Live:** https://denjaamstutz.ch  
 **Repo:** https://github.com/Denja-glitch/Portfolio (public)
 
-## Abgabe
-Laut Semesterinformationen (Formalia): **Freitag, 08.01.2027, 23:59 Uhr**  
-(GitHub-Repository + Projektdokumentation; verspätete Abgabe = Punktabzug)
-
-Erforderlich:
-- [x] Vollständiges, **offenes** GitHub-Repository (Code + Doku)
-- [x] Funktionsfähiges Projekt **online** (Vercel / denjaamstutz.ch)
-- [x] `README.md` mit Projektidee, Setup, Screenshots, Kurzbeschreibung, Learnings, Schwierigkeiten, Ressourcen
-- [x] Prozessdokumentation: [`docs/PROZESSDOKUMENTATION.md`](./docs/PROZESSDOKUMENTATION.md)
-- [x] Keine sensiblen Daten im Repo (kein `.env` / Secrets)
-
 ---
 
 ## 1. Projektidee / Fragestellung

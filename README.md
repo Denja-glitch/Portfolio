@@ -2,7 +2,8 @@
 
 **Ateliersemester Interaktive Medien** · Einzelarbeit  
 **Live:** https://denjaamstutz.ch  
-**Repo:** https://github.com/Denja-glitch/Portfolio (public)
+**Repo:** https://github.com/Denja-glitch/Portfolio  
+**Prozessdokumentation:** [`docs/PROZESSDOKUMENTATION.md`](./docs/PROZESSDOKUMENTATION.md)
 
 ---
 
@@ -52,8 +53,6 @@ Umgesetzt als:
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
 - Lokale WebP-Bilder und komprimierte MP4-Previews; Hero-Videos auf 3–4 Mbit/s komprimiert, zweiter Hero-Clip lädt verzögert
 - Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph, JSON-LD
-
-**Komplexität (Bewertungsraster, grob eingeordnet):** HTML/CSS + JS, API-Anbindung (Formspree / Cloudinary / Embeds), Motion & UX über Minimalumsetzung hinaus.
 
 ## 6. Setup (lokal)
 ```bash
@@ -143,7 +142,7 @@ Das Projekt verbindet gestalterischen Anspruch (Portfolio als Erlebnis) mit hand
 Die Abgabeversion ist ein Zwischenstand: Das Portfolio wird laufend leicht angepasst – durch neue Arbeiten, veränderte eigene Ansprüche oder Wünsche von Kundinnen und Kunden. Alle Änderungen sind über die Git-Historie nachvollziehbar.
 
 ## 14. Impressum / Datenschutz
-Impressum mit Name, E-Mail, Domain und Hosting – **ohne Privatadresse** (bewusst). Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
+Impressum mit Name, E-Mail, Domain und Hosting. Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
 **2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  

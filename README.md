@@ -40,7 +40,7 @@ Umgesetzt als:
 ## 4. Features
 | Bereich | Funktion |
 | --- | --- |
-| Startseite | Hero-Loop, Statement «Momente die mir geblieben sind…» als Übergang, Fokus-Karussell (Mitte grösser, Seiten abgedunkelt, natives Einrasten, Mausrad schrittweise, Ziehen, Pfeile, Nummern-Skala) |
+| Startseite | Hero-Loop, Statement «Momente, die mir geblieben sind…» als Übergang, Fokus-Karussell (Mitte grösser, Seiten abgedunkelt, natives Einrasten, Mausrad schrittweise, Ziehen, Pfeile, Nummern-Skala) |
 | Arbeiten | Filter, unterschiedliche Formate, Hover-Previews, Lightbox, Foto-Stage, Reel-Feed (9:16, viel Weissraum) |
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |
@@ -153,6 +153,6 @@ Impressum mit Name, E-Mail, Domain und Hosting. Datenschutz beschreibt Hosting, 
 **2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  
 **2026-12-23** Security-Header (CSP), Canonical, Open Graph, Bildabmessungen.  
 **2026-12-23** Karussell mit nativem Einrasten und schrittweisem Mausrad, feinere Ellipse im Statement, runde Punkte in der Nummern-Skala, grösserer Reel-Feed mit mehr Weissraum, Gesamtcheck, Prozessdokumentation.  
-**2026-12-16** Runde Satzpunkte in allen Titeln, Statement «Momente die mir geblieben sind…», Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
+**2026-12-16** Runde Satzpunkte in allen Titeln, Statement «Momente, die mir geblieben sind…», Neue Haas Grotesk + DM Sans, Signatur/Über-mich stabil, Kontakt-Schreibanimation, Berlin farbiger, 404-Spiel in README, Code-Cleanup; zuvor Karussell-Pfeile, Footer-Nav, Impressum/Datenschutz, Screenshots, IM5-README.  
 **2026-12-07** DE/EN, Hero/Statement, Fokus-Karussell, Foto-Formate, Signatur.  
 **2026-11** Hover-Previews, Filter, Galerie/Footer.

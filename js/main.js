@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'error.reduced': 'The stove stays off.',
       'legal.label': 'Legal',
       'privacy.asOf': 'Updated: 31 December 2026',
-      'card.simons.open': 'Open With coffee with Simon',
+      'card.simons.open': 'Open Simons Kaffee Rösterei',
       'card.bvlgari.open': 'Open Bvlgari event recap in Meggen',
       'card.hublot.open': 'Open Special Edition',
       'card.kanzlei.open': 'Open law firm portraits',

@@ -61,7 +61,7 @@ Daraus habe ich drei Ziele abgeleitet:
 - Typografie: Neue Haas Grotesk Display (Adobe Fonts) für Titel, DM Sans für Fliesstext, Laufweite neu abgestimmt.
 - Signatur auf «Über mich» als Inline-SVG, damit sie stabil erscheint.
 - Satzpunkte in grossen Titeln als runde Punkte statt eckiger Schriftpunkte.
-- Statement neu formuliert: «Momente die mir geblieben sind…» als Übergang zu den Arbeiten.
+- Statement neu formuliert: «Momente, die mir geblieben sind…» als Übergang zu den Arbeiten.
 - Karussell technisch neu aufgebaut, damit es nicht mehr springt.
 - Reel-Feed grösser mit mehr Weissraum, Videos in unveränderter Grösse.
 - Impressum, Footer-Navigation, ungenutzter Code und verwaiste Assets entfernt.

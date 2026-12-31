@@ -537,6 +537,9 @@ a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
   transform: translateX(-50%);
   width: 8.5rem;
 }
+@media (min-width: 701px) {
+  .moka { left: calc(50% + clamp(5.5rem, 7vw, 7.5rem)); }
+}
 .moka__kicker { color: var(--accent); font-size: .62rem; letter-spacing: .14em; margin: 0 0 .65rem; text-transform: uppercase; }
 .moka__svg { display: block; height: 9.75rem; margin-inline: auto; width: auto; }
 .moka__line,

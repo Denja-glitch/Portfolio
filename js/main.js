@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.photo': 'Fotografie',
       'works.social': 'Social Media',
       'works.projects': 'Projekte',
+      'works.view': 'Ansehen',
       'works.openFilm': 'Film ansehen',
       'works.openGallery': 'Galerie öffnen',
       'works.openFilmGallery': 'Film & Galerie ansehen',
@@ -166,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.photo': 'Photography',
       'works.social': 'Social Media',
       'works.projects': 'Projects',
+      'works.view': 'View',
       'works.openFilm': 'Watch film',
       'works.openGallery': 'Open gallery',
       'works.openFilmGallery': 'View film & gallery',
@@ -1725,6 +1727,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let cursorFrame = 0;
 
     const labelFor = (el) => {
+      if (el.closest('.home-work')) return t('works.view');
       const title = el.closest('.home-work, .project-card')?.querySelector('h3')?.textContent.trim();
       return title || '';
     };
@@ -1812,44 +1815,12 @@ document.addEventListener('DOMContentLoaded', () => {
   updateScrollEffects();
   const worksGrid = document.querySelector('[data-works-rail]') || document.querySelector('.home-works__grid');
   if (worksGrid) {
-    const dialStrip = document.querySelector('[data-works-dial]');
     const dialCount = document.querySelector('[data-works-count]');
     const getWorkCards = () => [...worksGrid.querySelectorAll('.home-work')].filter((card) => card.offsetParent !== null);
     let workCards = getWorkCards();
     let activeWork = null;
     let activeIndex = 0;
     let focusFrame = 0;
-    let dialStep = 48;
-    let dialBuiltFor = 0;
-
-    const buildDial = () => {
-      if (!dialStrip) return;
-      workCards = getWorkCards();
-      if (!workCards.length || dialBuiltFor === workCards.length) return;
-      dialBuiltFor = workCards.length;
-      dialStrip.innerHTML = '';
-      const pad = 4;
-      for (let i = -pad; i < workCards.length + pad; i += 1) {
-        if (i > -pad) {
-          const dot = document.createElement('span');
-          dot.className = 'home-works__dial-tick is-dot';
-          dialStrip.append(dot);
-        }
-        const tick = document.createElement('span');
-        tick.className = 'home-works__dial-tick';
-        if (i >= 0 && i < workCards.length) {
-          tick.classList.add('is-num');
-          tick.dataset.index = String(i);
-          tick.textContent = String(i + 1);
-        } else {
-          tick.classList.add('is-pad');
-        }
-        dialStrip.append(tick);
-      }
-      const nums = [...dialStrip.querySelectorAll('.home-works__dial-tick.is-num')];
-      if (nums.length >= 2) dialStep = nums[1].offsetLeft - nums[0].offsetLeft;
-      else dialStep = nums[0]?.offsetWidth || 48;
-    };
 
     const prevArrow = document.querySelector('[data-works-prev]');
     const nextArrow = document.querySelector('[data-works-next]');
@@ -1883,23 +1854,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const current = String(index + 1).padStart(2, '0');
         dialCount.textContent = `${current} / ${total}`;
       }
-      if (dialStrip) {
-        dialStrip.querySelectorAll('.home-works__dial-tick.is-num').forEach((tick) => {
-          tick.classList.toggle('is-active', Number(tick.dataset.index) === index);
-        });
-      }
       updateArrowState(index);
     };
 
     const getFocusState = () => {
       workCards = getWorkCards();
       if (!workCards.length) return null;
-      const viewCenter = worksGrid.scrollLeft + worksGrid.clientWidth / 2;
+      const viewStart = worksGrid.scrollLeft + (Number.parseFloat(getComputedStyle(worksGrid).paddingLeft) || 0);
       let best = workCards[0];
       let bestIndex = 0;
       let bestSigned = Infinity;
       workCards.forEach((card, index) => {
-        const signed = (card.offsetLeft + card.offsetWidth / 2) - viewCenter;
+        const signed = card.offsetLeft - viewStart;
         const range = Math.max(card.offsetWidth * 0.95, 1);
         const focus = Math.max(0, Math.min(1, 1 - (Math.abs(signed) / range)));
         card.style.setProperty('--focus', focus.toFixed(3));
@@ -1909,27 +1875,13 @@ document.addEventListener('DOMContentLoaded', () => {
           bestIndex = index;
         }
       });
-      const gap = Number.parseFloat(getComputedStyle(worksGrid).gap) || 0;
-      const step = (workCards[bestIndex]?.offsetWidth || 1) + gap;
-      const fractional = bestIndex + (bestSigned / step);
-      return { best, bestIndex, fractional, signed: bestSigned };
-    };
-
-    const updateDialPosition = (fractional) => {
-      if (!dialStrip) return;
-      const firstNum = dialStrip.querySelector('.home-works__dial-tick.is-num');
-      if (!firstNum) return;
-      const tickCenter = firstNum.offsetLeft + (firstNum.offsetWidth / 2);
-      const offset = tickCenter + (fractional * dialStep);
-      dialStrip.style.transform = `translateX(${-offset}px)`;
+      return { best, bestIndex };
     };
 
     const updateActiveWork = () => {
-      buildDial();
       const state = getFocusState();
       if (!state) return;
       if (pendingIndex === null) setActiveWork(state.best, state.bestIndex);
-      updateDialPosition(state.fractional);
     };
 
     const queueFocusUpdate = () => {
@@ -1942,7 +1894,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const centerCard = (card, behavior = 'auto') => {
       if (!card) return;
-      const left = card.offsetLeft + (card.offsetWidth / 2) - (worksGrid.clientWidth / 2);
+      const left = card.offsetLeft - (Number.parseFloat(getComputedStyle(worksGrid).paddingLeft) || 0);
       if (Math.abs(left - worksGrid.scrollLeft) < 1) return;
       worksGrid.scrollTo({ left, behavior });
     };
@@ -1979,7 +1931,6 @@ document.addEventListener('DOMContentLoaded', () => {
       stepWork(direction);
     }, { passive: false });
     window.addEventListener('resize', () => {
-      dialBuiltFor = 0;
       queueFocusUpdate();
       const state = getFocusState();
       if (state?.best) centerCard(state.best, 'auto');

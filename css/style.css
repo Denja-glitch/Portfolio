@@ -1119,63 +1119,9 @@ a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
     cursor: default;
     opacity: .22;
   }
-  .home-works__dial-viewport {
-    grid-column: 3;
-    height: 1.6rem;
-    justify-self: center;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    overflow: hidden;
-    position: relative;
-    width: min(18rem, 48vw);
-  }
   .home-works__dial-count {
     grid-column: 5;
     justify-self: end;
-  }
-  .home-works__dial-marker {
-    background: #f3f1ec;
-    clip-path: polygon(50% 100%, 0 0, 100% 0);
-    height: .62rem;
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -52%);
-    width: .78rem;
-    z-index: 2;
-  }
-  .home-works__dial-strip {
-    align-items: center;
-    display: flex;
-    gap: 0;
-    height: 100%;
-    left: 50%;
-    position: absolute;
-    top: 0;
-    transform: translateX(0);
-    will-change: transform;
-  }
-  .home-works__dial-tick {
-    align-items: center;
-    color: rgba(243, 241, 236, .42);
-    display: inline-flex;
-    flex: 0 0 auto;
-    font-variant-numeric: tabular-nums;
-    height: 100%;
-    justify-content: center;
-    position: relative;
-    width: 2.4rem;
-  }
-  .home-works__dial-tick.is-num { color: rgba(243, 241, 236, .72); }
-  .home-works__dial-tick.is-dot::before,
-  .home-works__dial-tick.is-pad::before {
-    background: rgba(243, 241, 236, .35);
-    border-radius: 50%;
-    content: '';
-    height: 3px;
-    width: 3px;
-  }
-  .home-works__dial-tick.is-active {
-    color: transparent;
   }
 }
 
@@ -1558,4 +1504,20 @@ html:has(.kontakt-page) { background: var(--ink); }
   .home-work { scale: 1; }
   .home-work__media::before { opacity: .45; }
   .home-work.is-active .home-work__media::before { opacity: 0; }
+}
+
+/* Ausgewählte Arbeiten: linksbündige Bühne mit sichtbarer Bildlegende */
+@media (min-width: 701px) {
+  .home-page .home-works { --work-h: min(60svh, 46rem); --work-w: min(74vw, calc(var(--work-h) * 1.7778)); padding-bottom: clamp(7rem, 12vw, 11rem); }
+  .home-works .section-heading { margin-bottom: clamp(2rem, 3vw, 2.75rem); }
+  .home-works__viewport { height: auto; margin-block: 0; }
+  .home-works__grid { align-items: flex-start; gap: clamp(1rem, 1.6vw, 1.6rem); height: auto; padding-inline: var(--page-pad) calc(100% - var(--page-pad) - var(--work-w)); scroll-padding-inline: var(--page-pad); }
+  .home-work { scale: none; scroll-snap-align: start; }
+  .home-work__media::before { opacity: calc(.6 * (1 - var(--focus))); }
+  .home-work__meta { align-items: baseline; display: flex; gap: 1.1rem; justify-content: flex-start; opacity: var(--focus); padding-right: 11rem; padding-top: 1.25rem; }
+  .home-work__meta h3 { color: #f3f1ec; font-size: clamp(1.2rem, 1.7vw, 1.65rem); letter-spacing: -.015em; line-height: 1.15; text-transform: none; }
+  .home-work__meta span { font-size: .68rem; white-space: nowrap; }
+  .home-works__dial { bottom: 0; display: flex; gap: .25rem; left: calc(var(--page-pad) + var(--work-w)); margin: 0; padding: 0; position: absolute; transform: translateX(-100%); z-index: 4; }
+  .home-works__dial-viewport { display: none; }
+  .home-works__dial-count { font-size: .68rem; order: -1; margin-right: .6rem; white-space: nowrap; }
 }

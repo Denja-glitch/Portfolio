@@ -41,7 +41,7 @@ Umgesetzt als:
 | Bereich | Funktion |
 | --- | --- |
 | Startseite | Hero-Loop (eigene kleinere Version für Handys im Hochformat), Statement «Momente, die mir geblieben sind…» als Übergang, Karussell ab 701px linksbündig mit grösseren Bildern und sichtbaren Titeln, natives Einrasten, Mausrad schrittweise, Ziehen, Pfeile und Zähler |
-| Arbeiten | Filter, unterschiedliche Formate, Hover-Previews, Lightbox, Foto-Stage, Reel-Feed (9:16, sichtbare Titel, Klick öffnet den Player) |
+| Arbeiten | Filter, unterschiedliche Formate, Hover-Previews, Lightbox, Foto-Stage, Reel-Feed (schwarz wie die Lightbox, 12 Reels, Marke und Thema unter der Kachel, Klick öffnet den Player) |
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |
 | 404 | Eigene Fehlerseite mit kleinem Bialetti-Herd-Spiel (Herd an/aus, Dampf & Kaffee) |
@@ -99,7 +99,7 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 - SVG-Fill vs. Stroke entscheidet, ob die Signatur im Canvas gefüllt oder nur als Strich wirkt.
 - Hover/Custom-Cursor nur mit `matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)')` – sonst Sticky-Hover auf Touch.
 - Fokus-Karussell: Die Skalierung über die eigene CSS-Eigenschaft `scale` laufen lassen (nicht über `transform`, das die Einblend-Animation überschreibt) und direkt an die Scroll-Position koppeln. Das Einrasten macht der Browser per `scroll-snap`; JS-Einrasten zusätzlich führt zu Springen. Die aktuelle Version ab 701px ist linksbündig, zeigt die Titel und steuert mit Pfeilen und Zähler.
-- Reel-Feed: Sichtbare Titel und ein eigener Player machen die Reels auch ohne Hover lesbar und abspielbar.
+- Reel-Feed: Sichtbare Titel und ein eigener Player machen die Reels auch ohne Hover lesbar und abspielbar. Die aktuelle Fassung ist schwarz wie die Lightbox, auf zwölf Reels kuratiert, und trennt Marke und Thema.
 - Mausrad und Trackpad: Pro Geste genau einen Schritt auslösen und das Nachschwingen abwarten, sonst überspringt man Arbeiten.
 - Eckige Satzpunkte einer Schrift lassen sich durch runde CSS-Punkte ersetzen; beim Sprachwechsel müssen sie erhalten bleiben.
 - i18n zentral + `localStorage` hält Sprache seitenübergreifend stabil.
@@ -150,6 +150,7 @@ Die Abgabeversion ist ein Zwischenstand: Das Portfolio wird laufend leicht angep
 Impressum mit Name, E-Mail, Domain und Hosting. Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
+**2026-12-31** Reel-Feed schwarz wie die Lightbox, auf zwölf Reels kuratiert, Titel in Marke und Thema getrennt.  
 **2026-12-31** Karussell ab 701px neu: linksbündig, grössere Bilder, Titel sichtbar, Pfeile und Zähler statt Nummern-Skala. Reel-Feed mit sichtbaren Titeln, Klick öffnet den Player. Hero und Kontakt laden auf Handys im Hochformat eine kleinere Videofassung.  
 **2026-12-31** Nach der Abgabe: Fehler, englische Texte, SEO (Sitemap, eigene OG-Bilder) und rechtliche Angaben nachgezogen. Mobil sind Impressum und Datenschutz wieder im Footer, Formularfelder stehen auf 16px, die 404-Seite scrollt bei wenig Höhe, Lightbox-Filme nutzen 16:9, Reel-Titel brechen um. Geprüft bei 320, 390 und 430px. `robots.txt` wieder entfernt, weil die Datei nichts eingeschränkt hat.  
 **2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  

@@ -3,7 +3,7 @@
 **Modul:** Interaktive Medien 5 (Ateliersemester HS26) · Einzelarbeit  
 **Live:** https://denjaamstutz.ch · **Repo:** https://github.com/Denja-glitch/Portfolio  
 **Zeitraum:** 17.09.2026 – 31.12.2026 (nachvollziehbar über die Git-Historie)  
-**Stand:** Abgabeversion mit Nachzug vom 31.12.2026 und späteren Anpassungen an Karussell, Reel-Feed und Hero-Video – die Seite wird laufend weiterentwickelt (siehe Abschnitt 8)
+**Stand:** Abgabeversion mit Nachzug vom 31.12.2026 und späteren Anpassungen an Karussell, Reel-Feed (schwarz, zwölf Reels, Marke und Thema) und Hero-Video – die Seite wird laufend weiterentwickelt (siehe Abschnitt 8)
 
 Diese Dokumentation zeichnet nach, wie das Portfolio entstanden ist: welche Entscheidungen ich getroffen habe, was ich wieder verworfen habe und warum. Die Kurzfassung (Idee, Setup, Features) steht im [`README.md`](../README.md).
 
@@ -76,6 +76,7 @@ Daraus habe ich drei Ziele abgeleitet:
 - SEO ergänzt: `sitemap.xml` und eigene Open-Graph-Bilder als JPG. `robots.txt` danach wieder entfernt, weil sie für diese öffentliche Seite nichts eingeschränkt hat.
 - Mobiler Feinschliff unter 700px (siehe Abschnitt 3) und Kontrolle aller Seiten bei 320, 390 und 430px.
 - Danach weiter angepasst: Karussell ab 701px, Reel-Feed und Hero-Video für Handys (siehe Abschnitt 3). Die früheren Versionen bleiben unten dokumentiert.
+- Danach nochmals angepasst: Der Reel-Feed ist schwarz wie die Lightbox, auf zwölf Reels kuratiert, und die Titel sind in Marke und Thema getrennt. Die früheren Fassungen bleiben unten dokumentiert.
 
 ---
 
@@ -110,7 +111,8 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 ### Reel-Feed
 - Erst dunkel, dann hell und abgerundet, dann schmal mit 9:16-Kacheln.
 - Danach: Das Panel ist breiter, die Videos bleiben exakt gleich gross, der zusätzliche Raum wird zu Weissraum. So wirkt der Feed ruhiger und hochwertiger.
-- Aktuell: Die Titel stehen unter den Kacheln und bleiben sichtbar. Ein Klick öffnet den Player; dort laufen Abspielen, Ton, vor und zurück, Schliessen und Escape.
+- Danach: Die Titel stehen unter den Kacheln und bleiben sichtbar. Ein Klick öffnet den Player; dort laufen Abspielen, Ton, vor und zurück, Schliessen und Escape.
+- Aktuell: Der Feed ist schwarz wie die Lightbox. Er zeigt zwölf kuratierte Reels. Unter jeder Kachel stehen Marke und Thema getrennt.
 
 ### Performance
 - Der Site-Spark-Check zeigte gute Ladezeiten (erster sichtbarer Inhalt nach rund 0.14 s), aber ein schweres Seitenpaket von 8.8 MB – fast ausschliesslich die beiden Hero-Videos in 1080p mit 7–9 Mbit/s.
@@ -128,7 +130,7 @@ Die 404-Seite war auf die Bildschirmhöhe festgelegt, das Bialetti-Spiel lag abs
 
 Die eingebetteten Filme sind alle im Querformat. In der mobilen Lightbox bekommen sie deshalb `height: auto` und das Seitenverhältnis 16:9, statt einer festen Höhe von 55vh. Ein Hochformat-Film kommt in der Lightbox nicht vor; die Reels laufen weiter im eigenen 9:16-Feed.
 
-Reel-Titel wurden mobil nach wenigen Zeichen abgeschnitten. Sie dürfen jetzt auf zwei Zeilen umbrechen. Bei 320px reicht das dreispaltige Raster dafür nicht, deshalb stehen die Kacheln dort und auf den übrigen Handybreiten in zwei Spalten. Die Titel bleiben sichtbar; ein Tippen öffnet den Player.
+Reel-Titel wurden mobil nach wenigen Zeichen abgeschnitten. Sie dürfen jetzt auf zwei Zeilen umbrechen. Bei 320px reicht das dreispaltige Raster dafür nicht, deshalb stehen die Kacheln dort und auf den übrigen Handybreiten in zwei Spalten. Die Titel bleiben sichtbar; ein Tippen öffnet den Player. In der aktuellen Fassung stehen Marke und Thema untereinander.
 
 Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich bei 320px und 390px gemessen, jeweils mit dem Schlusspunkt. Sie passen in die Zeile, die Schrift musste ich nicht verkleinern.
 
@@ -142,7 +144,7 @@ Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich
 
 - **Browser:** Chrome und Safari (Desktop), Smartphone für Touch-Gesten.
 - **Viewports:** Mobile (< 700 px), Laptop, grosser Bildschirm. Nach dem mobilen Feinschliff zusätzlich alle Seiten bei 320, 390 und 430px, die 404-Seite auch bei 320 × 568 und im Querformat.
-- **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe. Reel-Player: öffnen, abspielen, Ton, vor und zurück, schliessen, Escape – am Computer und bei 390px, auf Deutsch und Englisch. Hero-Video auf Startseite und Kontakt am Computer und bei 390px.
+- **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe. Reel-Player: öffnen, abspielen, Ton, vor und zurück, schliessen, Escape – am Computer und bei 390px, auf Deutsch und Englisch. Der schwarze Feed zeigt zwölf Reels; der Zähler geht bis 12 / 12. Hero-Video auf Startseite und Kontakt am Computer und bei 390px.
 - **Sprachwechsel:** Auf allen Seiten DE → EN → DE geprüft, inklusive der runden Satzpunkte.
 - **Technischer Check vor der Abgabe:** alle lokalen Links und Assets vorhanden, keine JavaScript-Fehler auf allen sieben Seiten, keine sensiblen Daten im Repository.
 - **Site Spark (Browser-Erweiterung):** SEO, HTML, Barrierefreiheit und Sicherheit je 100/100; Performance siehe Abschnitt 3.

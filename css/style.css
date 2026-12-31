@@ -692,7 +692,6 @@ a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
 .reel-card__media img,
 .reel-card__media video { height: 100%; object-fit: cover; object-position: center; width: 100%; }
 .reel-card__media video { left: 0; opacity: 0; position: absolute; top: 0; transition: opacity .45s var(--ease); }
-.reel-card__title { font-style: italic; letter-spacing: .01em; max-width: 55%; overflow: hidden; text-align: right; text-overflow: ellipsis; text-transform: lowercase; white-space: nowrap; }
 .reel-card.is-playing .reel-card__media video,
 .reel-card:hover .reel-card__media video { opacity: 1; }
 @media (hover: none) {
@@ -942,18 +941,7 @@ a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
     width: min(100%, 10.5rem);
   }
   .error-panel__bar { align-items: start; display: block; margin-top: 1.4rem; }
-  .error-page .text-link { margin-top: 1.6rem; }
-  .reel-card__title {
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    display: -webkit-box;
-    line-clamp: 2;
-    max-width: 100%;
-    overflow: hidden;
-    text-align: left;
-    text-overflow: clip;
-    white-space: normal;
-  }}
+  .error-page .text-link { margin-top: 1.6rem; }}
 
 @media (max-width: 700px) and (max-height: 520px) {
   .error-title { font-size: clamp(2.1rem, 8.5vw, 2.8rem); margin-top: .7rem; }
@@ -1510,7 +1498,6 @@ html:has(.kontakt-page) { background: var(--ink); }
 .reel-feed__close { border-radius: 50%; }
 .reel-feed__grid { gap: 2rem 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
 .reel-card { background: none; overflow: visible; }
-.reel-card__title { color: var(--ink); display: block; font-size: .85rem; font-style: normal; letter-spacing: 0; line-height: 1.35; max-width: none; overflow: visible; padding-top: .7rem; text-align: left; text-transform: none; white-space: normal; }
 .reel-card__open { background: none; border: 0; cursor: pointer; inset: 0; padding: 0; position: absolute; width: 100%; z-index: 3; }
 .reel-player { align-items: center; background: rgba(15, 15, 13, .96); color: #f3f1ec; display: flex; flex-direction: column; gap: 1rem; inset: 0; justify-content: center; padding: 1.25rem; position: absolute; z-index: 5; }
 .reel-player[hidden] { display: none; }
@@ -1533,9 +1520,29 @@ html:has(.kontakt-page) { background: var(--ink); }
 @media (max-width: 700px) {
   .reel-feed__panel { --feed-pad: .85rem; width: 100%; }
   .reel-feed__grid { gap: 1.4rem .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reel-card__title { font-size: .8rem; }
   .reel-player__stage { height: min(74svh, calc((100vw - 2.5rem) * 1.7778)); }
   .reel-player__nav { bottom: 1rem; top: auto; translate: none; }
   .reel-player__nav.is-prev { left: .75rem; }
   .reel-player__nav.is-next { right: .75rem; }
+}
+
+/* Reel-Feed schwarz, wie die Projekt-Lightbox */
+.reel-feed { --white: #0f0f0d; --paper: #0f0f0d; --ink: #f3f1ec; --muted: rgba(243, 241, 236, .6); }
+.reel-feed__backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(10, 10, 9, .72); }
+.reel-feed__panel { border-color: rgba(243, 241, 236, .1); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .45); scrollbar-color: rgba(243, 241, 236, .25) transparent; }
+.reel-feed__grid { gap: 2.75rem 1.1rem; }
+.reel-card__media { background: #1b1b18; }
+.reel-card__caption { margin: 0; padding-top: 1rem; }
+.reel-card__brand { color: var(--ink); display: block; font-family: var(--display); font-size: 1.3rem; font-weight: 400; letter-spacing: -.015em; line-height: 1.15; }
+.reel-card__topic { color: var(--muted); display: block; font-size: .82rem; line-height: 1.4; margin-top: .3rem; }
+.reel-player { background: #0f0f0d; }
+.reel-player__title { font-family: var(--display); font-size: 1.5rem; letter-spacing: -.015em; line-height: 1.15; }
+.reel-player__count { color: rgba(243, 241, 236, .6); font-size: .75rem; margin-top: .6rem !important; }
+.reel-player__stage { height: min(74svh, 52rem); }
+@media (max-width: 700px) {
+  .reel-feed__grid { gap: 1.9rem .7rem; }
+  .reel-card__caption { padding-top: .75rem; }
+  .reel-card__brand { font-size: 1.05rem; }
+  .reel-card__topic { font-size: .78rem; }
+  .reel-player__stage { height: min(70svh, calc((100vw - 2.5rem) * 1.7778)); }
 }

@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeGallery': 'Galerie schliessen',
       'works.closeStage': 'Bildansicht schliessen',
       'works.closeFeed': 'Feed schliessen',
-      'reels.intro': 'Reels rund um Uhren, Schmuck und Events. Öffne ein Reel, um es gross zu sehen.',
+      'reels.intro': 'Zwölf ausgewählte Reels über Uhren, Schmuck und die Momente dazwischen.',
       'reels.play': 'abspielen',
       'reels.prev': 'Vorheriges Reel',
       'reels.next': 'Nächstes Reel',
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeGallery': 'Close gallery',
       'works.closeStage': 'Close image view',
       'works.closeFeed': 'Close feed',
-      'reels.intro': 'Reels about watches, jewellery and events. Open a reel to view it larger.',
+      'reels.intro': 'Twelve selected reels about watches, jewellery and the moments in between.',
       'reels.play': 'play',
       'reels.prev': 'Previous reel',
       'reels.next': 'Next reel',
@@ -1318,6 +1318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     const cloudinaryVideo = (file, version, meta) => ({
+      brand: meta.brand,
       title: meta.title,
       titleEn: meta.titleEn || meta.title,
       alt: meta.alt,
@@ -1335,195 +1336,102 @@ document.addEventListener('DOMContentLoaded', () => {
         title: 'Embassy Kirchhofer Group',
         handle: '@embassy_jewel_ag',
         items: [
-          cloudinaryVideo('video_26', '1789981743', {
-            title: 'Blancpain Unboxing',
-            titleEn: 'Blancpain unboxing',
-            alt: 'Offene Blancpain-Holzkassette mit Uhr, Weinflasche und Gläsern',
-            altEn: 'Open Blancpain wooden case with watch, wine bottle and glasses',
-            so: 3.6
-          }),
-          cloudinaryVideo('video_24', '1789981743', {
-            title: 'Van Cleef & Arpels Unboxing',
-            titleEn: 'Van Cleef & Arpels unboxing',
-            alt: 'Weisse Van-Cleef-&-Arpels-Schachtel mit hellgrüner Schleife vor einer Schmuckvitrine',
-            altEn: 'White Van Cleef & Arpels box with a light green ribbon in front of a jewellery display',
-            so: 0.7
-          }),
-          cloudinaryVideo('video', '1789981742', {
-            title: 'Amacord Embassy Event',
-            titleEn: 'Amacord Embassy event',
-            alt: 'Empfang in einer Boutique, Mann im beerenfarbenen Anzug vor einer Schmuckvitrine',
-            altEn: 'Reception in a boutique, a man in a berry-coloured suit in front of a jewellery display',
-            so: 1.5
-          }),
           cloudinaryVideo('video_20', '1789981739', {
-            title: 'Winter am See mit Blancpain',
-            titleEn: 'Winter by the lake with Blancpain',
+            brand: 'Blancpain',
+            title: 'Winter am See',
+            titleEn: 'Winter by the lake',
             alt: 'Heisse Schokolade im Schnee am See, Uhr am Handgelenk',
             altEn: 'Hot chocolate in the snow by the lake, watch on the wrist',
             so: 2.4
           }),
           cloudinaryVideo('video_16', '1789981740', {
-            title: 'Bvlgari High Jewelry',
-            titleEn: 'Bvlgari High Jewelry',
+            brand: 'Bvlgari',
+            title: 'High Jewelry',
+            titleEn: 'High Jewelry',
             alt: 'Goldene Bvlgari-Armreifen am Handgelenk',
             altEn: 'Gold Bvlgari bracelets on the wrist',
             so: 5
           }),
-          cloudinaryVideo('video_15', '1789981738', {
-            title: 'Manufakturbesuch Arnold & Son',
-            titleEn: 'Manufacture visit Arnold & Son',
-            alt: 'Schwarzer Bentley Bentayga frontal im Abendlicht',
-            altEn: 'Black Bentley Bentayga from the front in evening light',
-            so: 0.7
-          }),
-          cloudinaryVideo('video_23', '1789981740', {
-            title: 'Van Cleef & Arpels Unboxing',
-            titleEn: 'Van Cleef & Arpels unboxing',
-            alt: 'Geöffnete Van-Cleef-&-Arpels-Box mit weisser Schleife',
-            altEn: 'Open Van Cleef & Arpels box with a white ribbon',
-            so: 5
-          }),
-          cloudinaryVideo('video_11', '1789981736', {
-            title: 'Auf dem See mit Breitling',
-            titleEn: 'On the lake with Breitling',
-            alt: 'Uhr am Handgelenk, Blick über den See zu den Bergen',
-            altEn: 'Watch on the wrist, view across the lake to the mountains',
-            so: 3.6
-          }),
-          cloudinaryVideo('video_8', '1789981736', {
-            title: 'Zenith Festtage',
-            titleEn: 'Zenith holidays',
-            alt: 'Zenith-Uhr in geöffneter Holzkassette neben einem Weihnachtsbaum',
-            altEn: 'Zenith watch in an open wooden case beside a Christmas tree',
-            so: 5
-          }),
-          cloudinaryVideo('video_1', '1789981733', {
-            title: 'Bentley Blancpain',
-            titleEn: 'Bentley Blancpain',
-            alt: 'Hand mit Uhr und Ring am Lenkrad eines Bentley',
-            altEn: 'Hand with watch and ring on the steering wheel of a Bentley',
-            so: 1.5
-          }),
-          cloudinaryVideo('video_7', '1789981735', {
-            title: 'Serpenti Try on',
-            titleEn: 'Serpenti try-on',
-            alt: 'Mehrere Bvlgari-Armreifen am Handgelenk über einer Boutique-Vitrine',
-            altEn: 'Several Bvlgari bracelets on the wrist above a boutique display',
-            so: 5
-          }),
-          cloudinaryVideo('video_13', '1789981737', {
-            title: 'Auf dem See mit Ulysse Nardin',
-            titleEn: 'On the lake with Ulysse Nardin',
-            alt: 'Drei Uhren in einem orangen Koffer auf einem Tretboot',
-            altEn: 'Three watches in an orange case on a pedal boat',
-            so: 2.4
-          }),
-          cloudinaryVideo('video_21', '1789981739', {
-            title: 'TAG Heuer Unboxing',
-            titleEn: 'TAG Heuer unboxing',
-            alt: 'Geöffnete TAG-Heuer-Box mit schwarzem Etui auf dem Tisch',
-            altEn: 'Open TAG Heuer box with a black case on the table',
-            so: 3.6
-          }),
-          cloudinaryVideo('video_3', '1789981734', {
-            title: 'Bvlgari Serpenti in Paris',
-            titleEn: 'Bvlgari Serpenti in Paris',
-            alt: 'Frau fotografiert den Eiffelturm, Uhr und Armreif am Handgelenk',
-            altEn: 'Woman photographing the Eiffel Tower, watch and bracelet on the wrist',
-            so: 1.5
-          }),
-          cloudinaryVideo('video_18', '1789981739', {
-            title: 'Zenith Unboxing',
-            titleEn: 'Zenith unboxing',
-            alt: 'Grüne Zenith-Uhr in geöffneter Box, Logo im Deckel',
-            altEn: 'Green Zenith watch in an open box, logo in the lid',
-            so: 2.4
-          }),
-          cloudinaryVideo('video_19', '1789981739', {
-            title: 'Bvlgari Afternoon Tea',
-            titleEn: 'Bvlgari afternoon tea',
-            alt: 'Afternoon-Tea-Menü auf dem Tisch, Uhr am Handgelenk',
-            altEn: 'Afternoon tea menu on the table, watch on the wrist',
-            so: 3.6
-          }),
-          cloudinaryVideo('video_5', '1789981735', {
-            title: 'Franck Muller am Wasser',
-            titleEn: 'Franck Muller by the water',
-            alt: 'Frau mit rechteckiger Uhr am Handgelenk vor klarem Seewasser',
-            altEn: 'Woman with a rectangular watch on the wrist in front of clear lake water',
-            so: 1.5
-          }),
-          cloudinaryVideo('video_10', '1789981736', {
-            title: 'Tray of Watches',
-            titleEn: 'Tray of watches',
-            alt: 'Tablett mit Uhren in der Draufsicht',
-            altEn: 'Tray of watches seen from above',
-            so: 5
-          }),
-          cloudinaryVideo('video_12', '1789981737', {
-            title: 'Auf dem See mit Tudor',
-            titleEn: 'On the lake with Tudor',
-            alt: 'Mann mit Embassy-Tasche am Nationalquai in Luzern, Pedalos am Ufer',
-            altEn: 'Man with an Embassy bag on the Nationalquai in Lucerne, pedal boats at the shore',
-            so: 1.5
-          }),
-          cloudinaryVideo('video_22', '1789981740', {
-            title: 'Bentley Event Luzern',
-            titleEn: 'Bentley event Lucerne',
-            alt: 'Uhr in Nahaufnahme neben einer Weinflasche',
-            altEn: 'Close-up of a watch beside a wine bottle',
-            so: 5
-          }),
-          cloudinaryVideo('video_6', '1789981735', {
-            title: 'Franck Muller am See',
-            titleEn: 'Franck Muller by the lake',
-            alt: 'Franck-Muller-Uhr am Handgelenk vor dem Geländer am Seeufer',
-            altEn: 'Franck Muller watch on the wrist in front of the railing by the lakeshore',
-            so: 2.4
-          }),
-          cloudinaryVideo('video_14', '1789981737', {
-            title: 'Zenith Unboxing',
-            titleEn: 'Zenith unboxing',
-            alt: 'Zenith-Chronograph in der geöffneten Kassette',
-            altEn: 'Zenith chronograph in the open case',
-            so: 5
-          }),
-          cloudinaryVideo('video_4', '1789981735', {
-            title: 'Breitling im Café',
-            titleEn: 'Breitling at the café',
-            alt: 'Cappuccino und Uhr am Handgelenk an einem Café-Tisch im Sonnenlicht',
-            altEn: 'Cappuccino and watch on the wrist at a café table in sunlight',
-            so: 0.7
-          }),
           cloudinaryVideo('video_27', '1789982401', {
-            title: 'Kirchhofer x Hublot Special Edition',
-            titleEn: 'Kirchhofer x Hublot Special Edition',
+            brand: 'Kirchhofer x Hublot',
+            title: 'Special Edition',
+            titleEn: 'Special Edition',
             handle: '@kirchhofer_official',
             alt: 'Hublot Classic Fusion in eisblau, in der Hublot-Schale',
             altEn: 'Hublot Classic Fusion in ice blue, in the Hublot bowl',
             so: 2.4
           }),
+          cloudinaryVideo('video_23', '1789981740', {
+            brand: 'Van Cleef & Arpels',
+            title: 'Unboxing',
+            titleEn: 'Unboxing',
+            alt: 'Geöffnete Van-Cleef-&-Arpels-Box mit weisser Schleife',
+            altEn: 'Open Van Cleef & Arpels box with a white ribbon',
+            so: 5
+          }),
+          cloudinaryVideo('video_26', '1789981743', {
+            brand: 'Blancpain',
+            title: 'Unboxing',
+            titleEn: 'Unboxing',
+            alt: 'Offene Blancpain-Holzkassette mit Uhr, Weinflasche und Gläsern',
+            altEn: 'Open Blancpain wooden case with watch, wine bottle and glasses',
+            so: 3.6
+          }),
+          cloudinaryVideo('video_14', '1789981737', {
+            brand: 'Zenith',
+            title: 'Unboxing',
+            titleEn: 'Unboxing',
+            alt: 'Zenith-Chronograph in der geöffneten Kassette',
+            altEn: 'Zenith chronograph in the open case',
+            so: 5
+          }),
+          cloudinaryVideo('video_1', '1789981733', {
+            brand: 'Blancpain',
+            title: 'Unterwegs im Bentley',
+            titleEn: 'On the road in a Bentley',
+            alt: 'Hand mit Uhr und Ring am Lenkrad eines Bentley',
+            altEn: 'Hand with watch and ring on the steering wheel of a Bentley',
+            so: 1.5
+          }),
+          cloudinaryVideo('video_11', '1789981736', {
+            brand: 'Breitling',
+            title: 'Auf dem See',
+            titleEn: 'On the lake',
+            alt: 'Uhr am Handgelenk, Blick über den See zu den Bergen',
+            altEn: 'Watch on the wrist, view across the lake to the mountains',
+            so: 3.6
+          }),
+          cloudinaryVideo('video_3', '1789981734', {
+            brand: 'Bvlgari',
+            title: 'Serpenti in Paris',
+            titleEn: 'Serpenti in Paris',
+            alt: 'Frau fotografiert den Eiffelturm, Uhr und Armreif am Handgelenk',
+            altEn: 'Woman photographing the Eiffel Tower, watch and bracelet on the wrist',
+            so: 1.5
+          }),
           cloudinaryVideo('video_17', '1789981738', {
-            title: 'TAG Heuer Unboxing',
-            titleEn: 'TAG Heuer unboxing',
+            brand: 'TAG Heuer',
+            title: 'Unboxing',
+            titleEn: 'Unboxing',
             alt: 'TAG-Heuer-Uhren auf einem Tablett neben einem aufgeschlagenen Magazin',
             altEn: 'TAG Heuer watches on a tray beside an open magazine',
             so: 5
           }),
-          cloudinaryVideo('video_9', '1789981736', {
-            title: 'Hublot & Zenith Event',
-            titleEn: 'Hublot & Zenith event',
-            alt: 'Dom-Pérignon-Flaschen im Eiswürfelkübel',
-            altEn: 'Dom Pérignon bottles in an ice bucket',
-            so: 5
+          cloudinaryVideo('video_4', '1789981735', {
+            brand: 'Breitling',
+            title: 'Im Café',
+            titleEn: 'At the café',
+            alt: 'Cappuccino und Uhr am Handgelenk an einem Café-Tisch im Sonnenlicht',
+            altEn: 'Cappuccino and watch on the wrist at a café table in sunlight',
+            so: 0.7
           }),
-          cloudinaryVideo('video_25', '1789981744', {
-            title: 'Manufakturbesuch Breitling',
-            titleEn: 'Manufacture visit Breitling',
-            alt: 'Breitling-Chronograph am Handgelenk neben einer mintgrünen Karte',
-            altEn: 'Breitling chronograph on the wrist beside a mint-green card',
-            so: 3.6
+          cloudinaryVideo('video_5', '1789981735', {
+            brand: 'Franck Muller',
+            title: 'Am Wasser',
+            titleEn: 'By the water',
+            alt: 'Frau mit rechteckiger Uhr am Handgelenk vor klarem Seewasser',
+            altEn: 'Woman with a rectangular watch on the wrist in front of clear lake water',
+            so: 1.5
           })
         ]
       }
@@ -1613,8 +1521,9 @@ document.addEventListener('DOMContentLoaded', () => {
       video.setAttribute('aria-label', reelText(item, 'alt') || reelText(item, 'title'));
       playerStage.querySelector('video')?.pause();
       playerStage.replaceChildren(video);
-      player.querySelector('[data-reel-player-title]').textContent = reelText(item, 'title');
-      player.querySelector('[data-reel-player-handle]').textContent = `${item.handle || feed.handle} · ${index + 1} / ${feed.items.length}`;
+      player.querySelector('[data-reel-player-title]').textContent = item.brand;
+      player.querySelector('[data-reel-player-handle]').textContent = reelText(item, 'title');
+      player.querySelector('[data-reel-player-count]').textContent = `${String(index + 1).padStart(2, '0')} / ${String(feed.items.length).padStart(2, '0')}`;
       playerPrev.disabled = index === 0;
       playerNext.disabled = index === feed.items.length - 1;
       const wasHidden = player.hidden;
@@ -1674,13 +1583,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const title = reelText(item, 'title');
-        const caption = document.createElement('span');
-        caption.className = 'reel-card__title';
-        caption.textContent = title;
+        const caption = document.createElement('p');
+        caption.className = 'reel-card__caption';
+        const brand = document.createElement('span');
+        brand.className = 'reel-card__brand';
+        brand.textContent = item.brand;
+        const topic = document.createElement('span');
+        topic.className = 'reel-card__topic';
+        topic.textContent = title;
+        caption.append(brand, topic);
         const open = document.createElement('button');
         open.type = 'button';
         open.className = 'reel-card__open';
-        open.setAttribute('aria-label', `${title} ${t('reels.play')}`);
+        open.setAttribute('aria-label', `${item.brand}, ${title} ${t('reels.play')}`);
         open.addEventListener('click', () => openReelPlayer(index));
         card.append(media, caption, open);
         reelGrid.append(card);

@@ -52,7 +52,7 @@ Umgesetzt als:
 - Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (lokal eingebunden, ursprünglich Google Fonts)
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
 - Lokale WebP-Bilder und komprimierte MP4-Previews; Hero-Videos auf 3–4 Mbit/s komprimiert, zweiter Hero-Clip lädt verzögert
-- Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph mit eigenen JPG-Vorschaubildern, JSON-LD, `robots.txt` und `sitemap.xml`
+- Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph mit eigenen JPG-Vorschaubildern, JSON-LD und `sitemap.xml`
 
 ## 6. Setup (lokal)
 ```bash
@@ -149,7 +149,7 @@ Die Abgabeversion ist ein Zwischenstand: Das Portfolio wird laufend leicht angep
 Impressum mit Name, E-Mail, Domain und Hosting. Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
-**2026-12-31** Nach der Abgabe: Fehler, englische Texte, SEO (`robots.txt`, Sitemap, eigene OG-Bilder) und rechtliche Angaben nachgezogen. Mobil sind Impressum und Datenschutz wieder im Footer, Formularfelder stehen auf 16px, die 404-Seite scrollt bei wenig Höhe, Lightbox-Filme nutzen 16:9, Reel-Titel brechen um. Geprüft bei 320, 390 und 430px.  
+**2026-12-31** Nach der Abgabe: Fehler, englische Texte, SEO (Sitemap, eigene OG-Bilder) und rechtliche Angaben nachgezogen. Mobil sind Impressum und Datenschutz wieder im Footer, Formularfelder stehen auf 16px, die 404-Seite scrollt bei wenig Höhe, Lightbox-Filme nutzen 16:9, Reel-Titel brechen um. Geprüft bei 320, 390 und 430px. `robots.txt` wieder entfernt, weil die Datei nichts eingeschränkt hat.  
 **2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  
 **2026-12-23** Security-Header (CSP), Canonical, Open Graph, Bildabmessungen.  
 **2026-12-23** Karussell mit nativem Einrasten und schrittweisem Mausrad, feinere Ellipse im Statement, runde Punkte in der Nummern-Skala, grösserer Reel-Feed mit mehr Weissraum, Gesamtcheck, Prozessdokumentation.  

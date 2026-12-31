@@ -73,7 +73,7 @@ Daraus habe ich drei Ziele abgeleitet:
 
 ### Phase 6 – Nachzug nach der Abgabe (31.12.2026)
 - Offene Fehler behoben, englische Texte und rechtliche Angaben nachgezogen.
-- SEO ergänzt: `robots.txt`, `sitemap.xml` und eigene Open-Graph-Bilder als JPG.
+- SEO ergänzt: `sitemap.xml` und eigene Open-Graph-Bilder als JPG. `robots.txt` danach wieder entfernt, weil sie für diese öffentliche Seite nichts eingeschränkt hat.
 - Mobiler Feinschliff unter 700px (siehe Abschnitt 3) und Kontrolle aller Seiten bei 320, 390 und 430px.
 
 ---

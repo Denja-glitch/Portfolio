@@ -57,6 +57,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeGallery': 'Galerie schliessen',
       'works.closeStage': 'Bildansicht schliessen',
       'works.closeFeed': 'Feed schliessen',
+      'reels.intro': 'Reels rund um Uhren, Schmuck und Events. Öffne ein Reel, um es gross zu sehen.',
+      'reels.play': 'abspielen',
+      'reels.prev': 'Vorheriges Reel',
+      'reels.next': 'Nächstes Reel',
+      'reels.close': 'Reel schliessen',
       'works.prev': 'Zurück',
       'works.next': 'Weiter',
       'works.prevWork': 'Vorherige Arbeit',
@@ -175,6 +180,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.closeGallery': 'Close gallery',
       'works.closeStage': 'Close image view',
       'works.closeFeed': 'Close feed',
+      'reels.intro': 'Reels about watches, jewellery and events. Open a reel to view it larger.',
+      'reels.play': 'play',
+      'reels.prev': 'Previous reel',
+      'reels.next': 'Next reel',
+      'reels.close': 'Close reel',
       'works.prev': 'Back',
       'works.next': 'Next',
       'works.prevWork': 'Previous work',
@@ -1582,7 +1592,54 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    const player = reelFeed.querySelector('[data-reel-player]');
+    const playerStage = player.querySelector('[data-reel-stage]');
+    const playerPrev = player.querySelector('[data-reel-prev]');
+    const playerNext = player.querySelector('[data-reel-next]');
+    let playerIndex = 0;
+
+    const openReelPlayer = (index) => {
+      const feed = reelFeeds[openFeedId];
+      const item = feed?.items[index];
+      if (!item) return;
+      playerIndex = index;
+      stopReels();
+      const video = document.createElement('video');
+      video.src = item.src;
+      video.poster = item.poster;
+      video.controls = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', reelText(item, 'alt') || reelText(item, 'title'));
+      playerStage.querySelector('video')?.pause();
+      playerStage.replaceChildren(video);
+      player.querySelector('[data-reel-player-title]').textContent = reelText(item, 'title');
+      player.querySelector('[data-reel-player-handle]').textContent = `${item.handle || feed.handle} · ${index + 1} / ${feed.items.length}`;
+      playerPrev.disabled = index === 0;
+      playerNext.disabled = index === feed.items.length - 1;
+      const wasHidden = player.hidden;
+      player.hidden = false;
+      reelPanel.inert = true;
+      if (wasHidden) player.querySelector('[data-reel-player-close]').focus();
+      video.play()?.catch(() => {});
+    };
+
+    const closeReelPlayer = () => {
+      if (player.hidden) return;
+      playerStage.querySelector('video')?.pause();
+      playerStage.replaceChildren();
+      player.hidden = true;
+      reelPanel.inert = false;
+      reelGrid.querySelectorAll('.reel-card__open')[playerIndex]?.focus();
+    };
+
+    playerPrev.addEventListener('click', () => openReelPlayer(playerIndex - 1));
+    playerNext.addEventListener('click', () => openReelPlayer(playerIndex + 1));
+    player.querySelector('[data-reel-player-close]').addEventListener('click', closeReelPlayer);
+    player.addEventListener('click', (event) => { if (event.target === player) closeReelPlayer(); });
+
     const closeReelFeed = () => {
+      closeReelPlayer();
       reelFeed.classList.remove('is-open');
       reelFeed.setAttribute('aria-hidden', 'true');
       if (document.body.classList.contains('is-reel-feed-open')) unlockScroll();
@@ -1598,7 +1655,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (titleNode) titleNode.textContent = feed.title;
       reelGrid.replaceChildren();
 
-      feed.items.forEach((item) => {
+      feed.items.forEach((item, index) => {
         const card = document.createElement('article');
         card.className = 'reel-card';
         const media = document.createElement('div');
@@ -1616,26 +1673,16 @@ document.addEventListener('DOMContentLoaded', () => {
           bindHoverPlayback(card, video);
         }
 
-        const shade = document.createElement('div');
-        shade.className = 'reel-card__shade';
-        const handleValue = item.handle || feed.handle;
-        const handle = document.createElement('span');
-        handle.className = 'reel-card__handle';
-        const avatar = document.createElement('span');
-        avatar.className = 'reel-card__avatar';
-        avatar.setAttribute('aria-hidden', 'true');
-        avatar.textContent = (handleValue.replace('@', '').trim().charAt(0) || 'D').toUpperCase();
-        handle.append(avatar, document.createTextNode(handleValue));
-        const meta = document.createElement('div');
-        meta.className = 'reel-card__meta';
-        const tag = document.createElement('span');
-        tag.className = 'reel-card__tag';
-        tag.textContent = 'reel';
-        const title = document.createElement('span');
-        title.className = 'reel-card__title';
-        title.textContent = reelText(item, 'title');
-        meta.append(tag, title);
-        card.append(media, shade, handle, meta);
+        const title = reelText(item, 'title');
+        const caption = document.createElement('span');
+        caption.className = 'reel-card__title';
+        caption.textContent = title;
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'reel-card__open';
+        open.setAttribute('aria-label', `${title} ${t('reels.play')}`);
+        open.addEventListener('click', () => openReelPlayer(index));
+        card.append(media, caption, open);
         reelGrid.append(card);
       });
     };
@@ -1658,7 +1705,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach((entry) => {
           const card = entry.target;
           const video = card.querySelector('video');
-          setReelPlaying(card, video, entry.isIntersecting && entry.intersectionRatio >= 0.28);
+          setReelPlaying(card, video, player.hidden && entry.isIntersecting && entry.intersectionRatio >= 0.28);
         });
       }, { root: scroller, threshold: [0, 0.28, 0.5, 0.75] });
       reelGrid.querySelectorAll('.reel-card').forEach((card) => reelObserver.observe(card));
@@ -1682,7 +1729,14 @@ document.addEventListener('DOMContentLoaded', () => {
       el.addEventListener('click', closeReelFeed);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && reelFeed.classList.contains('is-open')) closeReelFeed();
+      if (!reelFeed.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
+        if (player.hidden) closeReelFeed();
+        else closeReelPlayer();
+      } else if (!player.hidden && event.target.tagName !== 'VIDEO') {
+        if (event.key === 'ArrowLeft') openReelPlayer(playerIndex - 1);
+        if (event.key === 'ArrowRight') openReelPlayer(playerIndex + 1);
+      }
     });
     document.addEventListener('site:lang', () => {
       document.querySelectorAll('[data-reel-feed]').forEach((trigger) => {

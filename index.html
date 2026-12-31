@@ -68,7 +68,8 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
-        <video class="hero__video is-active" autoplay muted playsinline preload="auto" data-hero-clip>
+        <video class="hero__video is-active" poster="assets/images/hero-poster.webp" autoplay muted playsinline preload="auto" data-hero-clip>
+          <source src="assets/videos/hero-2-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
           <source src="assets/videos/hero-2.mp4" type="video/mp4">
         </video>
         <video class="hero__video" muted playsinline preload="none" data-hero-clip aria-hidden="true">

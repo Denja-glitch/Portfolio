@@ -3,7 +3,7 @@
 **Modul:** Interaktive Medien 5 (Ateliersemester HS26) · Einzelarbeit  
 **Live:** https://denjaamstutz.ch · **Repo:** https://github.com/Denja-glitch/Portfolio  
 **Zeitraum:** 17.09.2026 – 31.12.2026 (nachvollziehbar über die Git-Historie)  
-**Stand:** Abgabeversion mit Nachzug vom 31.12.2026 – die Seite wird danach laufend weiterentwickelt (siehe Abschnitt 8)
+**Stand:** Abgabeversion mit Nachzug vom 31.12.2026 und späteren Anpassungen an Karussell, Reel-Feed und Hero-Video – die Seite wird laufend weiterentwickelt (siehe Abschnitt 8)
 
 Diese Dokumentation zeichnet nach, wie das Portfolio entstanden ist: welche Entscheidungen ich getroffen habe, was ich wieder verworfen habe und warum. Die Kurzfassung (Idee, Setup, Features) steht im [`README.md`](../README.md).
 
@@ -75,6 +75,7 @@ Daraus habe ich drei Ziele abgeleitet:
 - Offene Fehler behoben, englische Texte und rechtliche Angaben nachgezogen.
 - SEO ergänzt: `sitemap.xml` und eigene Open-Graph-Bilder als JPG. `robots.txt` danach wieder entfernt, weil sie für diese öffentliche Seite nichts eingeschränkt hat.
 - Mobiler Feinschliff unter 700px (siehe Abschnitt 3) und Kontrolle aller Seiten bei 320, 390 und 430px.
+- Danach weiter angepasst: Karussell ab 701px, Reel-Feed und Hero-Video für Handys (siehe Abschnitt 3). Die früheren Versionen bleiben unten dokumentiert.
 
 ---
 
@@ -88,11 +89,14 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 | 1 | Horizontale Reihe mit Titeln unter dem Bild | Wirkte wie eine normale Galerie |
 | 2 | Kamera-Sucher (Viewfinder) mit Fokuspunkt und Blenden-Skala | Starke Idee, aber zu verspielt; lenkte von den Bildern ab |
 | 3 | Ohne Sucher: Mitte grösser, Seiten abgedunkelt | Gestalterisch richtig, technisch ruckelig |
-| 4 | Skalierung direkt an die Scroll-Position gekoppelt, natives Scroll-Snap, Mausrad springt eine Arbeit pro Geste | Finale Version |
+| 4 | Skalierung direkt an die Scroll-Position gekoppelt, natives Scroll-Snap, Mausrad springt eine Arbeit pro Geste | Zur Abgabe die stabile Version |
+| 5 | Linksbündig, grössere Bilder, Titel sichtbar, Pfeile und Zähler statt Nummern-Skala | Aktuelle Version ab 701px |
 
 **Technisches Problem:** In Version 3 haben drei Mechanismen gegeneinander gearbeitet: CSS-Übergänge auf der Skalierung, das native Einrasten (Scroll-Snap) und ein eigenes JavaScript-Einrasten. Dazu hat die Einblend-Animation (`.reveal`) die `transform`-Eigenschaft überschrieben, sodass die Skalierung gar nicht griff.
 
 **Lösung:** Die Skalierung läuft über die eigene CSS-Eigenschaft `scale` (unabhängig von `transform`) und folgt ohne Verzögerung der Scroll-Position. Das Einrasten übernimmt der Browser (`scroll-snap-type: x mandatory`). Das Mausrad löst pro Geste genau einen Schritt aus, auch wenn das Trackpad noch nachschwingt. Am Ende der Reihe scrollt die Seite normal weiter.
+
+**Version 5:** Ab 701px steht die aktuelle Arbeit linksbündig. Die Bilder sind grösser, der Titel bleibt sichtbar, und statt der Nummern-Skala zeigen Pfeile und ein Zähler die Position. Mausrad, Ziehen und natives Einrasten bleiben. Unter 701px bleibt das Karussell die bisherige Wischreihe.
 
 ### Typografie
 - Getestet wurden mehrere Kombinationen in einer Vorschau-Seite; entschieden habe ich mich für ein Hybrid: **Neue Haas Grotesk Display** für Titel (zeitlos, edel) und **DM Sans** für Fliesstext (gut lesbar).
@@ -105,13 +109,15 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 
 ### Reel-Feed
 - Erst dunkel, dann hell und abgerundet, dann schmal mit 9:16-Kacheln.
-- Zuletzt: Das Panel ist breiter, die Videos bleiben exakt gleich gross, der zusätzliche Raum wird zu Weissraum. So wirkt der Feed ruhiger und hochwertiger.
+- Danach: Das Panel ist breiter, die Videos bleiben exakt gleich gross, der zusätzliche Raum wird zu Weissraum. So wirkt der Feed ruhiger und hochwertiger.
+- Aktuell: Die Titel stehen unter den Kacheln und bleiben sichtbar. Ein Klick öffnet den Player; dort laufen Abspielen, Ton, vor und zurück, Schliessen und Escape.
 
 ### Performance
 - Der Site-Spark-Check zeigte gute Ladezeiten (erster sichtbarer Inhalt nach rund 0.14 s), aber ein schweres Seitenpaket von 8.8 MB – fast ausschliesslich die beiden Hero-Videos in 1080p mit 7–9 Mbit/s.
 - Ich habe mehrere Bitraten im Standbild-Vergleich getestet: Bei 2 Mbit/s wurden die drehenden Kaffeebohnen blockig, bei 4 Mbit/s ist kein Unterschied zum Original sichtbar. Der ruhigere Golf-Clip funktioniert schon mit 3 Mbit/s.
 - Der zweite Clip lädt erst, wenn der erste läuft. Ist er beim Wechsel noch nicht bereit, wiederholt sich der erste Clip – ohne schwarzes Bild.
 - Bewusst stehen gelassen: Für ein Film-Portfolio bleibt ein Hero-Video grösser als 500 KB, und das Stylesheet von Adobe Fonts muss vor dem Rendern laden. Hier habe ich Bildqualität und ruhigen Seitenaufbau über den Punktwert gestellt.
+- Später ergänzt: Auf Handys im Hochformat (bis 700px) laden Startseite und Kontakt `hero-2-mobile.mp4` statt der Desktop-Fassung `hero-2.mp4`. Das Poster `hero-poster.webp` bleibt für den ersten Frame.
 
 ### Mobile Ansicht
 Unter 700px war der Footer auf Kontakt und den grossen Namenszug reduziert. Die Navigationsspalte darf dort fehlen, weil das Menü dieselben Seiten zeigt. Impressum und Datenschutz waren dadurch aber nicht mehr erreichbar. Diese Spalte bleibt mobil sichtbar.
@@ -122,7 +128,7 @@ Die 404-Seite war auf die Bildschirmhöhe festgelegt, das Bialetti-Spiel lag abs
 
 Die eingebetteten Filme sind alle im Querformat. In der mobilen Lightbox bekommen sie deshalb `height: auto` und das Seitenverhältnis 16:9, statt einer festen Höhe von 55vh. Ein Hochformat-Film kommt in der Lightbox nicht vor; die Reels laufen weiter im eigenen 9:16-Feed.
 
-Reel-Titel wurden mobil nach wenigen Zeichen abgeschnitten. Sie dürfen jetzt auf zwei Zeilen umbrechen. Bei 320px reicht das dreispaltige Raster dafür nicht, deshalb stehen die Kacheln dort und auf den übrigen Handybreiten in zwei Spalten.
+Reel-Titel wurden mobil nach wenigen Zeichen abgeschnitten. Sie dürfen jetzt auf zwei Zeilen umbrechen. Bei 320px reicht das dreispaltige Raster dafür nicht, deshalb stehen die Kacheln dort und auf den übrigen Handybreiten in zwei Spalten. Die Titel bleiben sichtbar; ein Tippen öffnet den Player.
 
 Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich bei 320px und 390px gemessen, jeweils mit dem Schlusspunkt. Sie passen in die Zeile, die Schrift musste ich nicht verkleinern.
 
@@ -136,7 +142,7 @@ Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich
 
 - **Browser:** Chrome und Safari (Desktop), Smartphone für Touch-Gesten.
 - **Viewports:** Mobile (< 700 px), Laptop, grosser Bildschirm. Nach dem mobilen Feinschliff zusätzlich alle Seiten bei 320, 390 und 430px, die 404-Seite auch bei 320 × 568 und im Querformat.
-- **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe.
+- **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe. Reel-Player: öffnen, abspielen, Ton, vor und zurück, schliessen, Escape – am Computer und bei 390px, auf Deutsch und Englisch. Hero-Video auf Startseite und Kontakt am Computer und bei 390px.
 - **Sprachwechsel:** Auf allen Seiten DE → EN → DE geprüft, inklusive der runden Satzpunkte.
 - **Technischer Check vor der Abgabe:** alle lokalen Links und Assets vorhanden, keine JavaScript-Fehler auf allen sieben Seiten, keine sensiblen Daten im Repository.
 - **Site Spark (Browser-Erweiterung):** SEO, HTML, Barrierefreiheit und Sicherheit je 100/100; Performance siehe Abschnitt 3.
@@ -151,6 +157,7 @@ Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich
 | --- | --- |
 | Signatur nur als Kontur oder unsichtbar | Inline-SVG mit Fill |
 | Karussell springt | `scale` statt `transform`, natives Snap, Mausrad in Schritten |
+| Karussell: Titel und Position schwer lesbar | Linksbündige Version mit grösseren Bildern, sichtbaren Titeln, Pfeilen und Zähler |
 | Sticky-Hover auf Touch-Geräten | Hover nur bei `(hover: hover)` |
 | Mobile Galerie: Seite scrollt mit | Scroll-Lock und Richtungssperre |
 | Eckige Satzpunkte passen nicht zum runden Logo-Punkt | Runde CSS-Punkte, im Sprachwechsel erhalten |
@@ -162,6 +169,8 @@ Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich
 | iPhone zoomt ins Kontaktformular | Feldschrift mobil auf 16px |
 | 404-Spiel überdeckt Titel und Link | Spiel mobil in den Seitenfluss, Seite darf scrollen |
 | Reel-Titel mobil zu früh abgeschnitten | Umbruch auf zwei Zeilen, bei Handybreite zwei Spalten |
+| Reel nur bei Hover lesbar und abspielbar | Titel sichtbar, Klick öffnet den Player |
+| Hero-Video auf dem Handy unnötig gross | Eigene kleinere Fassung für Hochformat bis 700px |
 
 ---
 
@@ -176,7 +185,7 @@ Rückblickend würde ich früher aufräumen: Die schnelle erste Phase hat Code h
 ## 7. Ausblick
 - Weitere Projekte und Reels laufend ergänzen.
 - Fallstudien zu einzelnen Projekten (Making-of, Setup, Ergebnis).
-- Videos adaptiv ausliefern (z. B. kleinere Version für Smartphones).
+- Weitere Videos bei Bedarf ebenfalls in einer kleineren Handyfassung ausliefern. Für das Hero-Video auf Startseite und Kontakt gibt es diese Fassung bereits.
 
 ## 8. Laufende Weiterentwicklung
 

@@ -45,14 +45,14 @@ Umgesetzt als:
 | Über mich | Portrait, Text, animierte Signatur |
 | Kontakt | Formspree-Formular, Danke-Popup mit Schreib-Animation |
 | 404 | Eigene Fehlerseite mit kleinem Bialetti-Herd-Spiel (Herd an/aus, Dampf & Kaffee) |
-| Global | DE/EN, Mobile-Menü, Float-Nav (Desktop), Custom-Cursor, runde Satzpunkte, Footer, Datenschutz, Impressum |
+| Global | DE/EN, Mobile-Menü, Float-Nav (Desktop), Custom-Cursor, runde Satzpunkte, Footer mit Datenschutz und Impressum auch mobil |
 
 ## 5. Technik
 - HTML / CSS / Vanilla JS (kein Build-Schritt nötig)
 - Schriften: Neue Haas Grotesk Display (Adobe Fonts) + DM Sans (lokal eingebunden, ursprünglich Google Fonts)
 - Vercel (Hosting), Formspree (Kontakt), Cloudinary (Reels), YouTube/Vimeo (Embeds)
 - Lokale WebP-Bilder und komprimierte MP4-Previews; Hero-Videos auf 3–4 Mbit/s komprimiert, zweiter Hero-Clip lädt verzögert
-- Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph, JSON-LD
+- Sicherheit & SEO: Security-Header inkl. Content-Security-Policy (`vercel.json`), Canonical, Open Graph mit eigenen JPG-Vorschaubildern, JSON-LD, `robots.txt` und `sitemap.xml`
 
 ## 6. Setup (lokal)
 ```bash
@@ -90,6 +90,7 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 | Interaktion | Karussell, Lightbox, Filter, Hover-Previews, i18n |
 | Feinschliff | Mobile, Performance (WebP/MP4, Video-Kompression, lokale Schrift), Legal-Seiten, Security-Header |
 | Doku & Abgabe | README, Screenshots, public Repo, Live-Check |
+| Nachzug 31.12.2026 | Fehler, englische Texte, SEO, Rechtliches und mobiler Feinschliff |
 
 ---
 
@@ -105,6 +106,8 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 - Performance hängt bei einem Film-Portfolio fast nur an den Videos: Bitrate gezielt im Standbild-Vergleich wählen, statt pauschal die Auflösung zu senken.
 - Eine strenge Content-Security-Policy verbietet Inline-JavaScript; deshalb liegt jede Logik in `main.js`.
 - Beim Aufräumen von CSS schützt ein Vorher-nachher-Vergleich der berechneten Styles davor, unbemerkt etwas zu verändern.
+- Auf dem iPhone zoomt Safari in Formularfelder, wenn die Schrift kleiner als 16px ist. Deshalb stehen Eingaben mobil auf 16px.
+- Was mobil ausgeblendet wird, muss trotzdem erreichbar bleiben. Impressum und Datenschutz gehören deshalb auch auf schmalen Screens in den Footer.
 
 ## 10. Schwierigkeiten
 - Signatur-SVG zeitweise nur Stroke → falsche Darstellung.
@@ -113,6 +116,7 @@ Details: [`STRUKTUR.md`](./STRUKTUR.md)
 - Mobile Galerie: Bounce / Scroll hinter der Stage.
 - Footer-CTA mit Pfeil wirkte in EN unruhig → Kontakt in die Navigation, Pfeil entfernt.
 - Seitengewicht 8.8 MB durch Hero-Videos → neu komprimiert und zweiten Clip verzögert geladen.
+- Mobil waren Impressum und Datenschutz im Footer ausgeblendet, die 404-Seite konnte bei wenig Höhe nicht scrollen, und Reel-Titel wurden nach wenigen Zeichen abgeschnitten.
 
 ## 11. Ressourcen
 - MDN: `object-fit`, `clip-path`, `matchMedia`, Scroll Snap, View Transitions
@@ -145,6 +149,7 @@ Die Abgabeversion ist ein Zwischenstand: Das Portfolio wird laufend leicht angep
 Impressum mit Name, E-Mail, Domain und Hosting. Datenschutz beschreibt Hosting, Fonts, Embeds, Cloudinary, Formspree und die lokale Sprachwahl (`localStorage`).
 
 ## 15. Änderungslog (Kurz)
+**2026-12-31** Nach der Abgabe: Fehler, englische Texte, SEO (`robots.txt`, Sitemap, eigene OG-Bilder) und rechtliche Angaben nachgezogen. Mobil sind Impressum und Datenschutz wieder im Footer, Formularfelder stehen auf 16px, die 404-Seite scrollt bei wenig Höhe, Lightbox-Filme nutzen 16:9, Reel-Titel brechen um. Geprüft bei 320, 390 und 430px.  
 **2026-12-24** Performance (Hero-Videos komprimiert, verzögertes Laden, DM Sans lokal), Simons-Kaffee-Galerie auf sechs Stills reduziert, doppelte CSS-Regeln zusammengeführt, ungenutzte Dateien entfernt, Prozessdokumentation finalisiert.  
 **2026-12-23** Security-Header (CSP), Canonical, Open Graph, Bildabmessungen.  
 **2026-12-23** Karussell mit nativem Einrasten und schrittweisem Mausrad, feinere Ellipse im Statement, runde Punkte in der Nummern-Skala, grösserer Reel-Feed mit mehr Weissraum, Gesamtcheck, Prozessdokumentation.  

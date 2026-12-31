@@ -2,8 +2,8 @@
 
 **Modul:** Interaktive Medien 5 (Ateliersemester HS26) · Einzelarbeit  
 **Live:** https://denjaamstutz.ch · **Repo:** https://github.com/Denja-glitch/Portfolio  
-**Zeitraum:** 17.09.2026 – 24.12.2026 (nachvollziehbar über die Git-Historie)  
-**Stand:** Abgabeversion – die Seite wird danach laufend weiterentwickelt (siehe Abschnitt 8)
+**Zeitraum:** 17.09.2026 – 31.12.2026 (nachvollziehbar über die Git-Historie)  
+**Stand:** Abgabeversion mit Nachzug vom 31.12.2026 – die Seite wird danach laufend weiterentwickelt (siehe Abschnitt 8)
 
 Diese Dokumentation zeichnet nach, wie das Portfolio entstanden ist: welche Entscheidungen ich getroffen habe, was ich wieder verworfen habe und warum. Die Kurzfassung (Idee, Setup, Features) steht im [`README.md`](../README.md).
 
@@ -71,6 +71,11 @@ Daraus habe ich drei Ziele abgeleitet:
 - Code-Aufräumen: doppelte CSS-Regeln zusammengeführt, überschriebene Werte entfernt, ungenutzte Dateien gelöscht.
 - README, Screenshots und diese Prozessdokumentation.
 
+### Phase 6 – Nachzug nach der Abgabe (31.12.2026)
+- Offene Fehler behoben, englische Texte und rechtliche Angaben nachgezogen.
+- SEO ergänzt: `robots.txt`, `sitemap.xml` und eigene Open-Graph-Bilder als JPG.
+- Mobiler Feinschliff unter 700px (siehe Abschnitt 3) und Kontrolle aller Seiten bei 320, 390 und 430px.
+
 ---
 
 ## 3. Schlüsselentscheidungen und Iterationen
@@ -108,6 +113,19 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 - Der zweite Clip lädt erst, wenn der erste läuft. Ist er beim Wechsel noch nicht bereit, wiederholt sich der erste Clip – ohne schwarzes Bild.
 - Bewusst stehen gelassen: Für ein Film-Portfolio bleibt ein Hero-Video grösser als 500 KB, und das Stylesheet von Adobe Fonts muss vor dem Rendern laden. Hier habe ich Bildqualität und ruhigen Seitenaufbau über den Punktwert gestellt.
 
+### Mobile Ansicht
+Unter 700px war der Footer auf Kontakt und den grossen Namenszug reduziert. Die Navigationsspalte darf dort fehlen, weil das Menü dieselben Seiten zeigt. Impressum und Datenschutz waren dadurch aber nicht mehr erreichbar. Diese Spalte bleibt mobil sichtbar.
+
+Im Kontaktformular erbten die Felder die Fliesstextgrösse von 15px. Safari auf dem iPhone zoomt dann beim Antippen. Eingaben, Textfeld und der Auswahlknopf stehen mobil deshalb auf 16px.
+
+Die 404-Seite war auf die Bildschirmhöhe festgelegt, das Bialetti-Spiel lag absolut in der Mitte. Auf einem kurzen Display überlagerten sich Titel, Spiel und Zurück-Link. Mobil steht das Spiel jetzt im normalen Seitenfluss unter dem Titel. Reicht die Höhe nicht, scrollt die Seite. Im Querformat werden Titel und Spiel etwas kleiner, ohne dass sich etwas überdeckt.
+
+Die eingebetteten Filme sind alle im Querformat. In der mobilen Lightbox bekommen sie deshalb `height: auto` und das Seitenverhältnis 16:9, statt einer festen Höhe von 55vh. Ein Hochformat-Film kommt in der Lightbox nicht vor; die Reels laufen weiter im eigenen 9:16-Feed.
+
+Reel-Titel wurden mobil nach wenigen Zeichen abgeschnitten. Sie dürfen jetzt auf zwei Zeilen umbrechen. Bei 320px reicht das dreispaltige Raster dafür nicht, deshalb stehen die Kacheln dort und auf den übrigen Handybreiten in zwei Spalten.
+
+Die Titel «Datenschutz-», «Gemeinsam» und «Ausgewählte Arbeiten» habe ich bei 320px und 390px gemessen, jeweils mit dem Schlusspunkt. Sie passen in die Zeile, die Schrift musste ich nicht verkleinern.
+
 ### Hover-Previews
 - Videos brauchen `object-fit: cover`, einen bewusst gewählten Startzeitpunkt und teilweise eine Farbkorrektur (Berlin war zuerst zu grell, danach wieder lebendiger).
 - Hover-Effekte nur auf Geräten mit Maus (`matchMedia('(hover: hover) and (pointer: fine)')`), sonst bleiben sie auf Touch-Geräten «kleben».
@@ -117,7 +135,7 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 ## 4. Testen
 
 - **Browser:** Chrome und Safari (Desktop), Smartphone für Touch-Gesten.
-- **Viewports:** Mobile (< 700 px), Laptop, grosser Bildschirm.
+- **Viewports:** Mobile (< 700 px), Laptop, grosser Bildschirm. Nach dem mobilen Feinschliff zusätzlich alle Seiten bei 320, 390 und 430px, die 404-Seite auch bei 320 × 568 und im Querformat.
 - **Interaktionen:** Karussell mit Trackpad, Mausrad, Ziehen und Pfeilen; schnelle Mehrfachklicks; Verhalten am Anfang und Ende der Reihe.
 - **Sprachwechsel:** Auf allen Seiten DE → EN → DE geprüft, inklusive der runden Satzpunkte.
 - **Technischer Check vor der Abgabe:** alle lokalen Links und Assets vorhanden, keine JavaScript-Fehler auf allen sieben Seiten, keine sensiblen Daten im Repository.
@@ -140,6 +158,10 @@ Das Karussell war das aufwändigste Element und hat sich am stärksten veränder
 | Seite zu schwer (8.8 MB) | Hero-Videos neu komprimiert, zweiter Clip verzögert, Schrift lokal |
 | Strenge CSP blockiert Inline-Skripte | Kein Inline-JavaScript, alles in `main.js` |
 | Viele späte CSS-Überschreibungen | Doppelte Regeln zusammengeführt, mit Style-Vergleich abgesichert |
+| Impressum und Datenschutz mobil nicht erreichbar | Rechtliche Footer-Spalte mobil wieder einblenden |
+| iPhone zoomt ins Kontaktformular | Feldschrift mobil auf 16px |
+| 404-Spiel überdeckt Titel und Link | Spiel mobil in den Seitenfluss, Seite darf scrollen |
+| Reel-Titel mobil zu früh abgeschnitten | Umbruch auf zwei Zeilen, bei Handybreite zwei Spalten |
 
 ---
 

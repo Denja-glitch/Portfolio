@@ -271,13 +271,16 @@ body.is-menu-open .site-header {
   padding: 5.5rem var(--page-pad) 1.75rem;
   pointer-events: none;
   position: fixed;
-  transition: clip-path .85s var(--ease), opacity .35s ease;
+  transition: clip-path .85s var(--ease), opacity .35s ease, visibility 0s linear .85s;
+  visibility: hidden;
   z-index: 45;
 }
 .mobile-menu.is-open {
   clip-path: inset(0 0 0 0);
   opacity: 1;
   pointer-events: auto;
+  transition-delay: 0s;
+  visibility: visible;
 }
 .mobile-menu__nav {
   align-items: center;
@@ -960,8 +963,8 @@ a.page-footer__mark:hover .page-footer__dot { background: currentColor; }
   .error-panel { clip-path: none; }
   .moka__wisp,
   .moka__flame { animation: none; }
-  .mobile-menu { clip-path: none; opacity: 0; }
-  .mobile-menu.is-open { opacity: 1; }
+  .mobile-menu { clip-path: none; opacity: 0; visibility: hidden; }
+  .mobile-menu.is-open { opacity: 1; visibility: visible; }
   .mobile-menu__link,
   .mobile-menu__bar { opacity: 1; transform: none; }
   .page-footer--reveal {

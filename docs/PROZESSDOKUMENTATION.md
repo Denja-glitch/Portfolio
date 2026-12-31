@@ -165,4 +165,4 @@ Ein Portfolio ist nie ganz fertig. Die hier dokumentierte Version ist der Stand 
 - **Wünsche von Kundinnen und Kunden:** Rückmeldungen oder Freigaben können dazu führen, dass Projekte anders gezeigt, ergänzt oder entfernt werden.
 - **Technik:** Browser, Geräte und Dienste (z. B. Hosting, Schriften, Embeds) verändern sich; kleine technische Anpassungen gehören dazu.
 
-Alle Änderungen bleiben über die Git-Historie nachvollziehbar. Für die Bewertung massgebend ist der Stand zum Abgabetermin.
+Alle Änderungen bleiben über die Git-Historie nachvollziehbar.

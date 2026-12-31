@@ -12,8 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'meta.contact.title': 'Kontakt - Denja Amstutz',
       'meta.contact.desc': 'Kontakt zu Denja Amstutz für Multimedia Production, Film und Fotografie.',
       'meta.privacy.title': 'Datenschutzerklärung - Denja Amstutz',
+      'meta.privacy.desc': 'Datenschutzerklärung der Website von Denja Amstutz.',
       'meta.imprint.title': 'Impressum – Denja Amstutz',
+      'meta.imprint.desc': 'Impressum der Website von Denja Amstutz.',
       'meta.404.title': 'Seite nicht gefunden - Denja Amstutz',
+      'meta.404.desc': 'Diese Seite wurde nicht gefunden.',
       'nav.home': 'Startseite',
       'nav.works': 'Arbeiten',
       'nav.about': 'Über mich',
@@ -31,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.imprint': 'Impressum',
       'footer.email': 'E-Mail',
       'footer.top': 'Nach oben',
-      'home.intro.a': 'Momente',
+      'home.intro.a': 'Momente,',
       'home.intro.b': 'die mir geblieben sind',
       'home.worksLabel': 'Multimediaproducer · Film & Fotografie',
       'home.worksTitle': 'Ausgewählte Arbeiten',
@@ -48,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.projects': 'Projekte',
       'works.openFilm': 'Film ansehen',
       'works.openGallery': 'Galerie öffnen',
+      'works.openFilmGallery': 'Film & Galerie ansehen',
       'works.openFeed': 'Feed ansehen',
       'works.closeGallery': 'Galerie schliessen',
       'works.closeStage': 'Bildansicht schliessen',
@@ -57,12 +61,15 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.prevWork': 'Vorherige Arbeit',
       'works.nextWork': 'Nächste Arbeit',
       'works.info': 'Info',
+      'works.play': 'abspielen',
+      'works.enlarge': 'vergrössern',
+      'works.enlargeStill': 'Still vergrössern',
       'type.film': 'Film',
       'type.photo': 'Fotografie',
       'type.event': 'Event-Recap',
-      'type.docPortrait': 'Dokumentarisches Portrait',
+      'type.docPortrait': 'Dokumentarisches Porträt',
       'type.campaign': 'Kampagne',
-      'type.portrait': 'Portraitfotografie',
+      'type.portrait': 'Porträtfotografie',
       'type.report': 'Bericht',
       'type.eventPhoto': 'Eventfotografie',
       'type.doc': 'Dokumentarfilm',
@@ -86,8 +93,31 @@ document.addEventListener('DOMContentLoaded', () => {
       'error.title.a': 'Seite nicht',
       'error.title.b': 'gefunden',
       'error.game': 'Kleines Spiel',
+      'error.back': 'Zurück zur Startseite',
+      'error.idle': 'Die Bialetti steht auf dem Herd.',
+      'error.heat': 'Es wird heiss.',
+      'error.rise': 'Der Kaffee steigt.',
+      'error.window': 'Jetzt.',
+      'error.overflow': 'Sie kocht über.',
+      'error.early': 'Zu früh. Noch zu dünn.',
+      'error.good': 'Genau. Der Moment.',
+      'error.late': 'Zu spät. Sie ist übergekocht.',
+      'error.on': 'Der Herd ist an.',
+      'error.off': 'Herd aus',
+      'error.again': 'Noch einmal',
+      'error.reduced': 'Der Herd bleibt aus.',
       'legal.label': 'Rechtliches',
-      'privacy.asOf': 'Stand: 16. Dezember 2026'
+      'privacy.asOf': 'Stand: 31. Dezember 2026',
+      'card.simons.open': 'Beim Kaffee mit Simon öffnen',
+      'card.bvlgari.open': 'Bvlgari Event Recap in Meggen öffnen',
+      'card.hublot.open': 'Special Edition öffnen',
+      'card.kanzlei.open': 'Kanzlei-Porträts öffnen',
+      'card.yeli.open': 'Yeli öffnen',
+      'card.eishockey.open': 'Eishockey-Projekt Superkraft statt Tabuthema öffnen',
+      'card.bvlgariFotos.open': 'Bvlgari Golf Eventfotografie öffnen',
+      'card.berlin.open': 'Berlin im Vorbeifahren öffnen',
+      'card.hublotZenith.open': 'Hublot- und Zenith-Event öffnen',
+      'card.embassy.open': 'Reel-Feed Embassy Kirchhofer Group öffnen'
     },
     en: {
       'meta.home.title': 'Denja Amstutz – Multimedia Producer | Film & Photography',
@@ -99,8 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'meta.contact.title': 'Contact - Denja Amstutz',
       'meta.contact.desc': 'Get in touch with Denja Amstutz for multimedia production, film and photography.',
       'meta.privacy.title': 'Privacy Policy - Denja Amstutz',
+      'meta.privacy.desc': 'Privacy policy of the website of Denja Amstutz.',
       'meta.imprint.title': 'Imprint – Denja Amstutz',
+      'meta.imprint.desc': 'Imprint of the website of Denja Amstutz.',
       'meta.404.title': 'Page not found - Denja Amstutz',
+      'meta.404.desc': 'This page could not be found.',
       'nav.home': 'Home',
       'nav.works': 'Work',
       'nav.about': 'About',
@@ -135,6 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.projects': 'Projects',
       'works.openFilm': 'Watch film',
       'works.openGallery': 'Open gallery',
+      'works.openFilmGallery': 'View film & gallery',
       'works.openFeed': 'View feed',
       'works.closeGallery': 'Close gallery',
       'works.closeStage': 'Close image view',
@@ -144,6 +178,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'works.prevWork': 'Previous work',
       'works.nextWork': 'Next work',
       'works.info': 'Info',
+      'works.play': 'play',
+      'works.enlarge': 'enlarge',
+      'works.enlargeStill': 'Enlarge still',
       'type.film': 'Film',
       'type.photo': 'Photography',
       'type.event': 'Event recap',
@@ -173,8 +210,31 @@ document.addEventListener('DOMContentLoaded', () => {
       'error.title.a': 'Page not',
       'error.title.b': 'found',
       'error.game': 'Little game',
+      'error.back': 'Back to the homepage',
+      'error.idle': 'The Bialetti is on the stove.',
+      'error.heat': 'It is heating up.',
+      'error.rise': 'The coffee is rising.',
+      'error.window': 'Now.',
+      'error.overflow': 'It is boiling over.',
+      'error.early': 'Too early. Still too thin.',
+      'error.good': 'Yes. The moment.',
+      'error.late': 'Too late. It has boiled over.',
+      'error.on': 'The stove is on.',
+      'error.off': 'Stove off',
+      'error.again': 'Again',
+      'error.reduced': 'The stove stays off.',
       'legal.label': 'Legal',
-      'privacy.asOf': 'Updated: 16 December 2026'
+      'privacy.asOf': 'Updated: 31 December 2026',
+      'card.simons.open': 'Open With coffee with Simon',
+      'card.bvlgari.open': 'Open Bvlgari event recap in Meggen',
+      'card.hublot.open': 'Open Special Edition',
+      'card.kanzlei.open': 'Open law firm portraits',
+      'card.yeli.open': 'Open Yeli',
+      'card.eishockey.open': 'Open ice hockey project Superpower instead of taboo',
+      'card.bvlgariFotos.open': 'Open Bvlgari golf event photography',
+      'card.berlin.open': 'Open Berlin im Vorbeifahren',
+      'card.hublotZenith.open': 'Open Hublot and Zenith event',
+      'card.embassy.open': 'Open reel feed Embassy Kirchhofer Group'
     }
   };
 
@@ -257,10 +317,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.float-nav__home').forEach((el) => { el.setAttribute('aria-label', t('nav.home', next)); });
     document.querySelectorAll('.float-nav a:not(.float-nav__home)').forEach((el) => {
-      const href = el.getAttribute('href') || '';
-      if (href.includes('arbeiten')) el.textContent = t('nav.works', next);
-      else if (href.includes('ueber-mich')) el.textContent = t('nav.about', next);
-      else if (href.includes('kontakt')) el.textContent = t('nav.contact', next);
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key, next);
     });
     const floatNav = document.querySelector('.float-nav');
     if (floatNav) floatNav.setAttribute('aria-label', t('nav.quick', next));
@@ -475,6 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const key = link.getAttribute('data-i18n') || 'nav.works';
       items.push({
         href: link.getAttribute('href'),
+        key,
         text: t(key),
         cls: key === 'nav.contact' ? 'float-nav__cta' : '',
         active: link.classList.contains('is-active')
@@ -485,6 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
       a.href = item.href;
       a.className = `float-nav__link ${item.cls}`.trim();
       a.tabIndex = -1;
+      if (item.key) a.setAttribute('data-i18n', item.key);
       if (item.label) a.setAttribute('aria-label', item.label);
       if (item.html) a.innerHTML = item.html;
       else a.textContent = item.text;
@@ -665,6 +725,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  document.querySelectorAll('.page-footer__copy').forEach((el) => {
+    el.textContent = `© ${new Date().getFullYear()} Denja Amstutz`;
+  });
+
   const lightbox = document.querySelector('[data-lightbox-dialog]');
   const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
   if (lightbox && lightboxTriggers.length) {
@@ -723,7 +787,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const parseSlides = (trigger) => {
       const gallery = (trigger.dataset.gallery || '').split('|').map((item) => item.trim()).filter(Boolean);
-      const captions = (trigger.dataset.captions || '').split('|').map((item) => item.trim());
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+      const captionSource = lang === 'en' && trigger.dataset.captionsEn ? trigger.dataset.captionsEn : trigger.dataset.captions;
+      const captions = (captionSource || '').split('|').map((item) => item.trim());
       const sources = [];
 
       if (trigger.dataset.mediaSrc) sources.push(trigger.dataset.mediaSrc);
@@ -750,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const media = document.createElement(isEmbeddedVideo ? 'iframe' : (isVideo ? 'video' : 'img'));
       media.src = mediaUrl(slide.src, slide.type, autoplay);
       if (isEmbeddedVideo) {
-        media.title = `${projectTitle} abspielen`;
+        media.title = `${projectTitle} ${t('works.play')}`;
         media.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
         media.allowFullscreen = true;
         media.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -771,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stageSheet.classList.toggle('is-open', open);
       stageSheet.setAttribute('aria-hidden', String(!open));
       stageInfoButton.setAttribute('aria-expanded', String(open));
-      stageInfoButton.querySelector('[data-stage-info-label]').textContent = open ? 'Schliessen' : 'Info';
+      stageInfoButton.querySelector('[data-stage-info-label]').textContent = open ? t('thanks.close') : t('works.info');
     };
 
     const makeStageSlide = (slide, projectTitle) => {
@@ -901,7 +967,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'lightbox__still';
-        button.setAttribute('aria-label', slide.caption ? `${slide.caption} vergrössern` : 'Still vergrössern');
+        button.setAttribute('aria-label', slide.caption ? `${slide.caption} ${t('works.enlarge')}` : t('works.enlargeStill'));
         button.append(createMedia(slide, projectTitle, false));
         button.addEventListener('click', () => renderStage(projectTitle, copy, images, index, true));
         stillsContainer.append(button);
@@ -958,13 +1024,31 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = decodeURIComponent(location.hash.replace(/^#/, ''));
       if (!id) return;
       const card = document.getElementById(id);
-      const trigger = card?.querySelector('[data-lightbox], [data-reel-feed]');
+      if (!card?.classList.contains('project-card')) return;
+      const trigger = card.querySelector('[data-lightbox], [data-reel-feed]');
       if (!trigger) return;
       if (trigger.hasAttribute('data-lightbox')) openLightbox(trigger);
       else trigger.click();
     };
-    openFromHash();
+    window.setTimeout(openFromHash);
     window.addEventListener('hashchange', openFromHash);
+    document.addEventListener('site:lang', () => {
+      if (!lightbox.classList.contains('is-open') || !activeTrigger) return;
+      const stageWasOpen = !stage.hidden;
+      const overlay = stage.classList.contains('is-overlay');
+      const photography = lightbox.classList.contains('is-photography');
+      const index = stageIndex;
+      const infoOpen = stageSheet.classList.contains('is-open');
+      renderProject(activeTrigger);
+      if (stageWasOpen && overlay) {
+        const copy = activeTrigger.closest('.project-card')?.querySelector('.project-card__description');
+        const images = parseSlides(activeTrigger).filter((slide) => !isVideoSlide(slide));
+        renderStage(titleElement.textContent, copy, images, index, true);
+      } else if (stageWasOpen && photography && index) {
+        showStage(index, 1);
+      }
+      if (infoOpen) setStageInfo(true);
+    });
     lightbox.querySelectorAll('[data-lightbox-close]').forEach((closeButton) => closeButton.addEventListener('click', closeLightbox));
     stage.querySelector('[data-stage-close]').addEventListener('click', () => {
       if (stage.classList.contains('is-overlay')) closeStageOverlay();
@@ -1093,6 +1177,12 @@ document.addEventListener('DOMContentLoaded', () => {
       let frame = 0;
       let startedAt = 0;
       let brewing = false;
+      let statusKey = 'error.idle';
+      let buttonKey = 'error.off';
+      const paintMoka = () => {
+        status.textContent = t(statusKey);
+        toggle.textContent = t(buttonKey);
+      };
 
       const setLevel = (elapsed) => {
         let level = 0;
@@ -1111,12 +1201,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const finish = (result) => {
         stopBrew();
         moka.dataset.state = result;
-        status.textContent = {
-          early: 'Zu früh. Noch zu dünn.',
-          good: 'Genau. Der Moment.',
-          late: 'Zu spät. Sie ist übergekocht.',
-        }[result];
-        toggle.textContent = 'Noch einmal';
+        statusKey = { early: 'error.early', good: 'error.good', late: 'error.late' }[result];
+        buttonKey = 'error.again';
+        paintMoka();
       };
 
       const tick = (now) => {
@@ -1125,20 +1212,21 @@ document.addEventListener('DOMContentLoaded', () => {
         setLevel(elapsed);
         if (elapsed < 2200) {
           moka.dataset.state = 'heat';
-          status.textContent = 'Es wird heiss.';
+          statusKey = 'error.heat';
         } else if (elapsed < windowStart) {
           moka.dataset.state = 'rise';
-          status.textContent = 'Der Kaffee steigt.';
+          statusKey = 'error.rise';
         } else if (elapsed < windowEnd) {
           moka.dataset.state = 'window';
-          status.textContent = 'Jetzt.';
+          statusKey = 'error.window';
         } else if (elapsed < burntAt) {
           moka.dataset.state = 'overflow';
-          status.textContent = 'Sie kocht über.';
+          statusKey = 'error.overflow';
         } else {
           finish('late');
           return;
         }
+        paintMoka();
         frame = window.requestAnimationFrame(tick);
       };
 
@@ -1147,8 +1235,9 @@ document.addEventListener('DOMContentLoaded', () => {
         brewing = true;
         startedAt = performance.now();
         moka.dataset.state = 'heat';
-        status.textContent = 'Der Herd ist an.';
-        toggle.textContent = 'Herd aus';
+        statusKey = 'error.on';
+        buttonKey = 'error.off';
+        paintMoka();
         frame = window.requestAnimationFrame(tick);
       };
 
@@ -1165,11 +1254,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (reduceMotion) {
         moka.dataset.state = 'idle';
-        status.textContent = 'Der Herd bleibt aus.';
+        statusKey = 'error.reduced';
+        paintMoka();
         toggle.hidden = true;
       } else {
+        paintMoka();
         window.setTimeout(startBrew, 1600);
       }
+      document.addEventListener('site:lang', paintMoka);
     }
   }
 
@@ -1215,13 +1307,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cloudinaryVideo = (file, version, meta) => ({
       title: meta.title,
+      titleEn: meta.titleEn || meta.title,
       alt: meta.alt,
+      altEn: meta.altEn || meta.alt,
       handle: meta.handle,
       file,
       so: meta.so,
       poster: posterUrl(file, meta.so),
       src: `https://res.cloudinary.com/zl2rykvk/video/upload/q_auto,w_720,f_mp4/v${version}/${file}.mp4`
     });
+    const reelText = (item, key) => (document.documentElement.lang === 'en' ? item[`${key}En`] : item[key]) || item[key] || '';
 
     const reelFeeds = {
       'embassy-kirchhofer': {
@@ -1230,138 +1325,192 @@ document.addEventListener('DOMContentLoaded', () => {
         items: [
           cloudinaryVideo('video_26', '1789981743', {
             title: 'Blancpain Unboxing',
+            titleEn: 'Blancpain unboxing',
             alt: 'Offene Blancpain-Holzkassette mit Uhr, Weinflasche und Gläsern',
+            altEn: 'Open Blancpain wooden case with watch, wine bottle and glasses',
             so: 3.6
           }),
           cloudinaryVideo('video_24', '1789981743', {
             title: 'Van Cleef & Arpels Unboxing',
+            titleEn: 'Van Cleef & Arpels unboxing',
             alt: 'Weisse Van-Cleef-&-Arpels-Schachtel mit hellgrüner Schleife vor einer Schmuckvitrine',
+            altEn: 'White Van Cleef & Arpels box with a light green ribbon in front of a jewellery display',
             so: 0.7
           }),
           cloudinaryVideo('video', '1789981742', {
             title: 'Amacord Embassy Event',
+            titleEn: 'Amacord Embassy event',
             alt: 'Empfang in einer Boutique, Mann im beerenfarbenen Anzug vor einer Schmuckvitrine',
+            altEn: 'Reception in a boutique, a man in a berry-coloured suit in front of a jewellery display',
             so: 1.5
           }),
           cloudinaryVideo('video_20', '1789981739', {
             title: 'Winter am See mit Blancpain',
+            titleEn: 'Winter by the lake with Blancpain',
             alt: 'Heisse Schokolade im Schnee am See, Uhr am Handgelenk',
+            altEn: 'Hot chocolate in the snow by the lake, watch on the wrist',
             so: 2.4
           }),
           cloudinaryVideo('video_16', '1789981740', {
             title: 'Bvlgari High Jewelry',
+            titleEn: 'Bvlgari High Jewelry',
             alt: 'Goldene Bvlgari-Armreifen am Handgelenk',
+            altEn: 'Gold Bvlgari bracelets on the wrist',
             so: 5
           }),
           cloudinaryVideo('video_15', '1789981738', {
             title: 'Manufakturbesuch Arnold & Son',
+            titleEn: 'Manufacture visit Arnold & Son',
             alt: 'Schwarzer Bentley Bentayga frontal im Abendlicht',
+            altEn: 'Black Bentley Bentayga from the front in evening light',
             so: 0.7
           }),
           cloudinaryVideo('video_23', '1789981740', {
             title: 'Van Cleef & Arpels Unboxing',
+            titleEn: 'Van Cleef & Arpels unboxing',
             alt: 'Geöffnete Van-Cleef-&-Arpels-Box mit weisser Schleife',
+            altEn: 'Open Van Cleef & Arpels box with a white ribbon',
             so: 5
           }),
           cloudinaryVideo('video_11', '1789981736', {
             title: 'Auf dem See mit Breitling',
+            titleEn: 'On the lake with Breitling',
             alt: 'Uhr am Handgelenk, Blick über den See zu den Bergen',
+            altEn: 'Watch on the wrist, view across the lake to the mountains',
             so: 3.6
           }),
           cloudinaryVideo('video_8', '1789981736', {
             title: 'Zenith Festtage',
+            titleEn: 'Zenith holidays',
             alt: 'Zenith-Uhr in geöffneter Holzkassette neben einem Weihnachtsbaum',
+            altEn: 'Zenith watch in an open wooden case beside a Christmas tree',
             so: 5
           }),
           cloudinaryVideo('video_1', '1789981733', {
             title: 'Bentley Blancpain',
+            titleEn: 'Bentley Blancpain',
             alt: 'Hand mit Uhr und Ring am Lenkrad eines Bentley',
+            altEn: 'Hand with watch and ring on the steering wheel of a Bentley',
             so: 1.5
           }),
           cloudinaryVideo('video_7', '1789981735', {
             title: 'Serpenti Try on',
+            titleEn: 'Serpenti try-on',
             alt: 'Mehrere Bvlgari-Armreifen am Handgelenk über einer Boutique-Vitrine',
+            altEn: 'Several Bvlgari bracelets on the wrist above a boutique display',
             so: 5
           }),
           cloudinaryVideo('video_13', '1789981737', {
             title: 'Auf dem See mit Ulysse Nardin',
+            titleEn: 'On the lake with Ulysse Nardin',
             alt: 'Drei Uhren in einem orangen Koffer auf einem Tretboot',
+            altEn: 'Three watches in an orange case on a pedal boat',
             so: 2.4
           }),
           cloudinaryVideo('video_21', '1789981739', {
             title: 'TAG Heuer Unboxing',
+            titleEn: 'TAG Heuer unboxing',
             alt: 'Geöffnete TAG-Heuer-Box mit schwarzem Etui auf dem Tisch',
+            altEn: 'Open TAG Heuer box with a black case on the table',
             so: 3.6
           }),
           cloudinaryVideo('video_3', '1789981734', {
             title: 'Bvlgari Serpenti in Paris',
+            titleEn: 'Bvlgari Serpenti in Paris',
             alt: 'Frau fotografiert den Eiffelturm, Uhr und Armreif am Handgelenk',
+            altEn: 'Woman photographing the Eiffel Tower, watch and bracelet on the wrist',
             so: 1.5
           }),
           cloudinaryVideo('video_18', '1789981739', {
             title: 'Zenith Unboxing',
+            titleEn: 'Zenith unboxing',
             alt: 'Grüne Zenith-Uhr in geöffneter Box, Logo im Deckel',
+            altEn: 'Green Zenith watch in an open box, logo in the lid',
             so: 2.4
           }),
           cloudinaryVideo('video_19', '1789981739', {
             title: 'Bvlgari Afternoon Tea',
+            titleEn: 'Bvlgari afternoon tea',
             alt: 'Afternoon-Tea-Menü auf dem Tisch, Uhr am Handgelenk',
+            altEn: 'Afternoon tea menu on the table, watch on the wrist',
             so: 3.6
           }),
           cloudinaryVideo('video_5', '1789981735', {
             title: 'Franck Muller am Wasser',
+            titleEn: 'Franck Muller by the water',
             alt: 'Frau mit rechteckiger Uhr am Handgelenk vor klarem Seewasser',
+            altEn: 'Woman with a rectangular watch on the wrist in front of clear lake water',
             so: 1.5
           }),
           cloudinaryVideo('video_10', '1789981736', {
             title: 'Tray of Watches',
+            titleEn: 'Tray of watches',
             alt: 'Tablett mit Uhren in der Draufsicht',
+            altEn: 'Tray of watches seen from above',
             so: 5
           }),
           cloudinaryVideo('video_12', '1789981737', {
             title: 'Auf dem See mit Tudor',
+            titleEn: 'On the lake with Tudor',
             alt: 'Mann mit Embassy-Tasche am Nationalquai in Luzern, Pedalos am Ufer',
+            altEn: 'Man with an Embassy bag on the Nationalquai in Lucerne, pedal boats at the shore',
             so: 1.5
           }),
           cloudinaryVideo('video_22', '1789981740', {
             title: 'Bentley Event Luzern',
+            titleEn: 'Bentley event Lucerne',
             alt: 'Uhr in Nahaufnahme neben einer Weinflasche',
+            altEn: 'Close-up of a watch beside a wine bottle',
             so: 5
           }),
           cloudinaryVideo('video_6', '1789981735', {
             title: 'Franck Muller am See',
+            titleEn: 'Franck Muller by the lake',
             alt: 'Franck-Muller-Uhr am Handgelenk vor dem Geländer am Seeufer',
+            altEn: 'Franck Muller watch on the wrist in front of the railing by the lakeshore',
             so: 2.4
           }),
           cloudinaryVideo('video_14', '1789981737', {
             title: 'Zenith Unboxing',
+            titleEn: 'Zenith unboxing',
             alt: 'Zenith-Chronograph in der geöffneten Kassette',
+            altEn: 'Zenith chronograph in the open case',
             so: 5
           }),
           cloudinaryVideo('video_4', '1789981735', {
-            title: 'Breilting im Café',
+            title: 'Breitling im Café',
+            titleEn: 'Breitling at the café',
             alt: 'Cappuccino und Uhr am Handgelenk an einem Café-Tisch im Sonnenlicht',
+            altEn: 'Cappuccino and watch on the wrist at a café table in sunlight',
             so: 0.7
           }),
           cloudinaryVideo('video_27', '1789982401', {
             title: 'Kirchhofer x Hublot Special Edition',
+            titleEn: 'Kirchhofer x Hublot Special Edition',
             handle: '@kirchhofer_official',
             alt: 'Hublot Classic Fusion in eisblau, in der Hublot-Schale',
+            altEn: 'Hublot Classic Fusion in ice blue, in the Hublot bowl',
             so: 2.4
           }),
           cloudinaryVideo('video_17', '1789981738', {
             title: 'TAG Heuer Unboxing',
+            titleEn: 'TAG Heuer unboxing',
             alt: 'TAG-Heuer-Uhren auf einem Tablett neben einem aufgeschlagenen Magazin',
+            altEn: 'TAG Heuer watches on a tray beside an open magazine',
             so: 5
           }),
           cloudinaryVideo('video_9', '1789981736', {
             title: 'Hublot & Zenith Event',
+            titleEn: 'Hublot & Zenith event',
             alt: 'Dom-Pérignon-Flaschen im Eiswürfelkübel',
+            altEn: 'Dom Pérignon bottles in an ice bucket',
             so: 5
           }),
           cloudinaryVideo('video_25', '1789981744', {
             title: 'Manufakturbesuch Breitling',
+            titleEn: 'Manufacture visit Breitling',
             alt: 'Breitling-Chronograph am Handgelenk neben einer mintgrünen Karte',
+            altEn: 'Breitling chronograph on the wrist beside a mint-green card',
             so: 3.6
           })
         ]
@@ -1373,6 +1522,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reelPanel = reelFeed.querySelector('[data-reel-panel]');
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let reelObserver;
+    let openFeedId = '';
 
     const createMutedVideo = (src, poster, label) => {
       const video = document.createElement('video');
@@ -1437,6 +1587,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('is-reel-feed-open');
       stopReels();
       reelObserver?.disconnect();
+      openFeedId = '';
     };
 
     const renderReelFeed = (feedId) => {
@@ -1453,12 +1604,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const still = item.poster;
         const poster = document.createElement('img');
         poster.src = still;
-        poster.alt = item.alt || item.title || feed.title;
+        poster.alt = reelText(item, 'alt') || reelText(item, 'title') || feed.title;
         poster.loading = 'lazy';
         media.append(poster);
 
         if (item.src) {
-          const video = createMutedVideo(item.src, still, item.alt || item.title);
+          const video = createMutedVideo(item.src, still, reelText(item, 'alt') || reelText(item, 'title'));
           media.append(video);
           bindHoverPlayback(card, video);
         }
@@ -1480,7 +1631,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tag.textContent = 'reel';
         const title = document.createElement('span');
         title.className = 'reel-card__title';
-        title.textContent = item.title || '';
+        title.textContent = reelText(item, 'title');
         meta.append(tag, title);
         card.append(media, shade, handle, meta);
         reelGrid.append(card);
@@ -1488,6 +1639,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const openReelFeed = (feedId) => {
+      openFeedId = feedId;
       renderReelFeed(feedId);
       const scroller = reelPanel || reelFeed;
       scroller.scrollTop = 0;
@@ -1514,7 +1666,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const feed = reelFeeds[trigger.getAttribute('data-reel-feed')];
       const preview = feed?.items?.[0];
       if (preview?.src) {
-        const video = createMutedVideo(preview.src, preview.poster, preview.alt || preview.title);
+        const video = createMutedVideo(preview.src, preview.poster, reelText(preview, 'alt') || reelText(preview, 'title'));
         trigger.append(video);
         bindHoverPlayback(trigger, video);
       }
@@ -1529,6 +1681,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && reelFeed.classList.contains('is-open')) closeReelFeed();
+    });
+    document.addEventListener('site:lang', () => {
+      document.querySelectorAll('[data-reel-feed]').forEach((trigger) => {
+        const preview = reelFeeds[trigger.getAttribute('data-reel-feed')]?.items?.[0];
+        const video = trigger.querySelector('video');
+        if (preview && video) video.setAttribute('aria-label', reelText(preview, 'alt') || reelText(preview, 'title'));
+      });
+      if (openFeedId && reelFeed.classList.contains('is-open')) renderReelFeed(openFeedId);
     });
   }
 
